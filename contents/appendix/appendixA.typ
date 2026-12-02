@@ -10,21 +10,24 @@
 == 定义
 
 #make_appendix_definition
+#pagebreak()
 
 == 定理
 
 #make_appendix_theorion
+#pagebreak()
 
 == 引理
 
 #make_appendix_lemma
+#pagebreak()
 
 == 推论
 
 #make_appendix_corollary
+#pagebreak()
 
 == 性质
 
 #make_appendix_property
-
 #pagebreak()

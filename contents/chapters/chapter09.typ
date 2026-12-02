@@ -524,6 +524,8 @@
     $
 
     反之，则称$f$在$x_0$处发散.
+
+    注意是$x_0 in overline(E)$
 ]
 
 #remark[上述定义的另一种说法][
@@ -531,6 +533,7 @@
         lim_(x->x_0; x in E)f(x) = L \ <=> \ forall epsilon in RR^+, exists delta in RR^+, forall x in {x in E: 0 < abs(x - x_0) < delta}, abs(f(x) - L) <= epsilon
     $
 ]
+
 
 #proposition[函数在一点收敛的另一种说法][
     $X subset.eq RR, f: X->RR, E subset.eq X, x_0 in overline(E), L in RR$，下列两命题等价
@@ -545,9 +548,9 @@
         $由于任取了$(a_n)_(n=0)^oo subset.eq E without {x_0}$且有$a_n -> x_0$，说明对于一个$delta in RR^+$，有$N >= 0, forall n >= N, 0 < abs(a_n - x_0) < delta$，所以可以推出
         $
             abs(f(a_n) - L) <= epsilon
-        $
+        $这说明$lim_(n->oo)f(a_n) = L$
     + $arrow.double.l$\
-        假设序列命题成立，但是$f$在$E$中不沿着$x_0$收敛到$L$，那么
+        序列命题成立，但是假设$f$在$E$中不沿着$x_0$收敛到$L$，那么
         $
             exists epsilon in RR^+, forall delta in RR^+, exists x in {x in E: 0< abs(x - x_0)<delta}, abs(f(x) - L) > epsilon
         $固定$epsilon$，对$n >= 1$，令$delta = 1/n$，那么存在$a_n in E$使得
@@ -632,6 +635,153 @@
 
 == 连续函数
 
+#definition[连续][
+    $X subset.eq RR, f: X->RR, x_0 in X$，称$f$在$x_0$处连续，当且仅当
+    $
+        lim_(x->x_0;x in X without {x_0}) f(x) = f(x_0)
+    $反之则称在$x_0$处不连续
+
+    称$f$在$X$上连续，当且仅当任意$x in X$，$f$都在$x$处连续
+]
+
+#proposition[连续性的等价表述][
+    $X subset.eq RR, f:X->RR, x_0 in X$，那么下面的四个命题等价
+    + $f$在$x_0$处连续
+    + $forall (a_n)_(n=0)^oo subset.eq X, lim_(n->oo) a_n = x_0 => lim_(n->oo)f(a_n) = f(x_0)$
+    + $forall epsilon in RR^+, exists delta in RR^+, forall x in {x in X: 0<abs(x - x_0) < delta}, abs(f(x) - f(x_0)) < epsilon$
+    + $forall epsilon in RR^+, exists delta in RR^+, forall x in {x in X: 0<abs(x - x_0) <= delta}, abs(f(x) - f(x_0)) <= epsilon$
+]<proposition:equivalent-formulation-for-continuity>
+#proof[
+    + $1=>2$，1的意思是$f$在$X$中沿$x_0$收敛到$f(x_0)$，2是序列语言下的收敛定义，由@proposition:f-limit-on-point-2ways 易知二者等价
+    + $2=>3$，3是序列语言的极限描述，同样由@proposition:f-limit-on-point-2ways 可知二者等价
+]
+
+#proposition[函数的代数运算保连续性][
+    $X subset.eq RR, f:X->RR, g: X->RR, x_0 in X$，如果$f, g$都在$x_0$处连续，那么$f + g, f - g, f g$也在$x_0$处连续；如果$g$在$X$上是非零的，那么$f\/g$也在$x_0$处连续
+
+]
+
+#remark[
+    最后一条中，$g$需要在$X$上非零，是为了保障$f\/g$是一个$X$上的合法函数，但是如果只关心$x_0$处的行为的话，可以这样说：$g(x_0) != 0$，那么存在一个$x_0$的领域$U$，使得$f\/g$在$U inter X$上有定义，这样子的话就不要求整个$X$上$g$都为非零了
+]
+
+#proposition[指数是连续的I][
+    $a in RR^+, f:RR->RR, f(x) := a^x$是连续的
+]<proposition:exp-continuity-I>
+
+#proposition[指数是连续的II][
+    $p in RR, f: (0, oo) ->RR, f(x) = x^p$是连续的
+]<proposition:exp-continuity-II>
+
+#proposition[绝对值是连续的][
+    $f: RR->RR, f(x) = abs(x)$是连续的
+]
+
+#proposition[函数复合保连续性][
+    $X, Y subset.eq RR, f:X->Y, g:Y->RR$是函数，$x_0 in X$，如果$f$在$x_0$处连续，$g$在$f(x_0)$处连续，那么$g compose f: X->RR$在$x_0$处连续
+]<proposition:compose-conserve-continuity>
+
+#problem[证明@proposition:equivalent-formulation-for-continuity][见前]
+#problem[$X subset.eq RR, c in RR$，证明常数函数$f:X->RR, f(x) := c$是连续的；证明恒等映射$g:X->RR, g(x) := x$是连续的]
+#proof[
+    + 对于常数函数$f(x) = c$，任取$x_0 in X$，易有
+        $
+            forall x in X without {x_0}, abs(f(x) - f(x_0)) = abs(c - c) = 0
+        $所以自然满足
+        $
+            forall epsilon in RR^+, exists delta in RR^+, forall x in {x in X: 0 < abs(x - x_0) < delta}, abs(f(x) - f(x_0)) = 0 < epsilon
+        $所以$f$在$x_0$处连续，由于$x_0$是任取的，那么$f$在$X$上连续
+    + 对于恒等映射$g(x) = x$，任选$x_0 in X$，有
+        $
+            abs(g(x) - g(x_0)) = abs(x - x_0)
+        $于是对于任意$epsilon in RR^+$，存在$delta = epsilon in RR^+$，满足
+        $
+            forall x in {x in X: 0< abs(x - x_0) < delta}, abs(g(x) - g(x_0)) = abs(x - x_0) < delta = epsilon
+        $于是$g$在$x_0$处连续，由于$x_0$是任选的，那么$g$在$X$上连续
+]
+
+#problem[证明@proposition:exp-continuity-I][]
+#proof[
+    + $a = 1$时，$f(x) = 1$是常数函数，易知在$X$上连续
+    + $a > 1$时，易知有
+        $
+            lim_(n->oo)a^(-1/n) = lim_(n->oo)a^(1/n) = 1
+        $所以有
+        $
+            forall epsilon in RR^+, exists N >= 1, forall n>=N, abs(a^(1/n)-1) <= epsilon
+        $同样选择足够大的$N$就有
+        $
+            1- epsilon < a^(-1/N) < a^(1/n) < 1 + epsilon
+        $取$delta = 1/N$，结合$f(x) = a^x$的单调递增就有
+        $
+            forall x in {x in RR: 0 < abs(x) < delta}, -1/N < x < 1/N => a^(-1/N) < a^x < a^(1/N)
+        $进一步就有
+        $
+            1-epsilon < a^x < 1 + epsilon => abs(a^x - 1) < epsilon
+        $所以
+        $
+            lim_(x->0)a^x = 1 = f(0)
+        $于是$f(x)$在$0$处连续，任选$x_0 in X$，有
+        $
+            a^(x_0) = a^(x_0 - x) a^x
+        $取$x->x_0$就有
+        $
+            lim_(x->x_0)a^(x_0 - x)a^x = a^(x_0) = f(x_0)
+        $于是$f$在$RR$上连续
+    + $0 < a < 1$时，$f$单调递减，其他同上
+]
+
+#problem[证明@proposition:exp-continuity-II][]
+#proof[
+    + 函数$x|->x$在$x=1$上连续，其本身的可数次乘法/除法也都在$x=1$连续，于是$x|->x^p, p in ZZ$在$x=1$上连续.
+    + 首先证明$x_k->1, x_k^(1/n) -> 1, n in ZZ^+$，令$a = x_k^(1/n) => x_k = a^n$，那么由二项式展开就有
+        $
+                       a - 1 & = (a^n - 1)/(a^(n-1) + a^(n-1)b + ... + b^(n-1)) \
+            => x_k^(1/n) - 1 & = (x_k - 1)/(a^(n-1) + a^(n-1)b + ... + b^(n-1))
+        $当$x_k -> 1$时，$x_k^(1/n) -> 1$，而$1 = 1^(1/n)$，所以$x|->x^(1/n)$在$x=1$时连续
+    + 对于有理数$q$可以表示为$q = 1/b, a,b in ZZ, b!=0$，于是函数$x|->x^q = (x^a)""^(1/b)$在$x=1$处连续
+    + 接下来证明$x|->x^r, r in RR$在$x=1$处连续，取两个有理数序列$(q_n)_(n=0)^oo, (p_n)_(n=0)^oo$满足
+        $
+            forall n >= 0, q_n <= r <= p_n
+        $且$n->oo, q_n,p_n->r$，当$x > 1$时由于单调性就有
+        $
+            forall n >= 0, x^(q_n) <= x^r <= x^(p_n)
+        $对于固定下来的$q_n,p_n$，当$x->1$时，有$x^(q_n), x^(p_n) -> 1$，由@cor:squeeze-test 易有$x->1, x^r -> 1$，于是函数$x |-> x^r, r in RR$在$x= 1$处连续
+    + 接下来证明在$(0, oo)$上$x^p, p in RR$连续，对于任意$x_0 > 0$有
+        $
+            x^p = x_0^p (x/x_0)^p
+        $当$x->x_0$时，$x/x_0 ->1$，于是就有
+        $
+            lim_(x->x_0) x^p = lim_(x->x_0) x_0^p (x/x_0)^p = lim_(x->x_0)x_0^p = x_0^p = f(x_0)
+        $于是$f(x)$在$(0,oo)$上连续
+]
+
+#problem[证明@proposition:compose-conserve-continuity][]
+#proof[
+    任取序列$(x_n)_(n=0)^oo subset.eq X$，满足$n->oo, x_n->x_0$，由于$f$在$x = x_0$处连续，那么$x_n->x_0, f(x_n) -> f(x_0)$，取序列$(f(x_n))_(n=0)^oo$，易知该序列收敛到$f(x_0)$，由于$g$在$f(x_0)$处连续，那么序列$(g(f(x_n))_(n=0)^oo$收敛到$g(f(x_0))$，于是根据函数的复合可知序列$((g compose f)(x_n))_(n=0)^oo$在$x_n -> x_0$收敛到$(g compose f)(x_0)$，于是$g compose f$在$x = x_0$处连续
+]
+
+#problem[$X subset.eq RR, f: X->RR$是连续函数，$Y subset.eq X$，那么$f|_(Y):Y->RR$也是连续函数]
+#proof[
+    由于$f$在$X$上连续，那么
+    $
+        forall x_0 in X, lim_(x->x_0; x in X)f(x) = f(x_0)
+    $由于$Y subset.eq X$，那么对于$f|_(Y):Y->RR$来说，$forall y in Y, y in X$，于是也有
+    $
+        forall y_0 in Y, lim_(y->y_0; y in Y)f|_(Y)(y) = f|_(Y)(y_0)
+    $所以$f|_(Y)$在$Y$上也是连续的
+]
+
+#problem[$n in NN, forall 0<=i<=n, c_i in RR$，定义$P:RR->RR$为
+    $
+        P(x) := sum_(i=0)^n c_i x^i
+    $证明$P$是连续的
+]
+#proof[
+    易知函数$x|->x$是连续的，$x$的整数次幂相当于多次本身相乘，也是连续的，所以$forall 0<=i<=n, x|->x^i$都是连续的，连续函数与实数相乘也是连续的，于是$forall 0<=i<=n, x|->c_i x^i$也是连续的，有限个连续函数相加也是连续的，所以$P$连续
+]
+
+== 左极限与右极限
 
 
 
