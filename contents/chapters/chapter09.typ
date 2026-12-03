@@ -783,6 +783,99 @@
 
 == 左极限与右极限
 
+#definition[左右极限][
+    $X subset.eq RR, f:X->RR$是一个函数，$x_0 in RR$，如果$x_0 in overline(X inter (x_0, oo))$，那么定义$f$在$x_0$处的右极限为
+    $
+        f(x_0+) := lim_(x->x_0+)f(x) = lim_(x->x_0; x in X inter (x_0,oo)) f(x)
+    $
+
+    类似的，如果$x_0 in overline(X inter (-oo, x_0))$，那么定义$f$在$x_0$处的左极限为
+    $
+        f(x_0-) := lim_(x->x_0-)f(x) = lim_(x->x_0; x in X inter (-oo, x_0)) f(x)
+    $
+
+    这个定义其实并不要求函数在$x_0$处有定义
+]
+
+#proposition[左右极限存在且相等则连续][
+    $X subset.eq RR, x_0 in RR, f:X->RR$，如果$x_0 in overline(X inter (x_0, oo)) and x_0 in overline(X inter (-oo, x_0))$，如果$f(x_0+), f(x_0-)$都存在且$f(x_0+) = f(x_0-) = f(x_0)$，那么$f$在$x_0$处连续
+]
+#proof[
+    令$L := f(x_0)$，由假设就有
+    $
+        lim_(x->x_0; x in X inter (x_0, oo)) f(x) = L\
+        lim_(x->x_0; x in X inter (-oo, x_0)) f(x) = L\
+    $
+    任取$epsilon in RR^+$，由函数的极限可知
+    $
+        exists delta_+ in RR^+, forall x in {X inter (x_0, oo): 0< abs(x - x_0) < delta_+}, abs(f(x) - L) <= epsilon\
+        exists delta_- in RR^+, forall x in {X inter (-oo, x_0): 0< abs(x - x_0) < delta_-}, abs(f(x) - L) <= epsilon\
+    $取$delta = min(delta_+, delta_-)$，任取$x in {X: 0<abs(x - x_0) < delta}$
+    - $x > x_0$时，$x in X inter (x_0, oo) and 0<abs(x - x_0) < delta <= delta_+$，就有$abs(f(x) - L) <= epsilon$
+    - $x < x_0$时，$x in X inter (-oo, x_0) and 0 < abs(x - x_0) < delta <= delta_-$，就有$abs(f(x) - L) <= epsilon$
+    - $x = x_0$时，$f(x) = f(x_0)$，于是$abs(f(x) - L) = 0 < epsilon$
+
+    总之就有
+    $
+        forall x in {x in X: 0 < abs(x - x_0) < delta}, abs(f(x) - L) <= epsilon
+    $于是$f$在$x_0$处连续
+]
+
+#tip-block[
+    + 函数$f$在$x_0$处的左右极限都存在但不相等，则称$f$在$x_0$处有一个跳跃不连续点(jump discontinuity)
+    + 函数$f$在$x_0$处的左右极限都存在且相等，但是不等于$f(x_0)$，则称$f$在$x_0$处有一个可去间断点(removable discontinuity)或可去奇点(removable singularity)
+    + 函数$f:RR without {0} ->RR, x|->1/x$在$x = 0$处无定义，当$x$从左右逼近$0$时，$f(x)$分别逼近$-oo, +oo$，这种间断点称为无穷间断点(asymptotic discontinuities)
+    + 函数$f:RR->RR$定义为
+        $
+            f(x) := cases(1\, x in QQ, 0\, x in.not QQ)
+        $在任意$x_0 in RR$处，附近的函数值都在抖动，这种间断点称为振荡间断点(oscillatory discontinuities)
+]
+
+#problem[$E subset.eq RR, f:E->RR, x_0 in overline(E)$，尝试定义$lim_(x->x_0; x in E)f(x)$存在且等于$oo$或$-oo$；定义函数$f:RR without {0}->RR, f(x):=1/x$，用自己的定义描述$f(0+) = oo, f(0-) = -oo$]
+#solution[
+    $
+        forall epsilon in RR^+, exists delta in RR^+, forall x in {x in E: 0<abs(x - x_0) < delta}, f(x) >= epsilon => lim_(x->x_0; x in E)f(x) = oo\
+        forall epsilon in RR^-, exists delta in RR^+, forall x in {x in E: 0<abs(x - x_0) < delta}, f(x) <= epsilon => lim_(x->x_0; x in E)f(x) = -oo
+    $
+
+    对于$f(x) = 1/x$，任选$epsilon in RR^+$，取$delta = 1/epsilon$，于是
+    $
+        x in {x in E inter (0, oo): 0< abs(x-0) < delta} => 0 < x < 1/epsilon
+    $由于$f(x) = 1/x$在$x>0$时单调递减，那么
+    $
+        f(x) = 1/x > epsilon
+    $按照定义就有$f(0+) = oo$
+
+    类似的，任选$epsilon in RR^-$，取$delta = -1/epsilon$，就有
+    $
+        x in {x in E inter (-oo,0): 0 < abs(x - 0) < delta} => 1/epsilon < x < 0
+    $由于$f(x) = 1/x$在$x < 0$时单调递减，那么就有$f(x) < f(1/epsilon) < 0 => 1/x < epsilon < 0$，按照定义就有$f(0-) = -oo$
+]
+
+
+== 最大值原理
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
