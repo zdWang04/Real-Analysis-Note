@@ -855,12 +855,145 @@
 
 == 最大值原理
 
+#definition[上下有界][
+    $X subset.eq RR, f:X->RR$，称
+    + $f$是上有界的 $<=> exists M in RR, forall x in X, f(x) <= M$
+    + $f$是下有界的 $<=> exists -M in RR, forall x in X, f(x) >= -M$
+    + $f$是有界的 $<=> exists M in RR, forall x in X, abs(f(x)) <= M$
+]
+#tip-block[
+    $f$是有界的(函数语境)，那么集合$f(X)$是有界的(集合语境)
+]
 
+#lemma[闭区间连续函数是有界的][
+    $a, b in RR, a < b, f: [a, b] -> RR$是$[a, b]$上的连续函数，那么$f$是有界的
+]<lemma:closed-interval-continous-func-is-bounded>
+#proof[
+    使用反证法，假设$f$在$[a, b]$上不是有界的，那么$forall M in RR, exists x in [a, b], abs(f(x)) > M$
 
+    对任意自然数，定义集合如下
+    $
+        X_n := {x in [a, b]: abs(f(x)) >= n}
+    $由于$f$不是有界的，那么$forall n in NN, X_n != emptyset$，于是由选择公理可以得到序列$(x_n)_(n=0)^oo$满足
+    $
+        forall n in NN, x_n in X_n
+    $易知$(x_n)_(n=0)^oo subset.eq [a, b]$，由@theorem:heine-borel-on-RR-line 可知存在一个子序列$(x_(n_j))_(j=0)^oo$收敛到$L in [a, b]$，由于$f$在$[a, b]$上连续，就有
+    $
+        lim_(j->oo)f(x_(n_j)) = f(L)
+    $于是序列$(f(x_(n_j)))_(j=0)^oo$是有界的.
 
+    另外一方面，由子序列的定义，一定有
+    $
+        n_0 < n_1 < ...< n_j < ...
+    $
+    现在先证明$forall j in NN, n_j >= j$，对$j$归纳，当$j = 0$时有$n_0 >= 0$显然成立，归纳性的假设$n_j >= j$，证明$j+1$的情况，有
+    $
+        n_(j+1) > n_j >= j => n_(j+1) >= n_j + 1 >= j+1 => n_(j+1) >= j+1
+    $所以任意自然数$j$都有$n_j >= j$
 
+    回顾$X_n$的构造，就有
+    $
+        forall j in NN, abs(f(x_(n_j))) >= n_j >= j
+    $这说明序列$(f(x_(n_j)))_(j=0)^oo$不是有界的.
+    矛盾，所以$f$一定是有界的
+]
 
+#definition[最大值与最小值][
+    $X$是集合，$f:X->RR$是函数，$x_0 in X$，称
+    + $f$在$x_0$处取得最大值，当且仅当$forall x in X, f(x_0) >= f(x)$
+    + $f$在$x_0$处取得最小值，当且仅当$forall x in X, f(x_0) <= f(x)$
+]
 
+#proposition[最大值原理][
+    $a, b in RR, a < b, f:[a, b] -> RR$是$[a, b]$上的连续函数，那么$f$在$x_max in [a, b]$处取得最大值，在$x_min in [a, b]$上取得最小值
+]
+#proof[
+    由@lemma:closed-interval-continous-func-is-bounded 可知$f$是有界的，那么
+    $
+        exists M in RR^+, -M <= f(x) <= M
+    $令$f$在$[a, b]$上的像是$E$，于是就有$E subset.eq [-M, M]$，这说明$E$的上确界一定是实数，令其为$m := sup(E) in RR$，于是有$forall x in [a, b], f(x) <= m$
+
+    对于任意正整数，都有$m - 1/n < m = sup(E)$，于是对于任意正整数，存在$x_n in [a, b]$满足
+    $
+        m - 1/n < f(x_n) <= m
+    $对于序列$(x_n)_(n=1)^oo subset.eq [a, b]$，由@theorem:heine-borel-on-RR-line 可知有子序列$(x_(n_j))_(j=0)^oo$满足$j->oo, x_(n_j) -> L in [a, b]$
+    $
+        m - 1/n_j < f(x_(n_j)) <= m
+    $根据@cor:squeeze-test 就有$n_j -> oo, f(x_(n_j)) -> m$，由于$f$在$[a, b]$上连续，那么
+    $
+        lim_(n_j -> oo)f(x_(n_j)) = f(L)
+    $由极限的唯一性就有
+    $
+        f(L) = m
+    $于是确实有$L in [a, b]$且$forall x in [a,b], f(L) = m >= f(x)$，这个$L$就是$x_max$
+
+    最小值的证明同理
+]
+
+#tip-block()[
+    令$E := f([a, b])$，最大值原理相当于断言了
+    $
+        inf(E), sup(E) in E
+    $
+]
+
+#problem[试举例：
+    + $f: (1, 2)->RR$是连续有界的，可以取到最小值，但是取不到最大值
+    + $f: [0, oo)->RR$是连续有界的，可以取到最大值，但是取不到最小值
+    + $f:[-1, 1] ->RR$是有界的，但是哪里都取不到最大/最小值
+    + $f:[-1, 1] ->RR$既没有上界也没有下界
+]
+#solution[
+    + 取
+        $
+            f(x) = cases(1.5 &\, x in (1, 1.5), x &\, x in [1.5, 2))
+        $易知在$f(1.5+) = f(1.5-) = 1.5$，所以确实是连续的，同时一个下确界是$1.5$且取到，一个上确界是$2$但取不到
+
+    + 取
+        $
+            f(x) = cases(1 &\, x in (0, 1), 2^(1-x) &\, x in [1,oo))
+        $易知$f(1+) = f(1-) = 1$所以是连续的，同时$f((0, oo)) subset.eq [0, 1]$所以是有界的，可以取到最大值$f(1) = 1$，但是下确界$0 in.not f((0, oo))$
+
+    + 取
+        $
+            f(x) = cases(0 &\, x = plus.minus 1, x &\, x in (-1, 1))
+        $易知有界，但是上下确界$1, -1$都无法被取到，所以哪里都没有最大/小值
+
+    + 取
+        $
+            f(x) = cases(0 &\, x = 0, 1/x &\, x in [-1, 0) union (0, 1])
+        $易知该函数不是有界的，上下确界都不在实数系中，也无法取到最大最小值
+]
+
+#problem[$f, g: X->RR$都是有界函数
+    + 证明$f+g, f-g, f g$也都是有界函数
+    + 额外要求$forall x in X, g(x) != 0$，那么$f\/g$也是有界函数吗
+]
+#proof[
+    + 由于$f, g$都是有界函数，令界分别为$M, N$，取$B = max(M, N)$，于是就有
+        $
+            forall x in X, abs(f(x)) <= M <=B, abs(g(x)) <= N <=B
+        $于是就有
+        $
+            forall x in X, abs(f(x) + g(x)) <= abs(f(x)) + abs(g(x)) <= 2B
+        $所以$f+g$是有界的，类似的也有
+        $
+            forall x in X, abs(f(x) - g(x)) <= abs(f(x)) + abs(-g(x)) <= 2B
+        $所以$f-g$也是有界的，类似的也有
+        $
+            forall x in X, abs(f(x) g(x)) = abs(f(x)) abs(g(x)) <= B^2
+        $所以$f g$也是有界的
+
+    + 取特例
+        $
+            X = (0, 1), f(x) = 1, g(x) = x
+        $$f, g$在$(0, 1)$上都是有界的，且$g$满足$forall x in X, g(x) != 0$，但是
+        $
+            (f\/g)(x) = 1/x
+        $可以看到$x->0^+, 1/x -> oo$，不是有界的
+]
+
+== 介值定理
 
 
 

@@ -28,20 +28,23 @@
 
 ## 编译文档
 
-0. 下载 `typst` 编译器
+0. 下载字体（可选）
+
+   请前往[官方仓库 release](https://github.com/lxgw/LxgwWenKai)下载
+
+1. 下载 `typst` 编译器
 
    请参阅[官方仓库](https://github.com/typst/typst)的说明
 
-1. 下载字体（可选）
-
-   请前往[官方仓库 release](https://github.com/lxgw/LxgwWenKai)下载
 
 2. 编译
 
    在终端中运行以下命令
 
 ```bash
-typst compile ./main.typ
+make       # typst 后台 watch 
+make done  # kill typst 进程，停止编辑
+make build # 编译文档
 ```
 
 3. 阅读
