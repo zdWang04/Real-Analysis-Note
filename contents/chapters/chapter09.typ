@@ -906,7 +906,7 @@
 
 #proposition[最大值原理][
     $a, b in RR, a < b, f:[a, b] -> RR$是$[a, b]$上的连续函数，那么$f$在$x_max in [a, b]$处取得最大值，在$x_min in [a, b]$上取得最小值
-]
+]<proposition:maximum-principle>
 #proof[
     由@lemma:closed-interval-continous-func-is-bounded 可知$f$是有界的，那么
     $
@@ -995,11 +995,291 @@
 
 == 介值定理
 
+#theorem[介值定理][
+    $a, b in RR, a < b, f:[a, b]->RR$是闭区间$[a, b]$上的连续函数，$y in RR$，如果$f(a) <= y <= f(b)$或$f(b) <= y <= f(a)$，那么存在$c in [a, b]$使得$y = f(c)$
+]<theorem:intermediate-value-theorem>
+#proof[
+    + 当$f(a) <= y <= f(b)$时，如果$y = f(a)$，那么$exists c = a$满足，$y = f(b)$同理，接下来考虑$f(a) < y < f(b)$的情况，定义集合
+        $
+            E := {x in [a, b]: f(x) < y}
+        $易知$E subset.eq [a, b]$，且$y > f(a)$，那么$E$有界非空，那么存在上确界
+        $
+            c := sup(E) in RR
+        $由于$a, b$分别是$E$的一个上下界，所以$a <= c <= b$，接下来需要证明$f(c) = y$
 
+        对于任意正整数$n$，都有
+        $
+            c - 1/n < c
+        $所以
+        $
+            exists x_n in E, c - 1/n <= x_n <= c
+        $由@cor:squeeze-test 知$n->oo, x_n -> c$，由于$f$在$[a, b]$上连续，那么就有$lim_(n->oo)f(x_n) = f(c)$，由于
+        $
+            forall n in ZZ^+, x_n in E => f(x_n) < y
+        $由@lem:comparison-lemma 就有$f(c) <= y$，由于$y < f(b)$，所以$f(c) < f(b)$，所以$c != b$，进一步的，由于$c in [a, b], c < b$，那么
+        $
+            exists N in ZZ^+, forall n >= N, a <= c < c + 1/n < b
+        $所以$n->oo, c+1/n -> c$，由于$f$是连续的，就有
+        $
+            lim_(n->oo)f(c+1/n) = f(c)
+        $由于$forall n in ZZ^+, c+1/n > c$，可知$forall n >= N, c + 1/n in.not E$，于是
+        $
+            forall n >= N, f(c+1/n) >= y
+        $由@lem:comparison-lemma 就有$lim_(n->oo)f(c+1/n) >= y$，由极限的唯一性就有
+        $
+            f(c) >=y
+        $综上就有$f(c) = y$，所以确实存在$c in [a, b]$，使得$f(c) = y$
+    + $f(b) <= y <= f(a)$的情况同理
+]
 
+#corollary[连续函数的像][
+    $a, b in RR, a < b, f:[a, b]->RR$是$[a, b]$上的连续函数，令$M := sup_(x in [a, b])f(x)$是$f$的最大值, $m := inf_(x in [a, b])f(x)$是$f$的最小值，那么
+    $
+        forall y in [m, M], exists c in [a, b], f(c) = y
+    $进一步的有
+    $
+        f([a, b]) = [m, M]
+    $
+]<corollary:images-of-continuous-func>
+#proof[
+    令
+    $
+        I := {f(x) : x in [a, b]}
+    $由@proposition:maximum-principle 可知
+    $
+        & sup(I) = M, inf(I) = m \
+        & m, M in I
+    $那么$forall y in [m, M]$，由@theorem:intermediate-value-theorem 可知一定存在$c in [a, b], f(c) = y$
 
+    由于$forall y in I, m <= y <= M$，那么$I subset.eq [m, M]$，此外
+    $
+        forall y in [m, M], exists c in [a, b], f(c) = y => y in I
+    $所以$[m, M] subset.eq I$，于是$I = [m, M]$
+]
 
+#problem[证明@corollary:images-of-continuous-func][见前]
 
+#problem[
+    $f:[0, 1] -> [0, 1]$是连续函数，证明存在$x in RR$，满足$f(x) = x$
+]
+#proof[
+    定义函数$h:[0,1]->RR, h(x) = f(x) - x$，由于$f$和$x|-> -x$都是连续函数，那么$h$也是连续函数，由于$f:[0,1]->[0,1]$，那么
+    $
+        forall x in [0,1], 0 <= f(x) <= 1
+    $所以有
+    $
+        & h(0) = f(0) - 0 = f(0) => 0 <= h(0) <=1 \
+        & h(1) = f(1) - 1 =>-1<= h(1) <= 0
+    $由@proposition:maximum-principle 可知$h$一定可以取到最大值和最小值，分别为$M, m$，于是有
+    $
+        m & <= M \
+        m & <= h(1) <=0 \
+        M & >= h(0) >= 0 \
+    $所以有
+    $
+        m <= 0 <= M
+    $这说明$0 in h([0, 1])$，由@theorem:intermediate-value-theorem 可知存在$x in [0, 1]$，使得$h(x) = 0$，于是有
+    $
+        h(x) = f(x) - x = 0 => f(x) = x
+    $所以确实存在$x in [0, 1]$使得$f(x) = x$
+]
+#tip-block[
+    这样的$x$称作$f$的不动点
+]
+
+== 单调函数
+#definition[单调函数][
+    $X subset.eq RR, f: X->RR$是函数，称
+    + $f$是单调递增的，当且仅当$forall x, y in X, x > y => f(x) >= f(y)$
+    + $f$是严格单调递增的，当且仅当$forall x, y in X, x > y => f(x) > f(y)$
+    + $f$是单调递减的，当且仅当$forall x, y in X, x > y => f(x) <= f(y)$
+    + $f$是严格单调递减的，当且仅当$forall x, y in X, x > y => f(x) < f(y)$
+
+    - 函数单调，则包含了单调递增和单调递减两种情况
+    - 函数严格单调，则包含了严格单调递增和严格单调递减两种情况
+]
+
+#proposition[严格单调函数是可逆的][
+    $a, b in RR, a < b, f: [a, b] ->RR$是连续且严格单调递增的函数，那么$f$是一个$[a, b]$到$[f(a), f(b)]$的双射，且$f^(-1): [f(a), f(b)] -> [a, b]$也是连续且严格单调递增的
+]<proposition:strictly-monotone-func-inversable>
+
+#problem[最大值原理中的连续函数条件替换为单调/严格单调函数后，仍然是有效的吗？]
+#solution[
+    替换后的命题为：如果$f:[a, b] ->RR$是一个定义在闭区间上的单调函数，那么一定可以取到最大值和最小值
+
+    如果$f$是一个单调递增函数，那么
+    $
+        forall x in [a, b], a <= x <= b, f(a) <= f(x) <= f(b)
+    $这说明$f$在$[a, b]$上的像中有元素$f(a), f(b)$满足
+    $
+        forall x in [a, b], f(a) <= f(x)\
+        forall x in [a, b], f(b) >= f(x)\
+    $这正是最小值与最大值的定义，所以替换后仍然是成立的
+
+    $f$是单调递减的函数同样推理也有最小值和最大值$f(b), f(a)$
+
+    严格单调的情况下也是成立的
+]
+
+#problem[如果将介值定理中的连续函数条件替换为单调/严格单调函数，仍然成立吗？]
+#solution[
+    如果替换为单调递增函数，比如
+    $
+        f(x) = cases(1 &\, x in [1, 2], -1 &\, x in [-2, -1])
+    $$f$是一个闭区间上的单调递增函数，且$-1 < 0 < 1$，但是无法找到$x in [-2, -1] union [1, 2]$，使得$f(x) = 0$
+
+    如果替换为一个严格单调递增函数，比如
+    $
+        f:[-2, -1] union [1, 2] -> RR, f(x) = x
+    $$f$是一个闭区间上的严格单调递增函数，有$-2 < 0 < 2$，但是无法找到$x in [-2, -1] union [1, 2]$使得$f(x) = 0$
+
+    单调递减/严格单调递减的情况类似，将上述的$f$替换为$-f$即可
+]
+
+#problem[
+    $a, b in RR, a < b, f:[a, b]->RR$是一个连续的双射，证明$f$是严格单调的
+]
+#proof[
+    先证明一个引理，当$f:[a, b]->RR$是一个连续单射且$f(a) < f(b)$，则任意$a <= x < y <= b$，都有$f(x) < f(y)$
+    - 当$f(x) = f(y)$时，与单射的条件矛盾
+    - 当$f(x) > f(y)$时，进一步分类讨论
+        - 当$f(a) < f(y) < f(x)$时，由@theorem:intermediate-value-theorem 可知，有$c in [a, x]$使得$f(c) = f(y)$，由于$f$是单射，那么$c = y$，但是$y > x >= c >= a => y > c$，矛盾
+        - 当$f(a) = f(y)$时，由于$f$是单射，那么$a = y$，这和$y > a$矛盾
+        - 当$f(b) > f(a) > f(y)$时，由@theorem:intermediate-value-theorem 可知，有$c in [y, b]$使得$f(c) = f(a)$，由于$f$是单射，那么$c = a$，但是$c = a < y$，矛盾
+
+        综上$f(x) > f(y)$的所有分类讨论中都是矛盾的，所以该分类矛盾
+    - 由实数的三歧性，只能是$f(x) < f(y)$
+
+    将这个引理的$f(a) < f(b)$换为$f(a) > f(b)$就有$f(x) > f(y)$，证明同理
+
+    现在回到原命题，对$f(a)$和$f(b)$的序关系做分类讨论
+    - $f(a) = f(b)$时，显然与双射的条件矛盾
+    - $f(a) < f(b)$时，由于$f$是双射，那么也是单射，所以$forall a <= x < y <= b$都有$f(x) < f(y)$，说明$f$是严格单调递增的
+    - $f(a) > f(b)$时，同理有$f$是严格单调递减的
+
+    综上$f$是严格单调的
+]
+
+#problem[
+    + 证明@proposition:strictly-monotone-func-inversable
+    + 如果条件中的连续性一条丢弃，那么还成立吗？
+        如果不能，应该怎么修改
+]
+#proof[
+    由于函数$f$是连续且严格单调递增的，所以
+    $
+        forall a <= x < y <= b, f(x) < f(y)
+    $特别的，$forall a <= x <= b, f(b) >= f(x)$，并且$f(b)$可以被取到，所以$f(b)$是最大值，类似的有最小值$f(a)$，于是由@corollary:images-of-continuous-func 可知$f([a, b]) = [f(a), f(b)]$，所以$f:[a, b] -> [f(a), f(b)]$是满射
+
+    接着证明$f$是单射，任取$f(x), f(y) in [f(a), f(b)]$且$f(x) = f(y)$
+    - 如果$x > y$，由严格单调递增就有$f(x) > f(y)$，矛盾
+    - 如果$x < y$，由严格单调递增就有$f(x) < f(y)$，矛盾
+    - 由实数的三歧性，只能是$x = y$，因此$f$是单射
+
+    综上$f$是双射，于是存在逆函数$f^(-1): [f(a), f(b)] -> [a, b]$，任取$f(a) <= f(x) < f(y) <= f(b)$
+    - 如果$f^(-1)(f(x)) > f^(-1)(f(y))$，即$x > y$，由于$f$是严格单调递增的，那么$f(x) > f(y)$，矛盾
+    - 如果$f^(-1)(f(x)) = f^(-1)(f(y))$，即$x = y$，于是$f(x) = f(y)$，矛盾
+    - 由实数的三歧性，只能是$f^(-1)(f(x)) < f^(-1)(f(y))$，因此$f^(-1)$是严格单调递增的
+
+    接下来证明逆函数也是连续的，由于$f$是连续的，那么
+    $
+        forall x_0 in [a, b], forall epsilon in RR^+, exists delta in RR^+, forall x in {x in [a, b]: 0 < abs(x - x_0) < delta}, abs(f(x) - f(x_0)) <= epsilon
+    $利用恒等式$f^(-1)(f(x)) = x$进行代换易证连续
+
+    如果连续性的条件丢掉，则不成立，考虑函数
+    $
+        f(x) = cases(x &\, a <= x <= (a+b)/2, x + (a+b)/2 &\, (a+b)/2 < x <= b)
+    $该函数严格单调递增但是不连续，有最大值$f(b) = (a+3b)/2$和最小值$f(a) = a$，但是$f: [a, b] -> [f(a), f(b)]$不是满射，$f$在$[a, b]$下的像是$[a, (a+b)/2] union (a+b, (a+3b)/2]$，如果把$f$限制在像上就可以是满射了
+
+    总而言之，严格单调保障了单射性，只需要限制值域为像就可以达到满射；连续性只是额外保障了像是一个闭区间$[f(a), f(b)]$，这会更加方便
+
+    如果$f$是一个连续的严格单调递减函数，那么$f^(-1)$也是连续的严格单调递减函数
+]
+
+#problem[这里有一个在所有有理数点上都不连续，但是在所有无理数点上都连续的函数.
+    由于有理数是可数的，便有双射$q:NN->QQ$，于是$QQ = {q(0),q(1),...}$
+    ，定义一个函数$g:QQ->RR, g(q(n)) = 2^(-n)$，由于$sum_(n=0)^oo 2^(-n)$是绝对收敛的，那么$sum_(r in QQ)g(r)$也是绝对收敛的，现在定义一个函数$f:RR->RR$为
+    $
+        f(x) := sum_(r in QQ; q < x)g(r)
+    $由于$sum_(r in QQ)g(r)$是绝对收敛的，那么$f$在$RR$上都是良定义的
+
+    + 证明$f$是严格单调递增的
+    + 证明对任意$r in QQ$，$f$在$r$上不连续
+    + 证明对任意$x in RR without QQ$，$f$在$x$上连续
+]
+#proof[
+
+    + 任选$x, y in RR$且$x < y$，判断单调性即判断下列式子与$0$的序
+        $
+            f(y) - f(x) = sum_(r in QQ: r < y) g(r) - sum_(r in QQ: r < x)g(r)
+        $由于有理数的稠密性，存在$q_0 in QQ$且$x <= q_0 < y$那么集合${r in QQ: x<= r < y}$一定非空，所以就有
+        $
+            f(y) - f(x) = sum_(r in QQ: x <= r < y)g(r) != 0
+        $由于$forall r in QQ, g(r) > 0$，所以
+        $
+            f(y) - f(x) > 0 => f(y) > f(x)
+        $所以$f$是严格单调递增的
+    + 任选$r in QQ$满足$r = q(n), n in NN$，对于任意$x > r$有
+        $
+            f(x) - f(r) = sum_(q(m) < x)2^(-m) - sum_(q(m) < r)2^(-m)
+        $由于这两个级数都是收敛的，那么
+        $
+            f(x) - f(r) = sum_(q(n) <= q(m) < x)2^(-m)\
+        $由于$q:NN->QQ$是单射，那么$q(n) = q(m) => n = m$，于是
+        $
+            f(x) - f(r) = 2^(-n) + sum_(q(n) < q(m) < x)2^(-m)
+        $由于$f$单调递增，所以$f(x) - f(r) > 0$且$f$非负，那么就有
+        $
+            f(x) - f(r) >= 2^(-n)
+        $接下来定义序列$(r + 1/t)_(t=1)^oo$，易知$t->oo, (r+1/t)->r$，那么对于序列$(f(r+1/t))_(t=1)^oo$来说，有
+        $
+            forall t in ZZ^+, f(r+1/t) > f(r) => f(r+1/t) - f(r) > 2^(-n)
+        $这说明序列$(f(r+1/t))_(t=1)^oo$和常数序列$(f(r))_(t=1)^oo$总无法$epsilon$-接近，于是$lim_(t->oo)f(r+1/t) != lim_(t->oo)f(r)$，说明$f$在任意有理数上都不连续
+
+    + 定义新函数
+        $
+            f_n (x) := sum_(r in QQ: r< x, g(r) >= 2^(-n)) g(r) = sum_(q(m) < x, 2^(-m) > 2^(-n)) 2^(-m)
+        $由于$n,m in NN$且$2^(-n)$单调递减，那么${m in NN: 2^(-m) > 2^(-n)}$总是有限的，于是对于任意$n in NN, f_n$实际上是一个有限和，每一项是
+        $
+            h_m (x) = cases(2^(-m) &\, x > q(m), 0 &\, x <= q(m))
+        $整个函数为
+        $
+            f_n (x) = sum_(m=0)^n h_m (x)
+        $固定$m$，对于每一个函数$h_m$来说，在$x = q(m)$处发生跳跃，任选$x_0 in RR without QQ$，那么$x_0 != q(m)$，令距离为
+        $
+            d := abs(x_0 - q(m))
+        $取$delta = d/2$，当$0 < abs(x - x_0) < delta$时，$x$与$x_0$总是在$q(m)$的同一侧，那么一定有
+        $
+            abs(h_m (x) - h_m (x_0)) = 0
+        $于是任意$h_m$是连续的，$f_n$是$h_m$的有限和，因此$f_n$在无理数上是连续的
+
+        接下来考查$f$与$f_n$的关系，对于任意$x in RR$，有
+        $
+            f(x) - f_n (x) = sum_(q(m) < x, g(q(m)) < 2^(-n)) 2^(-m) > 0
+        $对于给定的$x$和$n$，小于$x$的$q(m)$有无穷多个，在此基础上大于给定$n$的$m$也是无穷多个，所以下列集合
+        $
+            {m in NN: q(m) < x, 2^(-m) < 2^(-n)}
+        $是$NN$的无穷子集，于是
+        $
+            abs(f(x) - f_n (x)) <= sum_(m=n+1)^oo 2^(-m) = 2^(-n)
+        $
+
+        由于$n->oo, 2^(-n) -> 0$，那么任选$epsilon/3 in RR^+$，存在$N >= 0, forall n >= N, 2^(-n) <= epsilon /3$，于是
+        $
+            abs(f(x) - f_n (x)) <= 2^(-n) <= epsilon/3\
+            abs(f(x_0) - f_n (x_0)) <= 2^(-n) <= epsilon/3\
+        $
+
+        任选$x_0 in RR without QQ$，由于$f_n$在无理数上连续，那么就有
+        $
+            exists delta in RR^+, forall x in {x in RR: 0< abs(x - x_0) < delta}, abs(f_n (x) - f_n (x_0)) <= epsilon/3
+        $ 所以就有
+        $
+            abs(f(x) - f(x_0)) <= abs(f(x) - f_n (x)) + abs(f_n (x) - f_n (x_0)) + abs(f_n (x_0) - f(x_0)) <= epsilon
+        $于是$f$在无理数上连续
+]
+
+== 一致连续性
 
 
 
