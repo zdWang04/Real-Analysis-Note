@@ -1281,9 +1281,185 @@
 
 == 一致连续性
 
+#definition[一致连续][
+    $X subset.eq RR, f:X->RR$是一个函数，称$f$是一致连续的，当且仅当
+    $
+        forall epsilon in RR^+, exists delta in RR^+, forall x, y in X, abs(x - y) <= delta, abs(f(x) - f(y)) <= epsilon
+    $
+]
 
+#tip-block[
+    一致连续说明函数值的连续性不会越来越“稀疏”
+]
 
+#definition[等价序列][
+    $m in ZZ$，$(a_n)_(n=m)^oo, (b_n)_(n=m)^oo$是两个实数序列，称两个序列等价当且仅当
+    $
+        forall epsilon in RR^+, exists N >= m, forall n >= N, abs(a_n - b_n) <= epsilon
+    $
 
+    注意这个定义并不要求两个序列是柯西的
+]
+
+#lemma[等价序列之差的极限为$0$][
+    $(a_n)_(n=1)^oo, (b_n)_(n=1)^oo$是两个实数序列，这两个序列等价当且仅当$lim_(n->oo)(a_n - b_n) = 0$
+]<lemma:eq-seq-minus-0>
+#proof[
+    + $=>$\
+        如果两个序列等价，那么有
+        $
+            forall epsilon in RR^+, exists N >= 1, forall n >= N, abs(a_n - b_n) <= epsilon
+        $可以写为
+        $
+            forall epsilon in RR^+, exists N >= 1, forall n >= N, abs((a_n - b_n) - 0) <= epsilon
+        $这说明序列$(a_n - b_n)_(n=1)^oo$收敛到$0$
+    + $arrow.double.l$\
+        如果$lim_(n->oo)a_n - b_n = 0$，那么有
+        $
+            forall epsilon in RR^+, exists N >= 1, forall n >= N, abs((a_n - b_n) - 0) <= epsilon => abs(a_n - b_n) <= epsilon
+        $这说明$(a_n)_(n=1)^oo$和$(b_n)_(n=1)^oo$等价
+]
+
+#proposition[一致连续的序列表述][
+    $X subset.eq RR, f:XX->RR$是一个函数，下列两个命题等价：
+    + $f$在$X$上一致连续
+    + $(x_n)_(n=0)^oo, (y_n)_(n=0)^oo subset.eq X$是一对等价序列，那么$(f(x_n))_(n=0)^oo, (f(y_n))_(n=0)^oo$也是一对等价序列
+]<proposition:equivalent-formulation-for-uniform-continuous>
+#proof[
+    + 极限命题$=>$序列命题\
+        如果$f$在$X$上一致连续，那么就有
+        $
+            forall epsilon in RR^+, exists delta in RR^+, forall x, y in X, abs(x - y) <= delta => abs(f(x) - f(y)) <= epsilon
+        $序列命题中称这两个序列等价，那么对于给定的$delta$就有
+        $
+            exists N >=0, forall n >= N, abs(x_n - y_n) <= delta
+        $由极限命题可知任意$x, y in X$满足$abs(x - y) <= delta$都满足$abs(f(x) - f(y)) <= epsilon$，特别的，对于$forall n >= N, x_n, y_n$也是成立的，那么就有
+        $
+            abs(f(x_n) - f(y_n)) <= epsilon
+        $由于$epsilon$是任选的，这说明$(f(x_n))_(n=0)^oo, (f(y_n))_(n=0)^oo$是等价的
+    + 序列命题$=>$极限命题\
+        假设在序列命题成立的前提下，$f$在$X$上不一致连续，那么
+        $
+            exists epsilon in RR^+, forall delta in RR^+, forall x, y in X, abs(x - y) <= delta => abs(f(x) - f(y)) > epsilon
+        $对任意正整数$n$，令$delta = 1/n, x_n, y_n in X$，使之满足
+        $
+            abs(x_n - y_n) <= 1/n
+        $那么就有
+        $
+            abs(x_n - y_n) <= 1/n => abs(f(x_n) - f(y_n)) > epsilon
+        $这和序列命题矛盾，所以$f$不可能是不一致连续的
+]
+
+#tip-block[
+    一致连续的函数可以把一对等价序列映射为另一对等价序列
+]
+
+#proposition[一致连续函数把柯西序列映射为另一个柯西序列][
+    $X subset.eq RR, f:X->RR$是一个一致连续的函数，$(x_n)_(n=0)^oo subset.eq X$是一个柯西序列，那么$(f(x_n))_(n=0)^oo$也是一个柯西序列
+]<proposition:uniform-continuous-func-map-cauchy-to-cauchy>
+#proof[
+    由于$f$在$X$上一致连续，那么
+    $
+        forall epsilon in RR^+, exists delta in RR^+, forall x, y in X, abs(x - y) <= delta => abs(f(x) - f(y)) <= epsilon
+    $由于$(x_n)_(n=0)^oo$是一个柯西序列，那么对于给定的正实数$delta$就有
+    $
+        exists N >= 0, forall j,k>=N, abs(x_j - x_k) <= delta
+    $那么当$j,k >= N$时$abs(f(x_j) - f(x_k)) <= epsilon$
+    $
+        forall epsilon in RR^+, exists N >= 0, forall j, k >= N, abs(f(x_j) - f(x_k)) <= epsilon
+    $这说明$(f(x_n))_(n=0)^oo$是柯西序列
+]
+
+#corollary[
+    $X subset.eq RR, f:X->RR$是一致连续函数，$x_0 in overline(X)$，那么以下极限
+    $
+        lim_(x->x_0;x in X)f(x)
+    $存在
+]<corollary:from-map-cauchy-to-cauchy>
+#proof[
+    由于$x_0 in overline(X)$，那么根据@lemma:lim-lang-for-closure 可知存在序列$(x_n)_(n=0)^oo subset.eq X$收敛到$x_0$，那么$(x_n)_(n=0)^oo$是一个柯西序列，由@proposition:uniform-continuous-func-map-cauchy-to-cauchy 可知$(f(x_n))_(n=0)^oo$也是柯西序列，那么极限$lim_(x->x_0;x in X)f(x)$一定收敛
+]
+
+#proposition[一致连续函数将有界集映射为有界集][
+    $X subset.eq RR, f:X->RR$是一致连续函数，$E subset.eq X$且是一个有界集，那么$f(E)$也是有界的
+]<proposition:uniform-continuous-func-map-bounded-to-bounded>
+#proof[
+    假设$f(E)$不是有界的，那么
+    $
+        forall M in RR^+, exists x in E, abs(f(x)) >= M
+    $
+    对任意自然数$n$定义集合
+    $
+        A_n := {x in E: abs(f(x)) >= n}
+    $由于$f(E)$不是有界的，那么任意$A_n$都是非空的，定义序列$(x_n)_(n=0)^oo$为
+    $
+        x_n in A_n
+    $由@thm:bolzano-Weierstrass 可知$(x_n)_(n=0)^oo$一定存在一个子序列$(x_(n_j))_(n=0)^oo$收敛到$L in RR$，由于$f$是$X$上的一致连续函数，那么由@proposition:uniform-continuous-func-map-cauchy-to-cauchy 可知$(f(x_(n_j)))_(j=0)^oo$一定收敛
+
+    然而根据$A_n$的定义，就有
+    $
+        forall j in NN, x_(n_j) in A_(n_j) => abs(f(n_j)) >= n_j >= j
+    $这意味这序列$(f(x_(n_j)))_(j=0)^oo$发散，矛盾，所以$f(E)$也一定是有界集合
+]
+
+#theorem[闭区间上的连续函数是一致连续函数][
+    $a, b in RR, a < b, f:[a, b]->RR$是$[a, b]$上的连续函数，那么$f$也是一致连续函数
+]
+#proof[
+    假设$f$不是一致连续的，那么由@proposition:uniform-continuous-func-map-cauchy-to-cauchy 可知，存在一对等价的序列$(x_n)_(n=0)^oo, (y_n)_(n=0)^oo subset.eq [a, b]$使得$(f(x_n))_(n=0)^oo, (f(y_n))_(n=0)^oo$不是等价序列
+
+    给定$epsilon in RR^+$，定义集合
+    $
+        E := {n in NN: abs(f(x_n) - f(y_n)) > epsilon}
+    $由于$(f(x_n))_(n=0)^oo$和$(f(y_n))_(n=0)^oo$不是一对等价序列，那么
+    $
+        forall N >= 0, exists n >= N, abs(f(x_n) - f(y_n)) > epsilon
+    $这说明$E$是一个无穷集合，进而$E$是自然数集的无穷子集，存在一个单调递增的双射$NN->E, j|->n_j$，于是
+    $
+        forall j in NN, abs(f(x_(n_j)) - f(y_(n_j))) > epsilon
+    $同时，$(x_(n_j))_(j=0)^oo$是$[a, b]$上的序列，由@theorem:heine-borel-on-RR-line 可知存在一个子序列$(x_(n_(j_k)))_(k=0)^oo$收敛到$L in [a, b]$，由于$f$在$[a, b]$上连续，那么有
+    $
+        lim_(k->oo)f(x_(n_(j_k))) = f(L)
+    $
+    由于$(x_n)_(n=0)^oo, (y_n)_(n=0)^oo$是一对等价序列，那么由@lemma:eq-seq-minus-0 就有
+    $
+        lim_(n->oo)x_n - y_n = 0
+    $
+    注意到$(x_(n_(j_k)))_(k=0)^oo$是$(x_n)_(n=0)^oo$的一个子序列，$(y_(n_(j_k)))_(k=0)^oo$是$(y_n)_(n=0)^oo$的一个子序列，根据@lem:relation-lim-subseq 可知任意子序列也收敛到相同的值，那么就有
+    $
+        lim_(k->oo)x_(n_(j_k)) - y_(n_(j_k)) = 0
+    $所以
+    $
+        lim_(k->oo)y_(n_(j_k)) = L
+    $于是
+    $
+        lim_(k->oo)f(y_(n_(j_k))) = f(L)
+    $那么就有
+    $
+        lim_(k->oo)f(x_(n_(j_k))) - f(y_(n_(j_k))) = 0
+    $但是前面的结果说明$(f(x_(n_j)))_(j=0)$和$(f(y_(n_j)))_(j=0)^oo$不是等价序列，所以不会收敛到相同的值，那么它们的子序列也不可能收敛到相同的值，所以子序列不可能是等价序列，矛盾
+
+    综上，$f$不可能不是一致连续的
+]
+
+#problem[证明@lemma:eq-seq-minus-0][见前]
+#problem[证明@proposition:equivalent-formulation-for-uniform-continuous][见前]
+#problem[证明@proposition:uniform-continuous-func-map-cauchy-to-cauchy][见前]
+#problem[证明@corollary:from-map-cauchy-to-cauchy][见前]
+#problem[证明@proposition:uniform-continuous-func-map-bounded-to-bounded][见前]
+#problem[$X, Y, Z subset.eq RR$，令$f:X->Y, g:Y->Z$是个各自定义域上的一致连续函数，证明$g compose f: X->Z$是$X$上的一致连续函数]
+#proof[
+    函数$f:X->f(X)$仍然是一致连续的，函数$g:f(X) ->Z$也是一致连续的
+
+    任取$X$中的一对等价序列$(x_n)_(n=0)^oo, (y_n)_(n=0)^oo$，由于$f:X->f(X)$是一致连续函数，那么序列$(f(x_n))_(n=0)^oo$和$(f(y_n))_(n=0)^oo$是一对$f(X)$中的等价序列
+
+    由于函数$g|_(f(X)): f(X) -> Z$是一个一致连续函数，那么$(g(f(x_n)))_(n=0)^oo$和$(g(f(y_n)))_(n=0)^oo$也是一对等价序列，即$((g compose f)(x_n))_(n=0)^oo$和$((g compose f)(y_n))_(n=0)^oo$是等价序列
+
+    所以$g compose f: X-> Z$是一致连续函数
+
+]
+
+== 无穷处的极限
 
 
 
