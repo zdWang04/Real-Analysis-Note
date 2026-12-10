@@ -1461,14 +1461,56 @@
 
 == 无穷处的极限
 
+#definition[无穷黏附点][
+    $X subset.eq RR$，称
+    + $+oo$黏附于$X$，当且仅当$forall M in RR, exists x in X, x > M$
+    + $-oo$黏附于$X$，当且仅当$forall M in RR, exists x in X, x < M$
 
+    或称
+    + $+oo in overline(X) <=> sup(X) = +oo$
+    + $-oo in overline(X) <=> inf(X) = -oo$
+]
 
+#definition[无穷处的极限][
+    $X subset.eq RR, +oo in overline(X), f:X->RR$是一个函数，称$f(x)$在$X$中沿着$x->+oo$收敛到$L$，当且仅当
+    $
+        forall epsilon in RR^+, exists M in RR, forall x in {x in X: x > M}, abs(f(x) - L) <= epsilon
+    $记作
+    $
+        lim_(x->oo;x in X)f(x) = L
+    $
+    在$-oo$处的收敛情况同理
+]
 
-
-
-
-
-
-
-
+#problem[
+    $(a_n)_(n=0)^oo$是一个实数序列，$a_n$可以看作函数$a_n:NN->RR$，证明
+    $
+        lim_(n->+oo; n in NN)a_n = lim_(n->oo)a_n
+    $也即无穷处的极限定义和无穷序列极限的定义是兼容的
+]
+#proof[
+    + 无穷处的极限$=>$序列的极限\
+        如果极限$lim_(n->+oo;n in NN)a_n$存在，令其为$L$，对于任意的$epsilon in RR^+$，就有
+        $
+            exists M in RR, forall n in {n in NN:n>M}, abs(a_n - L) <= epsilon
+        $取$N = max(0, ceil(M))$，那么就有
+        $
+            forall n >= N, abs(a_n - L) <= epsilon
+        $这说明序列$(a_n)_(n=0)^oo$收敛且极限为$L$，于是就有
+        $
+            lim_(n->oo)a_n = L
+        $
+    + 序列的极限$=>$无穷处的极限\
+        如果极限$lim_(n->oo)a_n$存在，令其为$L$，那么对于任意的$epsilon in RR^+$就有
+        $
+            exists N >= 0, forall n >= N, abs(a_n - L) <= epsilon
+        $取$M = N - 1$，那么$n > M => n > N - 1 => n >= N$，所以就有
+        $
+            forall n in {n in NN: n > M}, abs(a_n - L) <= epsilon
+        $这说明无穷处的极限存在且
+        $
+            lim_(n->+oo; n in NN)a_n = L
+        $
+    于是，无穷处的极限的定义和序列的极限的定义是兼容的
+]
 #pagebreak()
