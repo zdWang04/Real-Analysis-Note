@@ -1,0 +1,292 @@
+#import "@preview/theorion:0.6.0": *
+#import cosmos.fancy: *
+
+= 函数的微分
+
+== 基础定义
+
+#tip-block[
+    使用分析的方法而不是几何的方法去定义和研究微分有若干好处
+    + 不依赖几何公理
+    + 扩展性良好，可以泛化到多变量的情况
+    + 在高于三维的向量微积分中，难以想象几何形状，但是分析并不受影响，反而可以辅助几何直觉
+]
+
+#definition[一点处的微分][
+    $X subset.eq RR, x_0 in X$，同时$x_0$也是$X$的一个极限点，$f:X->RR$是一个函数，如果下列极限收敛到$L$
+    $
+        lim_(x->x_0;x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = L
+    $那么则称$f$在$x_0$处可微且微分为$L$，记作
+    $
+        f'(x_0) = L
+    $
+
+    如果极限不存在，或$x_0 in.not X$，或$x_0$不是极限点，则$f'(x_0)$为未定义，称$f$在$X$中的$x_0$处不可微
+]
+
+#tip-block[
+    定义中格外强调$x_0$是$X$的极限点，也即$x_0 in overline(X without {x_0})$，这是因为微分的定义其实是一个差商的极限，为了让它有定义，逼近$x_0$的$x$就不能取到$x_0$，否则分母为$0$
+]
+
+#proposition[牛顿近似法(Newton's approximation)][
+    $X subset.eq RR$，$x_0$是$X$中的极限点，$f:X->RR$是函数，$L in RR$，那么下列的命题是等价的
+    + $f$在$X$中的$x_0$处可微，有微分为$L$
+    + 对任意$epsilon in RR^+$，存在$delta in RR^+$，使得
+        $
+            forall x in {x in X : abs(x - x_0) <= delta}, abs(f(x) - (f(x_0) + L(x - x_0))) <= epsilon abs(x - x_0)
+        $
+]<proposition:newton-approximation>
+#proof[
+    + 有微分$=>$牛顿近似\
+        如果$f$在$x_0$处可微且微分为$L$，就有
+        $
+            lim_(x->x_0;x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = L
+        $于是对于任意的$epsilon in RR^+$，存在$delta in RR^+$，使得
+        $
+            forall x in {x in X: 0< abs(x - x_0) <= delta}, abs((f(x) - f(x_0))/(x - x_0) - L) <= epsilon
+        $于是就有
+        $
+                 abs(f(x) - f(x_0) - L (x - x_0)) & <= epsilon abs(x - x_0) \
+            => abs(f(x) - (f(x_0) + L (x - x_0))) & <= epsilon abs(x - x_0)
+        $所以在$0 < abs(x - x_0) <= delta$是成立的，对于$x = x_0$的情况，就有
+        $
+            abs(f(x_0) - (f(x_0) + L(x_0 - x_0))) = 0 <= epsilon abs(x_0 - x_0) = 0
+        $牛顿近似自动成立
+    + 牛顿近似$=>$有微分\
+        对任意的$epsilon in RR^+$，存在$delta in RR^+$，当$0 < abs(x - x_0) <= delta, x in X$时有
+        $
+            abs(f(x) - (f(x_0) + L(x - x_0))) <= epsilon abs(x - x_0)
+        $于是就有
+        $
+            abs((f(x) - f(x_0))/(x - x_0) - L) <= epsilon
+        $这说明
+        $
+            lim_(x->x_0 ; x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = L
+        $于是$f$在$X$中的$x_0$处可微且微分为$L$
+
+        牛顿近似对$x = x_0$是自动成立的，但是推可微的时候只需要用$0 < abs(x - x_0) <= delta$就可以了
+]
+
+#proposition[可微蕴含连续性][
+    $X subset.eq RR$，$x_0$是$X$中的极限点，$f:X->RR$是函数，如果$f$在$x_0$处可微，那么也在$x_0$处连续
+]<proposition:differentiable-implies-continuous>
+#proof[
+    由于$f$在$x_0$处可微，那么有
+    $
+        lim_(x->x_0;x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = L in RR
+    $于是有
+    $
+        lim_(x->x_0; x in X without {x_0})f(x) - f(x_0) = L lim_(x->x_0;x in X without {x_0}) x - x_0
+    $由于$x_0$是$X$中的极限点，那么上式即为
+    $
+        lim_(x->x_0; x in X without {x_0})f(x) - f(x_0) = L lim_(x->x_0;x in X without {x_0}) x - x_0 = L 0 = 0
+    $这说明
+    $
+        lim_(x->x_);x in X without {x_0})f(x) = f(x_0)
+    $所以$f$在$x_0$处连续
+]
+
+#definition[在定义域内连续][
+    $X subset.eq RR, f:X->RR$是函数，称$f$在$X$上是可微的，当且仅当$f$在$X$中的任意一个极限点$x_0$上都可微
+]
+
+#corollary[
+    $X subset.eq RR, f:X->RR$，$f$在$X$上可微，那么$f$也在$X$上连续
+]
+#proof[
+    因为$f$在$X$上可微，那么由@proposition:differentiable-implies-continuous 可知$f$在$X$上任意一点连续，也即在$X$上连续
+]
+
+#theorem[微分计算][
+    $X subset.eq RR$，$x_0$是$X$中的极限点，$f:X->RR$和$g:X->RR$是函数
+    + 如果$f:X->{c}, c in RR$是一个常数函数，那么$f$在$x_0$处可微且$f'(x_0) = 0$\
+    + 如果$f: x|->x$是恒等映射，那么$f$在$x_0$处也可微且$f'(x_0) = 1$\
+    + 如果$f, g$在$x_0$处可微，那么$f+g$在$x_0$处也可微且$(f+g)'(x_0) = f'(x_0) + g'(x_0)$\
+    + 如果$f$在$x_0$处可微，$c in RR$，那么$c f$在$x_0$处也可微且$(c f)'(x_0) = c f'(x_0)$\
+    + 如果$f, g$在$x_0$处可微，那么$f-g$在$x_0$处也可微且$(f-g)'(x_0) = f'(x_0) - g'(x_0)$\
+    + 如果$g$在$x_0$处可微，且$forall x in X, g(x) != 0$，那么$1/g$在$x_0$处也可微且$(1/g)'(x_0) = (-g'(x_0))/(g(x_0)^2)$\
+    + 如果$f, g$在$x_0$处可微，且$forall x in X, g(x) != 0$，那么$f/g$在$x_0$处也可微且
+        $
+            (f/g)'(x_0) = (f'(x_0)g(x_0) - f(x_0)g'(x_0))/(g(x_0)^2)
+        $
+]<theorem:differentiable-calculus>
+
+#theorem[链式法则][
+    $X, Y subset.eq RR$，$x_0, y_0$分别为$X, Y$中的极限点，$f:X->Y$满足$f(x_0) = y_0$，并且$f$在$x_0$处可微，$g:Y->RR$在$y_0$处可微，那么$g compose f: X->RR$在$x_0$处也可微，且有
+    $
+        (g compose f)'(x_0) = g'(y_0) f'(x_0)
+    $
+]<theorem:chain-rule>
+
+#problem[$X subset.eq RR$，$x_0$是$X$中的极限点，$f:X->RR$是一个在$x_0$处可微的函数，$Y subset.eq X, x_0 in Y$，证明$f|_Y:Y->RR$在$x_0$处也是可微的，且有相同的微分]
+#proof[
+
+    由于$f$在$X$中的$x_0$上可微，那么有
+    $
+        lim_(x->x_); x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = L in RR
+    $
+
+    由于$x_0$也是$Y$的极限点且$Y subset.eq X$，那么$Y without {x_0} subset.eq X without {x_0}$，由于$x->x_0$时$(f(x) - f(x_0))/(x - x_0) -> L$，那么在$Y without {x_0}$上也有$y->x_0, (f(y) - f(x_0))/(y - x_0) -> L$
+
+    所以限制后的函数在$x_0$上也可微且有相同的微分
+]
+
+#problem[证明@proposition:newton-approximation][见前]
+
+#problem[证明@proposition:differentiable-implies-continuous][见前]
+
+#problem[证明@theorem:differentiable-calculus]
+#proof[
+    + $f:X->{c}$是常数函数，总有$forall x, y in X, f(x) = f(y)$，易有
+        $
+            forall x in X without {x_0}, (f(x) - f(x_0))/(x - x_0) = 0
+        $所以$f$在$x_0$处可微，且有
+        $
+            lim_(x->x_);x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = 0
+        $
+    + $f:X->RR, x|->x$是恒等映射，那么
+        $
+            forall x in X without {x_0}, (f(x) - f(x_0))/(x-x_0) = (x-x_0)/(x-x_0) = 1
+        $所以$f$在$x_0$处可微，且有
+        $
+            lim_(x->x_);x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = 1
+        $
+    + 由于$f, g$在$x_0$处均可微，那么有
+        $
+            lim_(x->x_0;x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = f'(x_0)\
+            lim_(x->x_0;x in X without {x_0}) (g(x) - g(x_0))/(x - x_0) = g'(x_0)
+        $于是有
+        $
+            &lim_(x->x_0;x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) + lim_(x->x_0;x in X without {x_0}) (g(x) - g(x_0))/(x - x_0) \
+            &= lim_(x->x_0;x in X without {x_0}) (f(x) + g(x) - f(x_0) + g(x_0))/(x - x_0)\
+            &= lim_(x->x_0;x in X without {x_0}) ((f+g)(x) - (f+g)(x_0))/(x - x_0)\
+            & = f'(x_0) + g'(x_0)\
+        $这说明$(f+g)$在$x_0$处也是可微的，且微分为$f'(x_0) + g'(x_0)$
+    + 由于$f, g$在$x_0$处均可微，那么有
+        $
+            lim_(x->x_0;x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = f'(x_0)\
+            lim_(x->x_0;x in X without {x_0}) (g(x) - g(x_0))/(x - x_0) = g'(x_0)
+        $此外有恒等式
+        $
+            f(x)g(x) & - f(x_0)g(x_0) \
+                     & = f(x)g(x) -f(x)g(x_0) + f(x)g(x_0) - f(x_0)g(x_0) \
+                     & =f(x)(g(x) - g(x_0)) + (f(x) - f(x_0))g(x_0)
+        $对于$forall x in X without {x_0}$就有
+        $
+            & (f(x)g(x) - f(x_0)g(x_0))/(x-x_0) \
+            & = (f(x)(g(x) - g(x_0)) + g(x_0)(f(x) - f(x_0)))/(x-x_0) \
+            & = f(x) (g(x) - g(x_0))/(x - x_0) + g(x_0) (f(x) - f(x_0))/(x - x_0) \
+        $由于$f, g$在$x_0$是连续的，那么
+        $
+            & lim_(x->x_0;x in X without {x_0}) (f(x)g(x) - f(x_0)g(x_0))/(x-x_0) \
+            & = lim_(x->x_0;x in X without {x_0}) f(x) (g(x) - g(x_0))/(x - x_0) + g(x_0) (f(x) - f(x_0))/(x - x_0) \
+            & = f(x_0) g'(x_0) + g(x_0)f'(x_0)
+        $
+    + $f$在$x_0$处可微，$c f$可以看作常数函数$g(x) = c$和$f$的乘积，易有
+        $
+            (c f)'(x_0) & = (g f)'(x_0) = g'(x_0)f(x_0) + g(x_0)f'(x_0) \
+                        & = 0 f(x_0) + c f'(x_0) \
+                        & = c f'(x_0)
+        $
+    + $f, g$都在$x_0$处可微，$f - g$可以看作函数$f$和函数$-g$相加，就有
+        $
+            (f-g)'(x_0) = f'(x_0) + (-g)'(x_0) = f'(x_0) - g'(x_0)
+        $
+    + $g$在$x_0$处可微，且$g(x)$不会取到$0$，那么对于$forall x in X without {x_0}$就有
+        $
+            & (1/g(x) - 1/g(x_0))/(x - x_0) \
+            & = 1/(g(x)g(x_0)) (g(x_0) - g(x))/(x-x_0) \
+            & = -1/(g(x)g(x_0)) (g(x) - g(x_0))/(x-x_0) \
+        $于是
+        $
+            & lim_(x->x_0;x in X without {x_0}) -1/(g(x)g(x_0)) (g(x) - g(x_0))/(x-x_0) \
+            & = -(g'(x_0))/(g(x_0)^2)
+        $
+    + $f, g$都在$x_0$上连续，$g$不会取到$0$，函数$f/g$相当于函数$f$与$1/g$相乘，就有
+        $
+            (f/g)'(x_0) & = f'(x_0)(1/g(x_0)) + f(x_0) (1/g)'(x_0) \
+                        & = f'(x_0)(1/g(x_0)) + f(x_0) (-(g'(x_0))/(g(x_0)^2)) \
+                        & = (f'(x_0)g(x_0) - f(x_0)g'(x_0))/(g(x_0)^2)
+        $
+]
+
+#problem[$n in NN, f:RR->RR$为函数$f(x) = x^n$，证明$f$在$RR$上可微，且$f'(x) = n x^(n-1)$，规定$n=0$时$n x^(n-1) = 0$]
+#proof[
+    当$n = 0$时，$f(x) = 1$，常数函数在$RR$上可微，且有$f'(x) = 0$，现在归纳性的假设$n$时成立，即$g(x) = x^n$在$RR$上连续且$g'(x) = n x^(n-1)$，开始证明$n+1$的情况
+
+    有$f(x) = x^(n+1) = g(x) x$，由于$g(x)$和$x$在$RR$上可微，那么$f(x) = g(x)x$在$RR$上也可微，进一步的有
+    $
+        f'(x) = g'(x)x + g(x) = n x^(n-1)x + x^n = (n+1)x^n
+    $归纳结束
+]
+
+#problem[$n in ZZ^-, f:RR without {0}->RR, f(x) := x^n$，证明$f$在$RR without {0}$上可微，且有$f'(x) = n x^(n-1)$]
+#proof[
+    取$n in ZZ^-$，那么$-n in ZZ^+$，所以就有
+    $
+        f(x) = x^(n) = 1/x^(-n)
+    $令$g(x) = 1/x^(-n)$，前已经证明$x^(-n)$在$RR$上可微，特别的，在$RR without {0}$上可微，由于$g$是常数函数$1$和$x^(-n)$相除得到，由@theorem:differentiable-calculus 可知$g(x)$也在$RR without {0}$上可微，且有
+    $
+        g'(x) = (1/x^(-n))' = - (-n x^(-n-1))/x^(-2n) = n x^(n-1)
+    $
+]
+
+#problem[证明@theorem:chain-rule]
+#proof[
+    以下讨论中的$g$都是限制在$f(X)$上的
+
+
+    记$f'(x_0) = L, g'(y_0) = M$，对于任意的$epsilon in RR^+$，令
+    $
+        epsilon_1 & = min(1, epsilon/(3(abs(M) + 1))) \
+        epsilon_2 & = epsilon/(3(abs(L) + 1))
+    $
+
+
+    由于$f$在$x_0$处可微，令$L = f'(x_0)$，对于$epsilon_1$，存在$delta_1 in RR^+$使得
+    $
+        abs(x - x_0) <= delta_1 => abs(f(x) - f(x_0) - L (x - x_0)) <= epsilon_1 abs(x - x_0)
+    $
+    进一步的
+    $
+        abs(f(x) - f(x_0)) <= (epsilon_1 + abs(L))abs(x - x_0)
+    $
+    由于$g$在$y_0$处可微，令$M = g'(y_0)$，对于$epsilon_2$，存在$delta_2 in RR^+$使得
+    $
+        abs(y - y_0) <= delta_2 => abs(g(y) - g(y_0) - M(y - y_0)) <= epsilon_2 abs(y - y_0)
+    $
+    由于$f$在$x_0$处连续，那么存在$delta_3 in RR^+$使得
+    $
+        abs(x - x_0) <= delta_3 => abs(f(x) - f(y_0)) <= delta_2
+    $
+    取$delta = min(delta_3, delta_1)$，令$y = f(x)$，于是
+    $
+        & abs(g(f(x)) - g(y_0) - M L(x - x_0)) \
+        & = abs(g(f(x)) - g(y_0) - M L(x - x_0) + M(y - y_0) - M(y - y_0)) \
+        & <= abs(g(f(x)) - g(y_0) - M(y - y_0)) + abs(M) abs(y - y_0 - L(x-x_0)) \
+        & <=epsilon_2 abs(y - y_0) + abs(M) epsilon_1 abs(x - x_0) \
+        & <= epsilon_2 (epsilon_1 + abs(L))abs(x - x_0) + abs(M) epsilon_1 abs(x - x_0) \
+        & = (epsilon_2(epsilon_1 + abs(L)) + abs(M)epsilon_1)abs(x - x_0) \
+        & = (epsilon_2 epsilon_1 + epsilon_2 abs(L) + epsilon_1 abs(M)) abs(x-x_0) \
+        & <= epsilon_2 + (abs(L)epsilon)/(3(abs(L) + 1)) + (abs(M)epsilon)/(3(abs(M)+1))\
+        & <= epsilon/(3(abs(L)+1)) + (abs(L)epsilon)/(3(abs(L) + 1)) + (abs(M)epsilon)/(3(abs(M)+1))) <= epsilon/3 + epsilon/3 + epsilon/3 = epsilon
+    $这说明$g compose f$在$x_0$处是可微的，而且$(g compose f)'(x_0) = g'(y_0)f'(x_0)$
+
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pagebreak()
