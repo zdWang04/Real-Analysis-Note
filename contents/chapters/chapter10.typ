@@ -274,13 +274,137 @@
 
 ]
 
+== 局部最小值，局部最大值和微分
 
+#definition[局部最小/大值][
+    $X subset.eq RR, f:X->RR, x_0 in X$，称
+    + $f$在$x_0$处达到局部最大值，当且仅当存在$delta in RR^+$，使得$f$在${x in X: abs(x - x_0) < delta}$的限制上在$x_0$处取到最大值
+    + $f$在$x_0$处达到局部最小值，当且仅当存在$delta in RR^+$，使得$f$在${x in X: abs(x - x_0) < delta}$的限制上在$x_0$处取到最小值
+]
 
+#proposition[局部极值是驻点][
+    $a, b in RR, f:(a, b)->RR$是函数，$x_0 in (a, b)$且$f$在$x_0$处可微，并且$f$在$x_0$处取得局部最大值或局部最小值，那么$f'(x_0) = 0$
+]<proposition:local-extrema-are-stationary>
+#proof[
+    由于$f$在$x_0$处有局部最大值，那么存在$delta in RR^+$，使得$f$在$R = {x in(a, b): abs(x - x_0) < delta}$的限制(令其为$f|_R$)在$x_0$处取到最大值
 
+    由于$f$在$x_0$处可微，那么$f|_R$在$x_0$处也可微，令$L = (f|_R)' (x_0)$
 
+    + 如果$L > 0$，考查下面的极限
+        $
+            lim_(x->x_0^+; x in R without {x_0}) (f(x) - f(x_0))/(x - x_0) > 0
+        $由于$x->x_0^+$，那么$x > x_0$，由于这个极限最终趋近于正实数，说明存在$x' > x_0, x' in R without {x_0}$使得$f(x') - f(x_0) > 0=>f(x')>f(x_0)$成立，这和$f(x_0)$是$R$上的最大值矛盾
+    + 如果$L < 0$，考查下面的极限
+        $
+            lim_(x->x_0^-; x in R without {x_0}) (f(x) - f(x_0))/(x - x_0) < 0
+        $由于$x->x_0^-$，那么$x < x_0=> x - x_0 < 0$，由于这个极限最终趋近于负实数，那么存在$x' < x_0, x' in R without {x_0}$使得$f(x') - f(x_0) > 0 => f(x') > f(x_0)$成立，这和$f(x_0)$是$R$上的最大值矛盾
+    + 由实数的三歧性，$L=0$
 
+    $f$在$x_0$处取得局部最小值同理
+]
 
+#tip-block[
+    这个命题中指定了$f$定义在一个开区间上，这是因为证明过程需要保证能在$(a, b)$的任一点的两端都能取到值，如果是闭区间$[a, b]$的话，$a$的左侧和$b$的右侧无法取到值
+]
 
+#theorem[罗尔定理(Rolle's theorem)][
+    $a, b in RR, a < b, g:[a, b]->RR$是连续函数且在$(a, b)$上可微，如果$g(a) = g(b)$，那么存在$x in (a, b)$使得$g'(x) = 0$
+]<theorem:rolle-theorem>
+#proof[
+    由于$g$是一个$[a, b]$上的连续函数，那么一定有最大值和最小值$M,m$，分别在$x_max, x_min$处取到
+
+    + $M = m$时，$g$为常数函数，$g'(x) equiv 0$
+    + $M > m$时，由于$g(a) = g(b)$，所以最大最小值不可能同时在端点取到
+        + 如果$x_max in (a, b)$，由@proposition:local-extrema-are-stationary 可知存在$x in (a, b)$使得$g'(x) = 0$
+        + 如果$x_max in {a, b}$，那么$x_min in (a, b)$，再由@proposition:local-extrema-are-stationary 可知存在$x in (a, b)$使得$g'(x) = 0$
+]
+
+#corollary[均值定理][
+    $a, b in RR, a < b, f:[a, b]->RR$是$[a, b]$上连续，$(a, b)$上可微的函数，那么存在$x in (a, b)$使得
+    $
+        f'(x) = (f(b) - f(a))/(b-a)
+    $
+]<corollary:mean-value-theorem>
+#proof[
+    令函数$g:[a, b]->RR$为
+    $
+        g(x) = f(x) - (f(b)-f(a))/(b-a)x
+    $由于$f$在$[a, b]$上连续，$(a, b)$上可微，那么$g$也在$[a, b]$上连续，$(a, b)$上可微，验证易得
+    $
+        g(a) = g(b)
+    $由@theorem:rolle-theorem 可知存在$x in (a, b)$使得$g'(x) = 0$，也即
+    $
+        g'(x) & = f'(x) - (f(b)-f(a))/(b-a) = 0 \
+              & => f'(x) = (f(b)-f(a))/(b-a)
+    $
+]
+
+#problem[证明@proposition:local-extrema-are-stationary][见前]
+
+#problem[举例：$f:(-1, 1)->RR$是连续的且在$0$处取得全局最大值，但是在$0$处不可微，并解释为什么不违背@proposition:local-extrema-are-stationary]
+#solution[
+    取函数
+    $
+        f(x) = cases(x+1 &\, x in (-1, 0), -x+1 &\, x in [0, 1))
+    $有$f(0-) = f(0+) = 1$是连续的，并且在$x = 0$处有全局最大值$f(0) = 1$，但是在$x = 0$处不可微，因为$f'(0-) = 1 != f'(0+) = -1$
+
+    @proposition:local-extrema-are-stationary 中要求了取到局部最大/最小值的$x_0$处也要是可微的，这个例子不满足该条件，不在命题的处理范围内
+]
+
+#problem[举例：$g:(-1, 1)->RR$是可微的，并且$g'(0) = 0$，但是$x = 0$处既不是局部最大值也不是局部最小值]
+#solution[
+    取函数
+    $
+        g(x) = x^3, x in (-1, 1)
+    $易知$g$在$(-1, 1)$上可微，且$g'(x) = 3 x^2$，所以$g'(0) = 0$，但是$x = 0$处既不是局部最大值也不是局部最小值
+
+    @proposition:local-extrema-are-stationary 要求$x_0$处可微且$x_0$是一个局部极值，才能得到$g'(x_0) = 0$，这个函数不满足该条件，不在命题的处理范围内
+]
+
+#problem[证明@theorem:rolle-theorem][见前]
+
+#problem[证明@corollary:mean-value-theorem][见前]
+
+#problem[
+    $M in RR^+, f:[a, b]->RR$是$[a, b]$上连续，$(a, b)$上可微的函数，满足$forall x in (a, b), abs(f'(x)) <= M$，证明
+    $
+        forall x, y in [a, b], abs(f(x) - f(y)) <= M abs(x - y)
+    $
+]
+#proof[
+    任取$x, y in [a, b]$
+    + 如果$x = y$，那么$f(x) - f(y) = 0, x - y = 0$，所以
+        $
+            abs(f(x) - f(y)) <= M abs(x - y)
+        $成立
+    + 如果$x < y$，那么将$f$限制在$[x, y]$上，由于$f$在$[a, b]$上连续，在$(a, b)$上可微，那么在$[x, y]$上也连续，在$(x, y)$上也可微，由@corollary:mean-value-theorem 可知，存在$c in (x,y)$使得
+        $
+            f'(c) = (f(y) - f(x))/(y-x)
+        $由于$forall x in (a, b), abs(f'(x)) <= M$，那么就有
+        $
+            abs((f(y) - f(x))/(y-x)) <= M => abs(f(x) - f(y)) <= M abs(y - x)
+        $
+    + 如果$x > y$，交换$x, y$的角色，划归为$x < y$的情况
+
+    综上，在所有关系中都成立，由于$x, y$是任取的，那么在$[a, b]$上是成立的
+]
+
+#tip-block[
+    满足$abs(f(x) - f(y)) <= M abs(x - y)$的函数叫作 *常数为M的Lipschitz 函数*，这个习题说明了导函数有界的函数是 Lipschitz 连续的
+]
+
+#problem[$f:RR->RR$是可微的，且$f'$是有界函数，证明$f$是一致连续的]
+#proof[
+    $f$是$RR$上可微的，那么也是$RR$上连续的，且$f'$是有界函数，令界为$M in RR^+$，根据Lipschitz 命题有
+    $
+        forall x, y in RR, abs(f(x) - f(y)) <= M abs(x - y)
+    $任选$epsilon in RR^+$，取$delta = epsilon/M in RR^+$，于是就有
+    $
+        abs(f(x) - f(y)) <= M abs(x - y) <= M delta = epsilon
+    $这说明$f$在$RR$上一致连续
+]
+
+== 单调函数的微分
 
 
 
