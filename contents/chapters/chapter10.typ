@@ -498,6 +498,137 @@
 
 == 逆函数和微分
 
+#lemma[$X, Y subset.eq RR, f:X->Y$是可逆函数，逆函数为$f^(-1):Y->X$，$x_0, y_0$分别是$X, Y$中的极限点，且$y_0 = f(x_0)$，如果$f$在$x_0$处可微，且$f^(-1)$在$y_0$处也可微，那么有
+    $
+        (f^(-1))'(y_0) = 1/(f'(x_0))
+    $
+]
+#proof[
+    有恒等式
+    $
+        f^(-1)(f(x)) = x
+    $由@theorem:chain-rule 就有
+    $
+        (f^(-1))' (f(x_0))f'(x_0) = 1
+    $由于$f(x_0) = y_0$且$f$在$x_0$处可微，那么有
+    $
+        (f^(-1))(y_0) = 1/(f'(x_0))
+    $
+]
+
+#tip-block[
+    这个引理没有显式强调$f'(x_0) != 0$，因为这个条件其实蕴含在了$f^(-1)$在$y_0$处可微中，倘若$f'(x_0) = 0$，那么$(f^(-1))'$在$y_0$处没有定义，这也就不在该引理的讨论范围内了
+]
+
+#theorem[逆函数定理][
+    $X, Y subset.eq RR, f:X->Y$是函数，有逆函数$f^(-1):Y->X$，$x_0, y_0$分别是$X, Y$中的极限点且$f(x_0) = y_0$，如果$f$在$x_0$处可微，$f^(-1)$在$y_0$处连续且$f'(x_0) != 0$，那么$f^(-1)$在$y_0$处可微且有
+    $
+        (f^(-1))'(y_0) = 1/(f'(x_0))
+    $
+]
+#proof[
+    由于$f$在$x_0$处可微，记作$f'(x_0)$，那么有
+    $
+        lim_(x->x_0; x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = f'(x_0)
+    $所以任意满足$n->oo, x_n->x_0$的序列$(x_n)_(n=0)^oo subset.eq X without {x_0}$，使得下列极限存在
+    $
+        lim_(n->x_0; x in X without {x_0}) (f(x_n) - f(x_0))/(x_n - x_0) = f'(x_0)
+    $由于$f$有逆函数，那么$f$是单射，所以$x!=x_0=>f(x)!=f(x_0)$，且条件有$f'(x_0) != 0$，那么
+    $
+        forall n in NN, (f(x_n) - f(x_0))/(x - x_0) != 0
+    $所以就有
+    $
+        lim_(n->x_0; x in X without {x_0}) (x_n - x_0)/(f(x_n) - f(x_0)) = 1/(f'(x_0))
+    $由于$f$存在逆函数，且$f^(-1)$在$y_0$处连续，于是有序列$(y_n)_(n=0)^oo$满足
+    $
+        forall n in NN, x_n = f^(-1)(y_n)
+    $特别的，有$f^(-1)(y_0) = x_0$，易知$(y_n)_(n=0)^oo subset.eq Y$，代换就有
+    $
+        lim_(n->oo) (f^(-1)(y_n) - f^(-1)(y_0))/(f(f^(-1)(y_n)) - f(f^(-1)(y_0))) = lim_(n->oo) (f^(-1)(y_n) - f^(-1)(y_0))/(y_n - y_0) = (f^(-1))'(y_0) = 1/(f'(x_0))
+    $
+
+]
+
+#problem[$n in ZZ^+, g:RR^+->RR^+$是函数，定义为$g(x) = x^(1/n)$，证明：
+    + $g$在$RR^+$上连续
+    + $g$在$RR^+$上可微，且$g'(x) = 1/n x^(1/n - 1)$
+]
+#proof[
+    + 前已证，定义在$(0, oo)$上的实指数的幂函数都是连续的，$forall n in ZZ^+, 1/n in RR$，那么$g$也是连续的
+    + 对于任意$x , y in RR^+$，如果$g(x) = g(y)$，就有
+        $
+            x^(1/n) = y^(1/n) => x = y
+        $所以$g$是单射，任取$y in RR^+$，就有$y^n in RR^+$，使得$g(y^n) = y$，说明$g$是满射，于是$g$是双射，所以$g$存在逆函数
+        $
+            g^(-1)(y) = y^n, y in RR^+
+        $由于$g^(-1)$在$RR^+$上可微，$g$在$RR^+$上连续，于是对于任意$x in RR^+$有
+        $
+            (g^(-1))'(y) = 1/(g'(x)) = n y^(n-1) => g'(x) = 1/n x^(1/n-1)
+        $
+]
+
+#problem[
+    $q in QQ, f:RR^+->RR$是函数，定义为$f(x) = x^q$，证明：
+    + $f$在$RR^+$上可微，且$f'(x) = q x^(q - 1)$
+    + $forall q in QQ, lim_(x->1;x in RR^+ without {1}) (x^q - 1)/(x - 1) = q$
+]
+#proof[
+    + 由于$q in QQ$，那么可以写为$q = a/b, a in ZZ, b in ZZ^+$，于是
+        $
+            f(x) = x^q = (x^(1/b))""^a
+        $令$g(x) = x^(1/b)$，所以$f(x) = (g(x))^a$，易知函数$g$和$x|->x^a$都是可微的，且复合点一致，所以$f$也是可微的，由@theorem:chain-rule 就有
+        $
+            f'(x) & = a (g(x))^(a - 1) g'(x) = a (g(x))^(a - 1) 1/b x^(1/b-1) \
+                  & = a/b x^(a/b - 1/b + 1/b - 1) = a/b x^(a/b - 1) \
+                  & = q x^(q - 1)
+        $
+    + 由于即证明$x = 1$时的微分是$q$，易有
+        $
+            f'(1) = q times 1^(q - 1) = q
+        $
+]
+
+#problem[
+    $alpha in RR, f:RR^+ ->RR$是函数，定义为$f(x) = x^alpha$，证明：
+    + 证明
+        $
+            lim_(x->1; x in RR^+ without {1}) (f(x) - f(1))/(x - 1) = alpha
+        $
+    + 证明$f$在$RR^+$上可微，且$f'(x) = alpha x^(alpha - 1)$
+]
+#proof[
+    + 由于$alpha in RR$，那么存在有理数$q, r in QQ$使得，且可以任意小
+        $
+            q < alpha < r
+        $当$x > 1$时，由指数函数的单调性就有
+        $
+            x^q < x^alpha < x^r
+        $进一步有
+        $
+            (x^q - 1)/(x - 1) < (x^alpha - 1)/(x - 1) < (x^r - 1)/(x - 1)
+        $前已证有理数指数的幂函数在$x = 1$处的微分是指数，由夹逼定理那么就有
+        $
+            q <= lim_(x->1^+) (x^alpha - 1)/(x - 1) <= r
+        $由于$q < alpha < r$且$q - r$可以任意小，那么有
+        $
+            lim_(x->1^+) (x^alpha - 1)/(x - 1) = alpha
+        $类似的$x=1$的左极限也可以获得，也是$alpha$，于是就有
+        $
+            lim_(x->1;x in RR^+ without {1}) (x^alpha - 1)/(x -1) = alpha
+        $
+    + 对任意$x_0 in RR^+$，有恒等式
+        $
+            forall x in RR^+ without {x_0}, (x^alpha - x_0^alpha)/(x-x_0) = x_0^(alpha-1) ((x/x_0)^alpha - 1)/(x/x_0 - 1)
+        $令$u = x / x_0$，于是$x->x_0$时，$u->1$，结合上一问的结果，就有
+        $
+            lim_(x->x_0; x in RR^+ without {x_0}) (x^alpha - x_0^alpha)/(x - x_0) &= lim_(u->1; u in RR^+ without {1}) x_0^(alpha-1) ((x/x_0)^alpha - 1)/(x/x_0 - 1)\
+            &= alpha x_0^(alpha - 1) in RR^+
+        $所以$f$在$RR^+$上是可微的，且$f'(x) = alpha x^(alpha - 1)$
+]
+
+
+
+
 
 
 
