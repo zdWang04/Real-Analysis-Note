@@ -390,7 +390,7 @@
 ]
 
 #tip-block[
-    满足$abs(f(x) - f(y)) <= M abs(x - y)$的函数叫作 *常数为M的Lipschitz 函数*，这个习题说明了导函数有界的函数是 Lipschitz 连续的
+    满足$abs(f(x) - f(y)) <= M abs(x - y)$的函数叫作 常数为M的Lipschitz 函数，这个习题说明了导函数有界的函数是 Lipschitz 连续的
 ]
 
 #problem[$f:RR->RR$是可微的，且$f'$是有界函数，证明$f$是一致连续的]
@@ -405,6 +405,98 @@
 ]
 
 == 单调函数的微分
+
+#proposition[单调性和微分的正负][$X subset.eq RR$，$x_0$是$X$中的极限点，$f:X->RR$是一个函数，如果$f$单调递增且$f$在$x_0$处可微，那么有$f'(x_0) >= 0$；如果$f$单调递减且在$f$在$x_0$处可微，那么有$f'(x_0) <= 0$]<proposition:monotone-to-derivatives>
+#proof[
+    由于$f$单调递增，那么
+    $
+        forall x, y in X, x <= y => f(x) <= f(y)
+    $由于$f$在$x_0$处可微，那么极限
+    $
+        f'(x_0) = lim_(x->x_0; x in X without {x_0}) (f(x) - f(x_0))/(x - x_0) = L
+    $存在，那么左右极限也存在且都等于$L$；当$x < x_0$时总有$f(x) <= f(x_0)$，于是$f'(x_0-) >= 0$，当$x > x_0$时，总有$f(x) >= f(x_0)$，于是$f'(x_0+) >= 0$，那么就有
+    $
+        f'(x_0) = f'(x_0-) = f'(x_0+) >= 0
+    $
+
+    单调递减函数同理
+]
+
+#proposition[微分$=>$单调性][
+    $a, b in RR, a < b, f:[a, b]->RR$是可微函数，如果$forall x in [a, b], f'(x) > 0$，那么$f$是严格单调递增的；如果$forall x in [a, b], f'(x) < 0$，那么$f$是严格单调递减的；如果$forall x in [a, b], f'(x) = 0$那么$f$是常数函数
+]<proposition:derivatives-to-monotone>
+#proof[
+    + $f$的微分总严格大于$0$时\
+        任选$x, y in [a, b]$且$x < y$，由于$f$在$[a, b]$上可微，那么$f$在$[x, y]$上也可微，由@corollary:mean-value-theorem 可知存在$c in [x, y]$使得
+        $
+            f'(c) = (f(y) - f(x))/(y - x)
+        $由于$y-x>0$且$f$在$[x, y]$上的微分严格大于$0$，就有
+        $
+            (f(y) - f(x))/(y - x) > 0 => f(y) - f(x) > 0
+        $所以$f$在$[a, b]$上严格单调递增
+    + $f$的微分总严格小于$0$时\
+        任选$x, y in [a, b]$且$x < y$，由于$f$在$[a, b]$上可微，那么$f$在$[x, y]$上也可微，由@corollary:mean-value-theorem 可知存在$c in [x, y]$使得
+        $
+            f'(c) = (f(y) - f(x))/(y - x)
+        $由于$y-x>0$且$f$在$[x, y]$上的微分严格小于$0$，就有
+        $
+            (f(y) - f(x))/(y - x) < 0 => f(y) - f(x) < 0
+        $所以$f$在$[a, b]$上严格单调递减
+    + $f$的微分总等于$0$时\
+        任选$x, y in [a, b]$且$x < y$，由于$f$在$[a, b]$上可微，那么$f$在$[x, y]$上也可微，由@corollary:mean-value-theorem 可知存在$c in [x, y]$使得
+        $
+            f'(c) = (f(y) - f(x))/(y - x)
+        $由于$y-x>0$且$f$在$[x, y]$上的微分等于$0$，就有
+        $
+            (f(y) - f(x))/(y - x) = 0 => f(y) - f(x) = 0 => f(x) = f(y)
+        $所以$f$在$[a, b]$上是常数函数
+]
+
+#problem[证明@proposition:monotone-to-derivatives][见前]
+
+#problem[举例：函数$f:RR->RR$在$RR$上单调递增且可微的，但是在$x = 0$处的微分为$0$，解释为什么不违背@proposition:monotone-to-derivatives]
+#solution[
+    取函数
+    $
+        f(x) = x^3
+    $该函数$RR$上严格单调递增，且在$x = 0$处的微分为$f'(0) = 3 times 0^2 = 0$
+
+    命题声称单调递增$=> f'(x) >= 0$，这个例子包括在$f'(x) = 0$的情况中，并不违背命题
+]
+
+#problem[举例：$f:RR->RR$在$RR$上严格单调递增且可微，但是$f'(0)=0$，为什么不违背@proposition:monotone-to-derivatives 和@proposition:derivatives-to-monotone]
+#solution[
+    取函数
+    $
+        f(x) = x^3
+    $上一问中已经回答了它不违背@proposition:monotone-to-derivatives
+
+    @proposition:derivatives-to-monotone 声称在定义域所有地方的微分均为$0$才是常数函数，但是$f$只在$x = 0$处才是$0$，其他地方并不是$0$
+]
+#tip-block[
+    这个例子很有意思，一个函数在某些点处的微分取到$0$，却不一定会影响整体的严格单调性；那么具体是多少点呢？
+    考虑集合$Z = {x in RR: f'(x) = 0}$
+    + 如果$Z$是一个有限集合，严格单调性不会被破坏
+    + 如果$Z$是一个可数集合，严格单调性不会被破坏
+    + 如果$Z$是一个不可数集合，严格单调性可能会被破坏，比如存在$[a, b] subset.eq Z$时，会出现一个“平台区间”，在这个区间上$f$不再是严格单调递增的了；另一方面，如果$Z$中不可数无穷个$x$没有“扎堆”成一个区间，那么严格单调性还是成立的
+]
+
+
+#problem[证明@proposition:derivatives-to-monotone][见前]
+
+#problem[举例：$X subset.eq RR, f:X->RR$在$X$上可微，且$X$上的微分恒正，但是$f$不是严格单调递增的]
+#solution[
+    考虑$X = (-2, -1) union (1, 2)$，取函数
+    $
+        f(x) = cases(x &\, x in (-2, -1), x - 3 &\, x in (1, 2))
+    $易知在$X$上是可微的，且微分恒为$1$，但不是严格单调递增的，比如
+    $
+        f(-1.5) & = -1.5 \
+         f(1.5) & = -1.5 \
+    $这并没有违背@proposition:derivatives-to-monotone ，因为这个命题是建立在一个连续闭区间上的，这里的两个开区间的并集不在该命题的处理范围内
+]
+
+== 逆函数和微分
 
 
 
