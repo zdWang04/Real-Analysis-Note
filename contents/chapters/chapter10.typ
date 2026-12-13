@@ -582,7 +582,7 @@
                   & = a/b x^(a/b - 1/b + 1/b - 1) = a/b x^(a/b - 1) \
                   & = q x^(q - 1)
         $
-    + 由于即证明$x = 1$时的微分是$q$，易有
+    + 即证明$x = 1$时的微分是$q$，易有
         $
             f'(1) = q times 1^(q - 1) = q
         $
@@ -626,14 +626,81 @@
         $所以$f$在$RR^+$上是可微的，且$f'(x) = alpha x^(alpha - 1)$
 ]
 
+== 洛必达法则
 
+#proposition[洛必达法则I(L'Hôpital's rule I)][
+    $X subset.eq RR, f:X->RR, g:X->RR$是函数，且$x_0$是$X$中的极限点，如果$f(x_0) = g(x_0) = 0$且$f, g$在$x_0$处可微且$g'(x_0) != 0$，那么存在$delta in RR^+$，使得任意$x in {x in X: 0 < abs(x-x_0) < delta}$，$g(x) != 0$且有
+    $
+        lim_(x->x_0; x in {x in X: 0 < abs(x - x_0) < delta}) f(x)/g(x) = (f'(x_0))/(g'(x_0))
+    $
+]<proposition:l-hopitallrule-I>
+#proof[
+    由于$g$在$x_0$处可微，那么由@proposition:newton-approximation 可知，对于任意$epsilon in RR^+$，存在$delta in RR^+$使得
+    $
+        forall x in {x in X: abs(x - x_0) <= delta}=> abs(g(x) - g(x_0) - g'(x_0)(x-x_0)) <= epsilon abs(x -x_0)
+    $由于$g(x_0) = 0$，那么就有
+    $
+        abs(g(x) - g'(x_0)(x - x_0)) <= epsilon abs(x - x_0)
+    $特别的，令$epsilon < abs(g'(x_0))/2 in RR^+$，就有
+    $
+        abs(g(x)) >= (abs(g'(x_0)) - epsilon)abs(x-x_0) = (abs(g'(x_0)))/2 abs(x - x_0) > 0
+    $在$x in {x in X: 0 < abs(x - x_0) < delta}$时，$g(x) != 0$，令该空心邻域为$D$
 
+    由于$f, g$在$x_0$处可微，而且$g'(x_0) != 0$，那么$(f'(x_0))/(g'(x_0))$是有定义的，由于$x_0$处$f, g$都连续且$f(x_0) = g(x_0) = 0$，那么就有
+    $
+        (f'(x_0))/(g'(x_0)) &= lim_(x->x_0; x in D) ((f(x) - f(x_0))/(x-x_0))/((g(x) - g(x_0))/(x-x_0)) \
+        &= lim_(x->x_0; x in D) (f(x) - f(x_0))/(g(x) - g(x_0))\
+        &= lim_(x->x_0; x in D) (f(x))/(g(x)) \
+        &= (f(x_0))/(g(x_0))
+    $
+]
 
+#proposition[洛必达法则II(L'Hôpital's rule II)][
+    $a, b in RR, a < b, f:[a, b]->RR, g:[a, b]->RR$，$f ,g$在$[a, b]$上连续，在$(a, b]$上可微，如果$f(a) = g(a) = 0$，$g'$在$(a, b]$上非零，且
+    $
+        lim_(x->a; x in (a, b]) (f'(x))/(g'(x)) = L
+    $那么在$(a, b]$上$g(x) != 0$且
+    $
+        lim_(x->a; x in (a, b]) (f(x))/(g(x)) = lim_(x->a; x in (a, b]) (f'(x))/(g'(x)) = L
+    $
+]
+#proof[
+    首先证明在$(a, b]$上$g(x) != 0$，假设存在$y in (a, b]$使得$g(y) = 0$，由于$g(a) = 0$，$g$在$[a, b]$上连续，$(a, b)$上可微，根据@corollary:mean-value-theorem 可知存在$c in (a, y)$使得
+    $
+        g'(c) = (g(a) - g(y))/(a - y) = 0
+    $这和$g'(x)$在$(a, b]$上非零矛盾，所以在$(a, b]$上$g(x) != 0$
 
+    欲证
+    $
+        lim_(x->a; x in (a, b]) (f(x))/(g(x)) = L
+    $即需证明任意$(x_n)_(n=1)^oo subset.eq (a, b]$满足$x_n->a$都有
+    $
+        lim_(n->oo) = (f(x_n))/(g(x_n)) = L
+    $对于给定的$x_n$，定义函数$h_n:[a, x_n]->RR$为
+    $
+        h_n (x) = f(x)g(x_n) - g(x)f(x_n)
+    $该函数在$[a, x_n]$上连续且可微
+    $
+        h_n^' (x) = g(x_n)f'(x) - f(x_n)g'(x)
+    $另外$x = a$或$x = x_n$时$h_n (x) = 0$，由@theorem:rolle-theorem 可知，存在$y_n in (a, x_n)$满足$h'(y_n) = 0$，那么有
+    $
+        g(x_n)f'(y_n) = f(x_n)g'(y_n) => (f(x_n))/(g(x_n)) = (f'(y_n))/(g'(x_n))
+    $于是就有
+    $
+        lim_(n->oo) (f(x_n))/(g(x_n)) = lim_(n->oo) (f'(y_n))/(g'(x_n)) = L
+    $
+]
 
-
-
-
+#problem[证明@proposition:l-hopitallrule-I][见前]
+#problem[
+    这个极限使用洛必达法则会得到错误的结果，为什么
+    $
+        lim_(x->0) x/(1+x) = lim_(x->0)1/1 = 1
+    $
+]
+#solution[
+    由于函数$f(x) = 1 + x$，在$x = 0$处$f(0) = 1 + 0 = 1$，洛必达法则要求$x->x_0$时$f(x_0) = g(x_0) = 0$，不合条件
+]
 
 
 #pagebreak()
