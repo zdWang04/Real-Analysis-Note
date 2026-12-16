@@ -391,18 +391,208 @@
 
 == 上黎曼积分与下黎曼积分
 
+#definition[函数的主控][
+    $f:I->RR, g:I->RR$，称
+    + $f$是$g$的主控(Majorization)，当且仅当$forall x in I, f(x) >= g(x)$
+    + $g$是$f$的次控(Minorizes)，当且仅当$forall x in I, g(x) <= f(x)$
+]
 
+#definition[上下黎曼积分][
+    $f:I->RR$是有界区间$I$上的有界函数，定义
+    + 上黎曼积分为
+        $
+            overline(integral)_I f := inf{ p.c. integral_I g : g "majorizes" f}
+        $其中$g$是$I$上的分段常数函数
+    + 下黎曼积分为
+        $
+            underline(integral)_I f := sup{p.c. integral_I g: g "minorizes" f}
+        $其中$g$是$I$上的分段常数函数
+]
 
+#tip-block[
+    这个定义形似上下极限点，上极限点是无穷个子序列上确界的下确界，上黎曼积分是主控于原函数的分段常数积分的下确界
+]
 
+#lemma[有界函数在有界区间上的上下黎曼积分是实数][
+    $f:I->RR$是有界区间$I$上的有界函数，以$M in RR^+$为界，那么有
+    $
+        -M abs(I) <= underline(integral)_I f <= overline(integral)_I f <= M abs(I)
+    $
+]
+#proof[
+    取$g:I->RR, g(x) = M$，这是一个常数函数，也是$I$上的一个分段常数函数，且有
+    $
+        forall x in I, g(x) = M >= f(x)
+    $所以$g$是$f$的主控，那么就有
+    $
+        overline(integral)_I f <= p.c. integral_I g = M abs(I)
+    $类似的，取$g(x) = -M$会有
+    $
+        underline(integral)_I f >= p.c. integral_I g = -M abs(I)
+    $任取分段连续函数$g, h$分别是$f$的主控和次控，那么就有
+    $
+        forall x in I, g(x) >= f(x) >= h(x)
+    $所以
+    $
+        p.c. integral_I g >= p.c. integral_I h
+    $在$h$上取上确界就有
+    $
+        p.c. integral_I g >= underline(integral)_I f
+    $在$g$上取下确界就有
+    $
+        overline(integral)_I f >= underline(integral)_I f
+    $
+]
 
+#definition[黎曼积分][
+    $f:I->RR$是有界区间$I$上的有界函数，如果$underline(integral)_I f = overline(integral)_I f$，那么称$f$在$I$上是黎曼可积的，定义黎曼积分为
+    $
+        integral_I f := underline(integral)_I f = overline(integral)_I f
+    $
+]
 
+#lemma[黎曼积分和分段常数积分一致(且更牛逼)][
+    $f:I->RR$是有界区间$I$上的分段常数函数，那么$f$是黎曼可积的，且有
+    $
+        integral_I f = p.c. integral_I f
+    $
+]<lemma:riemann-consist-pc-func>
+#proof[
+    任选$f$的分段常数函数主控$g$，总有$forall x in I, g(x) >= f(x)$，所以
+    $
+        p.c. integral_I f <= p.c. integral_I g => overline(integral)_I f = p.c. integral_I f
+    $类似的取$f$的分段常数函数次控，可得
+    $
+        underline(integral)_I f = p.c. integral_I f
+    $所以$f$是黎曼可积的，且有
+    $
+        integral_I f = p.c. integral_I f
+    $
+]
+#tip-block[
+    + 这个引理说明黎曼积分和之前的分段常数积分是一致的，且泛用性更好，那么分段连续积分可以被抛弃了
+    + 同时可以看到如果$I$为单元素集合或空集，$integral_I f = 0$
+]
 
+#definition[黎曼和][
+    $f:I->RR$是有界区间$I$上的有界函数，令$parti$是$I$的分割，定义
+    + 上黎曼和为
+        $
+            U(f, parti) := sum_(J in parti: J != emptyset) (sup_(x in J) f(x)) abs(J)
+        $
+    + 下黎曼和为
+        $
+            L(f, parti) := sum_(J in parti: J != emptyset) (inf_(x in J) f(x)) abs(J)
+        $
+]
 
+#lemma[分段常数积分和上下黎曼和的关系][
+    $f:I->RR$是有界区间$I$上的有界函数，$parti$是$I$的分割，$g$是$f$的主控且是相对于$parti$的分段常数函数，那么有
+    $
+        p.c. integral_I g >= U(f, parti)
+    $$h$是$f$的次控且是相对于$parti$的分段常数函数，那么有
+    $
+        p.c. integral_I h <= L(f, parti)
+    $
+]<lemma:pc-func-relation-riemann-sum>
+#proof[
+    由于$g$是$f$的主控函数，且在$parti$上是分段常数函数，那么就有
+    $
+        forall J in parti, forall x in J, g(x) >= f(x)
+    $令$g$在每个$J$上的常数值为$c_g_J$
+    $
+        forall x in J, c_g_J >= f(x) => c_g_J >= sup_(x in J)f(x)
+    $所以
+    $
+        p.c. integral_I g = sum_(J in parti:J != emptyset) c_g_J abs(J) >= sum_(J in parti: J != emptyset) (sup_(x in J)f(x)) abs(J) = U(f, parti)
+    $类似的也有
+    $
+        p.c. integral_I h <= L(f, parti)
+    $
+]
 
+#proposition[上下黎曼积分和上下黎曼和的关系][
+    $f:I->RR$是有界区间$I$上的有界函数，那么有
+    $
+        overline(integral)_I f = inf{U(f, parti): parti "is partition of I"}\
+        underline(integral)_I f = sup{L(f, parti): parti "is partition of I"}
+    $
+]<proposition:riemann-integral-relation-riemann-sum>
+#proof[
+    任取$I$的分割$parti$，以及相对于$parti$的分段常数函数$g$，$g$是$f$的主控
 
+    由@lemma:pc-func-relation-riemann-sum 可知
+    $
+        p.c. integral_I g >= U(f, parti)\
+    $同时取下确界就有
+    $
+        overline(integral)_I f = inf{p.c. integral_I g: g "majorizes" f} >= inf{U(f, parti): parti "is partition of I"}
+    $假设
+    $
+        overline(integral)_I f > inf{U(f, parti): parti "is partition of" I}
+    $那么存在$parti'$使得
+    $
+        overline(integral)_I f > U(f, parti')
+    $由于
+    $
+        U(f, parti') = sum_(J in parti')sup_(x in J)(f(x)) abs(J)
+    $对任意$J in parti'$，令$M_J = sup_(x in J)(f(x))$，所以就有
+    $
+        overline(integral)_I f > sum_(J in parti')M_J abs(J)
+    $令$m:I->RR$是相对于$parti'$的分段常数函数，定义为$forall J in parti', forall x in J, m(x) = M_J$，那么$m$是$f$的一个主控函数，于是就有
+    $
+        overline(integral)_I f > p.c. integral_I m
+    $但是
+    $
+        overline(integral)_I f = inf{p.c. integral_I g: g "majorizes" f} <= integral_I m
+    $矛盾，所以
+    $
+        overline(integral)_I f = inf{U(f, parti): parti "is partition of" I}
+    $
 
+    类似的，对于下黎曼积分有
+    $
+        underline(integral)_I f = sup{L(f, parti): parti "is partition of" I}
+    $
+]
 
+#problem[$f:I->RR, g:I->RR, h:I->RR$，证明如果$f$是$g$的主控，$g$是$h$的主控，那么$f$也是$h$的主控；如果$f$和$g$互为主控，那么$f = g$]
+#proof[
+    + 由于$f$是$g$的主控，$g$是$h$的主控，那么有
+        $
+            forall x in I, f(x) >= g(x), g(x) >= h(x) => f(x) >= h(x)
+        $那么$f$也是$h$的主控
+    + 由于$f$和$g$互为主控，那么
+        $
+            forall x in I, f(x) >= g(x), f(x) <= g(x) => f(x) = g(x)
+        $所以$f = g$
+]
 
+#problem[$f:I->RR, g:I->RR, h:I->RR$是函数，如果$f$是$g$的主控，那么$f+h$是否是$g+h$的主控，$f h$是否$g h$的主控；如果$c in RR$，那么$c f$是否是$c g$的主控]
+#proof[
+    由于$f$是$g$的主控，那么有
+    $
+        forall x in I, f(x) >= g(x)
+    $
+    + 对于$f+h$和$g+h$就有
+        $
+            forall x in I, f(x) >= g(x) => f(x) + h(x) >= g(x) + h(x) => (f+h)(x) >= (g+h)(x)
+        $于是$f+h$是$g+h$的主控
+    + 对于$f h$和$g h$，如果$forall x in I, h(x) >= 0$，那么有
+        $
+            forall x in I, f(x)h(x) >= g(x)h(x) => (f h)(x) >= (g h)(x)
+        $此时$f h$是$g h$的主控，但是如果$exists x_0 in I, h(x) < 0$，就有
+        $
+            f(x_0) h(x_0) < g(x_0) h(x_0)
+        $所以$f h$不总是$g h$的主控
+    + 不妨将实数$c$看作常数函数$forall x in I, t(x) = c$，由(2)的结果可知，只有$c >= 0$时，$c f$才是$c g$的主控
+]
 
+#problem[证明@lemma:riemann-consist-pc-func][见前]
 
+#problem[证明@lemma:pc-func-relation-riemann-sum][见前]
+
+#problem[证明@proposition:riemann-integral-relation-riemann-sum][见前]
+
+== 黎曼积分基本性质
 #pagebreak()
