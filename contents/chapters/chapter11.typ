@@ -594,5 +594,307 @@
 
 #problem[证明@proposition:riemann-integral-relation-riemann-sum][见前]
 
-== 黎曼积分基本性质
+== 黎曼积分的性质
+
+#theorem[黎曼积分定律][
+    $I$是有界区间，$f:I->RR, g:I->RR$是$I$上的有界函数，$f, g$在$I$上是黎曼可积的，那么
+    + $f+g$是黎曼可积的，且
+        $
+            integral_I (f + g) = integral_I f + integral_I g
+        $
+    + $c in RR$，$c f$也是黎曼可积的，且
+        $
+            integral_I (c f) = c integral_I f
+        $
+    + $f-g$是黎曼可积的，且
+        $
+            integral_I (f - g) = integral_I f - integral_I g
+        $
+    + 如果$forall x in I, f(x) >= 0$，那么
+        $
+            integral_I f >= 0
+        $
+    + 如果$forall x in I, f(x) >= g(x)$，那么
+        $
+            integral_I f >= integral_I g
+        $
+    + 如果$forall x in I, f(x) = c, c in RR$，那么$f$是黎曼可积的
+        $
+            integral_I f = c abs(I)
+        $
+    + 如果$I subset.eq J$且$J$是一个有界区间，函数$F:J->RR$被定义为
+        $
+            F(x) := cases(f(x)&\, x in I, 0 &\, x in.not I)
+        $那么$F$也是黎曼可积的
+        $
+            integral_J F = integral_I f
+        $
+    + 如果${J, K}$是$I$的一个分割，$f|_J :J->RR$是$J$上的黎曼可积函数，$f|_K:K->RR$是$K$上的黎曼可积函数，那么
+        $
+            integral_I f = integral_J f|_J + integral_K f|_K
+        $
+]<theorem:riemann-integral-law>
+#proof[
+    + 取$I$的分割$parti$，那么对任意$J in parti$
+        $
+            inf_(x in J)f(x) + inf_(x in J)g(x)<= inf_(x in J)(f(x) + g(x)) <= sup_(x in J)(f(x) + g(x)) <= sup_(x in J)f(x) + sup_(x in J)g(x)
+        $所以有
+        $
+            L(f, parti) + L(g parti) <= L(f+g, parti) <= U(f+g, parti) <= U(f, parti) + U(g, parti)
+        $对左边取上确界，对右边取下确界
+        $
+            underline(integral)_I f + underline(integral)_I g <= underline(integral_I) (f+g)\
+            overline(integral)_I f + overline(integral)_I g >= overline(integral_I) (f+g)\
+        $由于$f, g$是黎曼可积的，那么
+        $
+            underline(integral)_I f = overline(integral)_I f = integral_I f\
+            underline(integral)_I g = overline(integral)_I g = integral_I g
+        $所以
+        $
+            integral_I f + integral_I g <= underline(integral_I) (f+g) <= overline(integral_I) (f+g) <= integral_I f + integral_I g
+        $于是$f+g$的上下黎曼积分相等，所以也是黎曼可积的，有
+        $
+            integral_I (f+g) = integral_I f + integral_I g
+        $
+    + $c in RR$，$parti$是$I$的分割，
+        - $c > 0$时
+            $
+                forall J in parti, c inf_(x in J)f(x) = inf_(x in J)(c f(x)) <= sup_(x in J)(c f(x)) = c sup_(x in J)f(x)
+            $因此有
+            $
+                c L(f, parti) = L(c f, parti) <= U(c f, parti) = c U(f, parti)
+            $对左边取上确界，对右边取下确界就有
+            $
+                c underline(integral)_I f = underline(integral)_I c f\
+                c overline(integral)_I f = overline(integral)_I c f\
+            $由于$f$是黎曼可积的，那么上下黎曼积分相等，就有
+            $
+                underline(integral)_I c f = overline(integral)_I c f
+            $那么$c f$也是黎曼可积的，进而有
+            $
+                integral_I c f = c integral_I f
+            $
+        - $c = 0$时，$c f$为$I$上的常数函数，常数值为$0$，有
+            $
+                integral_I c f & = 0 times abs(J) = 0 \
+                c integral_I f & = 0 times integral_I f = 0
+            $
+        - $c = -1$时，$c f = -f$，易知有$f + (-f)$为$I$上的常数函数，函数值为$0$，再由(1)
+            $
+                integral_I (-f + f) & = integral_I (-f) + integral_I f = 0 \
+                                    & => integral_I (-f) = -integral_I f
+            $
+        - 任取$-c in RR^-$，那么$-c f = c (-f), c in RR^+$，由前面的证明易得结果
+    + $f - g$可以看作$f + (-1)g$，由(1),(2)可知$f - g$黎曼可积，且有
+        $
+            integral_I (f - g) = integral_I f - integral_I g
+        $
+    + 由于$forall x in I, f(x) >= 0$，任取$I$的分割$parti$有
+        $
+            forall J in parti, 0 <= inf_(x in J)f(x) <= sup_(x in J)f(x)
+        $由于$f$是黎曼可积的，于是有
+        $
+            0 <= L(f, parti) <= U(f, parti) => overline(integral)_I f = underline(integral)_I f = integral_I f >= 0
+        $
+    + 由于$forall x in I, f(x) >= g(x)$，那么$f(x) - g(x) >= 0$，由(3),(4)有
+        $
+            integral_I (f - g) = integral_I f - integral_I g >= 0 => integral_I f >= integral_I g
+        $
+    + $f$是$I$上的常数函数$forall x in I, f(x) = c, c in RR$，那么对$I$的分割$parti$，就有
+        $
+            forall J in parti, sup_(x in J)f(x) = inf_(x in J)f(x) = c
+        $所以
+        $
+            sum_(J in parti) sup_(x in J)f(x) abs(J) = sum_(J in parti) inf_(x in J)f(x) abs(J) = c abs(I)
+        $对任意分割均有这个结果，那么
+        $
+            overline(integral)_I f = underline(integral)_I f = integral_I f = c abs(I)
+        $
+    + 取$I$的分割$parti$，取$J without I$的分割$parti'$，令公共加细为$parti_c = parti common parti'$，由于$F$在$J without I$上恒为$0$，那么
+        $
+            U(F, parti_c) = U(f, parti)\
+            L(F, parti_c) = L(f, parti)\
+        $由于$f$是黎曼可积的，那么就有
+        $
+            U(F, parti_c) = U(f, parti) = L(F, parti_c) = L(f, parti)
+        $所以就有
+        $
+            overline(integral)_J F = underline(integral)_J F
+        $所以$F$也是黎曼可积的，进而有
+        $
+            integral_J F = integral_I f
+        $
+    + 由于${J, K}$是$I$的一个分割，那么函数$f:I->RR$可以写为
+        $
+            f(x) = cases(f|_J (x) &\, x in J, f|_K (x) &\, x in K)
+        $定义函数
+        $
+            F_K (x) = cases(0 &\, x in J, f|_K (x) &\, x in K)\
+            F_J (x) = cases(0 &\, x in K, f|_J (x) &\, x in J)\
+        $易知$f = F_K + F_J$，由于$f$是黎曼可积的，那么$f$在$K, J$上的限制也是黎曼可积的，由(7)可知$F_K$和$F_J$也是黎曼可积的，再由(1)就有
+        $
+            integral_I f = integral_I (F_K + F_J) = integral_K f|_K + integral_J f|_J
+        $
+]
+
+#theorem[最大最小操作保持黎曼可积性][
+    $I$是有界区间，$f:I->RR, g:I->RR$是黎曼可积函数，那么$max(f, g), min(f, g)$也是黎曼可积函数
+]<theorem:min-max-preserve-riemann-integral>
+#proof[
+    由于$f, g$都是黎曼可积函数，那么它们是有界的，进而函数$max(f, g)$也是有界的
+
+    任取$epsilon in RR^+$，取$underline(f)$为$f$的次控函数且是分段常数函数，由下黎曼积分的定义就有
+    $
+        integral_I underline(f) >= underline(integral)_I f - epsilon = integral_I f - epsilon
+    $类似的，取$underline(g)$为$g$的次控函数且是分段常数函数，也有
+    $
+        integral_I underline(g) >= underline(integral)_I g - epsilon = integral_I g - epsilon
+    $接着取$overline(f)$为$f$的主控函数且是分段常数函数，由黎曼上积分的定义就有
+    $
+        integral_I overline(f) <= overline(integral)_I f + epsilon <= integral_I f + epsilon
+    $类似的，取$overline(g)$为$g$的主控函数且是分段常数函数，也有
+    $
+        integral_I overline(g) <= overline(integral)_I g + epsilon <= integral_I g + epsilon
+    $定义函数$h:I->RR$为
+    $
+        h(x) := (overline(f) - underline(f))(x) + (overline(g) - underline(g))(x)
+    $那么就有
+    $
+        integral_I h &= integral_I overline(f) - underline(f) + overline(g) - underline(g) = integral_I overline(f) - f + f - underline(f) + overline(g) - g + g - underline(g)\
+        &= integral_I overline(f) - f + integral_I f - underline(f) + integral_I overline(g) - g + integral_I g - underline(g) <= 4 epsilon
+    $
+
+    接下来证明$max(underline(f), underline(g))$是分段常数函数，$underline(f), underline(g)$分别是相对于$parti, parti'$的分段常数函数，取公共加细$parti_c = parti common parti'$，那么易知$max(underline(f), underline(g))$是相对于$parti_c$的分段常数函数，易知$max(underline(f), underline(g))$是$max(f, g)$的次控函数
+
+    类似的，$max(overline(f), overline(g))$是分段常数函数，且是$max(f, g)$的主控函数，那么就有
+    $
+        integral_I max(underline(f), underline(g)) <= underline(integral)_I max(f, g) <= overline(integral)_I max(f, g) <= integral_I max(overline(f), overline(g))
+    $于是就有
+    $
+        0 <= overline(integral)_I max(f, g) - underline(integral)_I max(f, g) <= integral_I max(overline(f), overline(g)) - max(underline(f), underline(g))
+    $由于
+    $
+        overline(f)(x) = underline(f)(x) + (overline(f) - f)(x) <= underline(f)(x) + h(x)\
+        overline(g)(x) = underline(g)(x) + (overline(g) - g)(x) <= underline(g)(x) + h(x)\
+    $所以
+    $
+        max(overline(f)(x), overline(g)(x)) <= max(underline(f)(x), underline(g)(x)) + h(x)
+    $于是就有
+    $
+        0<= overline(integral)_I max(f, g) - underline(integral)_I max(f, g) <= integral_I h(x) <= 4 epsilon
+    $由于$epsilon$是任取的，这说明
+    $
+        overline(integral)_I max(f, g) - underline(integral)_I max(f, g) = 0=> overline(integral)_I max(f, g) = underline(integral)_I max(f, g)
+    $这说明$max(f, g)$是黎曼可积函数，相似可证$min(f, g)$也是黎曼可积函数
+]
+
+#corollary[绝对值保持黎曼可积性][
+    $I$是有界区间，$f:I->RR$是有界函数，$f$是黎曼可积的，那么正部$f_+ := max(f, 0)$和负部$f_- := min(f, 0)$也是黎曼可积的，$abs(f)$也是黎曼可积的
+]<corollary:abs-preserve-riemann-integral>
+#proof[
+    由@theorem:min-max-preserve-riemann-integral 可知$f_+$和$f_-$是黎曼可积的，由@theorem:riemann-integral-law 可知黎曼可积函数对加法封闭，那么
+    $
+        abs(f) = f_+ - f_-
+    $也是黎曼可积的
+]
+
+#theorem[乘法保持黎曼可积性][
+    $I$是有界区间，$f:I->RR, g:I->RR$是黎曼可积的，$f g:I->RR$也是黎曼可积的
+]<theorem:product-preserve-riemann-integral>
+#proof[
+    将$f, g$分为其正负部
+    $
+        f = f_+ + f_-\
+        g = g_+ + g_-\
+    $由@corollary:abs-preserve-riemann-integral 可知$f_+, f_-, g_+, g_-$都是黎曼可积的，那么
+    $
+        f g = f_+ g_+ + f_+ g_- + f_- g_+ + f_- g_-
+    $现在需要证明每一个部分都是黎曼可积的，对于$f_+ g_+$一项来说，由于$f, g$都是有界的，那么存在$M_1, M_2 in RR^+$使得
+    $
+        0 <= f_+ (x) <= M_1 and 0 <= g_+ (x) <= M_2
+    $对于任意的$epsilon in RR^+$，存在分段常数函数$underline(f_+), overline(f_+)$分别是$f_+$的次控和主控，但是$underline(f_+)$可能小于$0$，那么重新赋值$underline(f_+)$为$max(underline(f_+), 0)$
+
+    不妨令$underline(f_+)$在分割$parti$上是分段常数函数，$parti$和另一个分割${{x in I: underline(f_+)(x) < 0}, {x in I: underline(f_+)(x) = 0}}$公共加细下$max(underline(f), 0)$也是一个分段常数函数，且也是$f$的次控函数，所以接下来使用的$underline(f_+)$总是大于等于零的；类似的，如果主控函数$overline(f_+)$大于$M_1$，可以重新赋值为$max(overline(f_+), M_1)$，总而言之就有
+    $
+        0 <= underline(f_+)(x) <= f_+ (x) <= overline(f_+)(x) <= M_1, forall x in I
+    $所以有
+    $
+        integral_I overline(f_+) <= integral_I f_+ + epsilon\
+        integral_I underline(f_+) >= integral_I f_+ - epsilon\
+    $
+
+    对$g_+$也进行类似操作，就有
+    $
+        integral_I overline(g_+) <= integral_I g_+ + epsilon\
+        integral_I underline(g_+) >= integral_I g_+ - epsilon\
+    $也有
+    $
+        0 <= underline(g_+)(x) <= g_+ (x) <= overline(g_+)(x) <= M_2, forall x in I
+    $由于$overline(f_+ g_+)$是分段常数函数且是$f_+ g_+$的主控函数；$underline(f_+ g_+)$是分段常数函数且是$f_+ g_+$的次控函数，于是就有
+    $
+        0 <= overline(integral)_I f_+ g_+ - underline(integral)_I f_+ g_+<= integral_I overline(f_+ g_+) - underline(f_+ g_+)
+    $由于
+    $
+        overline(f_+ g_+) - underline(f_+ g_+) &= overline(f_+ g_+) - underline(f_+ g_+) + overline(f_+) underline(g_+) - overline(f_+) underline(g_+)\
+        &= overline(f_+)(overline(g_+) - underline(g_+)) + underline(g_+)(overline(f_+) - underline(f_+))
+    $那么
+    $
+        (overline(f_+ g_+) - underline(f_+ g_+))(x) <= M_1 (overline(g_+) - underline(g_+))(x) + M_2 (overline(f_+) - underline(f_+))(x)
+    $由于
+    $
+        overline(f_+) - underline(f_+) = overline(f_+) - f_+ + f_+ - underline(f_+)\
+        overline(g_+) - underline(g_+) = overline(g_+) - g_+ + g_+ - underline(g_+)\
+    $那么
+    $
+        integral_I overline(f_+) - underline(f_+) = integral_I (overline(f_+) - f_+) + integral_I ( f_+ - underline(f_+)) <= 2epsilon\
+        integral_I overline(g_+) - underline(g_+) = integral_I (overline(g_+) - g_+) + integral_I ( g_+ - underline(g_+)) <= 2epsilon\
+    $所以就有
+    $
+        integral_I (overline(f_+ g_+) - underline(f_+ g_+)) <= M_1 integral_I (overline(g_+) - underline(g_+)) + M_2 integral_I (overline(f_+) - underline(f_+)) <= 2 M_1 epsilon + 2 M_2 epsilon
+    $由于$epsilon$是任取的，那么
+    $
+        overline(integral)_I f_+ g_+ - underline(integral)_I f_+ g_+ = 0 => overline(integral)_I f_+ g_+ = underline(integral)_I f_+ g_+
+    $所以$f_+ g_+$是黎曼可积的，类似的，其他几个组分也是黎曼可积的，那么$f g$也是黎曼可积的
+]
+
+#problem[证明@theorem:riemann-integral-law][见前]
+#problem[$I$是有界区间，$f:I->RR$是黎曼可积函数，$parti$是$I$的分割，证明
+    $
+        integral_I f = sum_(J in parti) integral_J f
+    $
+]
+#proof[
+    由于$parti$是$I$的分割，那么$parti$是有限的，对其基数进行归纳证明，当$\#(parti) = 1$时，$parti = {I}$，所以有
+    $
+        sum_(J in parti) integral_J f = integral_I f
+    $成立，现在归纳性的假设$\#(parti) = n-1$时成立，也即
+    $
+        integral_I f= sum_(J in parti) integral_J f
+    $在$\#(parti) = n- 1$时成立，现在证明$\#(parti) = n$的情况，令$I' = union.big_(m=2)^(n) J_m$，所以有
+    $
+        I = J_1 union I'
+    $易知${J_1, I'}$是一个分割，由归纳假设
+    $
+        integral_I' f = sum_(J in {J_2, ..., J_n}) integral_J f = sum_(m=2)^n integral_J_m f
+    $所以
+    $
+        integral_I f = sum_(J in J_1 union I') = integral_J_1 f + sum_(m=2)^n integral_J_m f = sum_(J in parti) integral_J f
+    $归纳结束
+]
+
+#problem[@theorem:min-max-preserve-riemann-integral 和@theorem:product-preserve-riemann-integral 的其他部分证明可以简单的说说]
+#proof[
+    + @theorem:min-max-preserve-riemann-integral 中，只证明了$max(f, g)$是黎曼可积的，对于$min(f, g)$的情况，可以这样考虑，令新函数为$-max(-f, -g)$，根据@theorem:riemann-integral-law 可知$-f, -g$是黎曼可积的，那么$max(-f, -g)$也是黎曼可积的，那么$-max(-f, -g)$也是黎曼可积的
+    + @theorem:product-preserve-riemann-integral 中，只证明了$f_+ g_+$是黎曼可积的，对于其他组分，有
+    $
+        f_- = min(f, 0) = -max(-f, 0)\
+        g_- = min(g, 0) = -max(-g, 0)\
+    $由于$f, g$都是黎曼可积的，那么$-f, -g$也是黎曼可积的，那么$max(-f, 0)$和$max(-g, 0)$也是黎曼可积的，由于已经证明了$f_+ g_-$是黎曼可积的，那么$max(-f, 0) max(-g, 0)$是黎曼可积的，于是$f_- g_-$是黎曼可积的，类似的$f_- g_+$和$f_+ g_-$也是黎曼可积的
+]
+
+== 连续函数的黎曼可积性
+
+
+
+
 #pagebreak()
