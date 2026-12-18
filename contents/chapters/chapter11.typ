@@ -894,6 +894,128 @@
 
 == 连续函数的黎曼可积性
 
+#theorem[有界区间一致连续函数黎曼可积][$I$是有界区间，$f$是$I$上的一致连续函数，那么$f$是黎曼可积的]<theorem:bound-uniform-continous-func-riemann-integral>
+#proof[
+    由于$I$是有界区间，且$f$是$I$上的一致连续函数，那么$f(I)$是有界的，如果$I = emptyset$或$I$为单点集，$f$显然是黎曼可积的
+
+    现在考虑$I$是$[a, b], (a, b], [a, b), (a, b)$其一的形式，其中$a, b in RR, a < b$
+
+    任取$epsilon in RR^+$，存在$delta in RR^+$，使得
+    $
+        forall x, y in I, abs(x - y) <= delta => abs(f(x) - f(y)) <= epsilon
+    $由阿基米德原理，存在正整数$N$使得
+    $
+        (b - a)/N < delta
+    $对$I$进行分割，每个区间的长度为$(b-a)/N$，虽然$I$有不同的端点包含形式，只需要规定左右端点的包含情况，这样的划分是可以存在的，于是就有
+    $
+        overline(integral)_I f <= sum_(k=1)^N (sup_(x in J_k) f(x)) abs(J_k) = sum_(k=1)^N (sup_(x in J_k) f(x)) (b-a)/N\
+        underline(integral)_I f >= sum_(k=1)^N (inf_(x in J_k) f(x)) abs(J_k) = sum_(k=1)^N (inf_(x in J_k) f(x)) (b-a)/N\
+    $于是就有
+    $
+        0<= overline(integral)_I f - underline(integral)_I f <= sum_(k=1)^N (sup_(x in J_k)f(x) - inf_(x in J_k)f(x)) (b-a)/N
+    $于是任意$J_k$，就有$forall x, y in abs(x - y) <= abs(J_k) < delta$，就有
+    $
+        abs(f(x) - f(y)) < epsilon => f(x) < f(y) + epsilon
+    $于是
+    $
+        sup_(x in J_k) <= f(y) + epsilon
+    $进而也有
+    $
+        sup_(x in J_k)f(x) <= inf_(x in J_k)f(x) + epsilon => sup_(x in J_k)f(x) - inf_(x in J_k)f(x)<= epsilon
+    $于是
+    $
+        0<= overline(integral)_I f - underline(integral)_I f <= sum_(k=1)^N epsilon (b-a)/N = epsilon (b-a)
+    $由于$epsilon$是任选的，那么
+    $
+        overline(integral)_I f = underline(integral)_I f
+    $所以有界区间上的一致连续函数是黎曼可积的
+]
+
+#corollary[闭区间连续函数黎曼可积][
+    $a,b in RR, f:[a, b]->RR$是连续函数，那么$f$是黎曼可积的
+]<corollary:colsed-interval-continous-riemann-integral>
+#proof[
+    闭区间上的连续函数是一致连续的，由@theorem:bound-uniform-continous-func-riemann-integral 可知$f$是黎曼可积的
+]
+
+#proposition[有界区间上的有界函数是黎曼可积的][$I$是有界区间，$f:I->RR$是连续且有界的，那么$f$是黎曼可积的]<proposition:bound-interval-bound-func-riemann-integral>
+#proof[
+    $I = emptyset$或$I$为单点集时，显然成立；考虑$I$是$[a, b], (a, b], [a, b), (a, b)$的形式，其中$a, b in RR, a < b$，$I = [a, b]$时由@corollary:colsed-interval-continous-riemann-integral 可知是黎曼可积的，证明其他情况
+
+    由于$f$是有界的，那么$exists M in RR^+, forall x in I, abs(f(x)) <= M$，取$epsilon in (0, (b-a)/2)$，将$f$限制在闭区间$[a + epsilon, b - epsilon]$上，由@corollary:colsed-interval-continous-riemann-integral 可知在这个闭区间上$f$的限制是黎曼可积的，取$f$的分段常数主控函数$h:[a+epsilon, b - epsilon]->RR$，满足
+    $
+        integral_([a + epsilon, b - epsilon]) h <= integral_([a + epsilon, b - epsilon]) f + epsilon
+    $接着定义函数
+    $
+        tilde(h)(x) := cases(h(x) &\, x in [a + epsilon, b - epsilon], M &\, x in I without [a + epsilon, b - epsilon])
+    $$tilde(h)$是一个分段常数函数，那么
+    $
+        integral_I tilde(h) = 2epsilon M + integral_([a + epsilon, b - epsilon]) h <= 2epsilon M + epsilon + integral_([a + epsilon, b - epsilon]) f
+    $由于$tilde(h)$也是$f$的主控函数，那么
+    $
+        overline(integral)_I f <= integral_I tilde(h) <= integral_([a + epsilon, b - epsilon]) f + (2M + 1)epsilon
+    $同样的，在$[a + epsilon, b - epsilon]$上取$f$的次控函数有
+    $
+        underline(integral)_I f >= integral_([a + epsilon, b - epsilon]) f - (2M + 1)epsilon
+    $于是有
+    $
+        0 <= overline(integral)_I f - underline(integral)_I f <= (4M + 2)epsilon
+    $由于$epsilon$是任取的，那么有
+    $
+        overline(integral)_I f = underline(integral)_I f
+    $于是$f$是黎曼可积的
+]
+
+#definition[
+    $I$是有界区间，称函数$f:I->RR$是分段连续的，当且仅当存在一个$I$的分割$parti$，使得任意$J in parti$，$f|_J$都是连续的
+]
+
+#proposition[分段连续有界函数是黎曼可积的][
+    $I$是有界区间，$f:I->RR$是分段连续且分段有界的，那么$f$是黎曼可积的
+]<proposition:pc-continous-bound-func-riemann-integral>
+#proof[
+    由于$f$是分段连续且分段有界的，那么存在$I$的分割$parti$，使得任意$J in parti$都是有界区间，且$f|_J$是有界函数，由@proposition:bound-interval-bound-func-riemann-integral 可知$f|_J$是黎曼可积的
+
+    对于$J$，定义函数
+    $
+        h_J (x) = cases(f|_J (x) &\, x in J, 0 &\, x in I without J)
+    $所以
+    $
+        f = sum_(J in parti) h_J
+    $由于黎曼可积函数的和也是黎曼可积的，所以$f$是黎曼可积的
+
+    对于$h_J$来说有
+    $
+        integral_I h_J = integral_J f|_J
+    $所以
+    $
+        integral_I f = sum_(J in parti) integral_I h_J = sum_(J in parti) integral_J f|_J
+    $
+]
+
+#problem[证明@proposition:pc-continous-bound-func-riemann-integral][见前]
+#problem[
+    $a, b in RR, f:[a, b]->RR$是连续非负函数，如果$integral_([a, b])f = 0$，那么$forall x in [a, b], f(x) = 0$
+]
+#proof[
+    由于$f$是闭区间上的连续函数，由@corollary:colsed-interval-continous-riemann-integral 可知$f$是黎曼可积的，由于$f$是非负的，那么
+    $
+        forall x in [a, b], f(x) >= 0
+    $那么
+    $
+        integral_([a, b]) f >= 0
+    $现在假设$integral_([a, b]) f = 0$时，存在$x_0 in [a, b], f(x_0) > 0$，由于$f$是连续的，取$c = f(x_0)/2$，存在$delta in RR^+$，使得
+    $
+        abs(x - x_0) < delta => abs(f(x) - 2c) < c => f(x) > c > 0
+    $由于$f$是非负的，取$J = [a, b] inter (x_0 - delta, x_0 + delta)$，那么$abs(J) > 0$，取$I$的分割$parti = {J, [a, b] without J}$
+    $
+        integral_I f = sum_(K in parti) integral_K f = integral_J f + integral_([a, b] without J)f >= integral_J f > c abs(J)
+    $矛盾，所以$f$在$[a, b]$上恒为$0$
+]
+
+== 单调函数的黎曼可积性
+
+
 
 
 
