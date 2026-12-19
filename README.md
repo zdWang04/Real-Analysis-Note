@@ -20,10 +20,11 @@
 │       ├── chapter02.typ
 │       └── chapter03.typ
 ├── main.pdf
-├── main.typ # 主文件
+├── main.typ     # 主文件
 ├── README.md
-└── utils # 工具函数
-    └── utils.typ
+└── utils 
+    ├── utils.typ   # 工具函数
+    └── symbols.typ # 自定义符号表
 ```
 
 ## 编译文档

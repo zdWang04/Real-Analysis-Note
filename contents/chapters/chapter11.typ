@@ -938,7 +938,7 @@
     闭区间上的连续函数是一致连续的，由@theorem:bound-uniform-continous-func-riemann-integral 可知$f$是黎曼可积的
 ]
 
-#proposition[有界区间上的有界函数是黎曼可积的][$I$是有界区间，$f:I->RR$是连续且有界的，那么$f$是黎曼可积的]<proposition:bound-interval-bound-func-riemann-integral>
+#proposition[有界区间上的有界连续函数是黎曼可积的][$I$是有界区间，$f:I->RR$是连续且有界的，那么$f$是黎曼可积的]<proposition:bound-interval-bound-func-riemann-integral>
 #proof[
     $I = emptyset$或$I$为单点集时，显然成立；考虑$I$是$[a, b], (a, b], [a, b), (a, b)$的形式，其中$a, b in RR, a < b$，$I = [a, b]$时由@corollary:colsed-interval-continous-riemann-integral 可知是黎曼可积的，证明其他情况
 
@@ -1014,6 +1014,195 @@
 ]
 
 == 单调函数的黎曼可积性
+
+#proposition[$I = [a, b]$是有界闭区间，$f:[a, b]->RR$是单调函数，那么$f$是黎曼可积的]<proposition:closed-interval-monotone-func-riemann-integrable>
+#proof[
+    不妨令$f$为单调递增函数，由于$f$定义在有界闭区间上，那么$f$一定是有界的
+
+    取$N in ZZ^+$，将$[a, b]$分割为$N$个区间
+    $
+        P = {[a + (b-a)/N j, a + (b-a)/N (j+1)) : j in NN, 0 <= j < N - 1}
+    $易知$P union {{b}}$是一个分割，由于${b}$是一个单点集合，对积分的贡献为$0$，所以只需要考虑$P$就可以了
+
+    那么有
+    $
+        overline(integral)_I f <= sum_(j=0)^(N-1) (sup_(x in [a + (b-a)/N j, a + (b-a)/N (j+1))) f(x)) (b-a)/N
+    $由于$f$是单调递增的，那么就有
+    $
+        overline(integral)_I f <= sum_(j=0)^(N-1) f(a + (b-a)/N (j+1)) (b-a)/N
+    $类似的有
+    $
+        underline(integral)_I f >= sum_(j=0)^(N-1) f(a + (b-a)/N j) (b-a)/N
+    $于是
+    $
+        0<= overline(integral)_I f - underline(integral)_I f <= sum_(j=0)^(N-1) (f(a + (b-a)/N (j+1)) - f(a + (b-a)/N j)) (b-a)/N
+    $注意到求和项两两相消，于是就有
+    $
+        0<= overline(integral)_I f - underline(integral)_I f <= (f(a + (b-a)/N N) - f(a + (b-a)/N 0)) (b-a)/N = (f(b) - f(a)) (b-a)/N
+    $由于$N$是任取的，那么就有
+    $
+        overline(integral)_I f = underline(integral)_I f
+    $所以$f$是黎曼可积的
+
+    $f$单调递减时同理
+]
+
+#corollary[$I$是有界区间，$f:I->RR$是单调有界函数，那么$f$在$I$上是黎曼可积的]<corollary:bound-interval-bound-monotone-func-riemann-integralbe>
+#proof[
+    如果$I$是空集或单点集，易知是黎曼可积的
+
+    由于$f$是有界的，令界为$M in RR^+$
+
+    现在考虑$I$是$[a, b], [a, b), (a, b], (a, b)$之一的形式，其中$a, b in RR, a < b$，取$epsilon in (0, (b-a)/2)$，考查闭区间$[a + epsilon, b - epsilon]$，那么由@proposition:closed-interval-monotone-func-riemann-integrable 可知$integral_([a + epsilon, b - epsilon]) f$是黎曼可积的
+
+    那么有分段常数函数$h:[a+epsilon, b - epsilon] ->RR$是$f$的主控函数，且满足
+    $
+        integral_([a + epsilon, b - epsilon])h <= integral_([a + epsilon, b - epsilon]) f + epsilon
+    $取函数$tilde(h): I->RR$为
+    $
+        tilde(h) := cases(h(x) &\, x in [a + epsilon, b - epsilon], M &\, x in I without [a + epsilon, b - epsilon])
+    $易知$tilde(h)$依然是$f$的主控函数
+
+    于是有
+    $
+        overline(integral)_I f <= integral_I tilde(h) = 2 epsilon M + integral_([a + epsilon, b - epsilon]) h <= (2M + 1)epsilon + integral_([a+epsilon, b - epsilon]) f
+    $类似的，同样对于$epsilon$取次控函数就有
+    $
+        underline(integral)_I f >= -(2M + 1)epsilon + integral_([a+epsilon, b - epsilon]) f
+    $于是就有
+    $
+        overline(integral)_I f - underline(integral)_I f <= (4M + 2)epsilon
+    $由于$epsilon$是任取的，那么
+    $
+        overline(integral)_I f = underline(integral)_I f
+    $所以$f$是黎曼可积的
+]
+
+#proposition[积分判别法][
+    $f: [0, oo) ->RR$是非负的单调递减函数，那么$sum_(n=0)^oo f(n)$收敛当且仅当$sup_(N > 0) integral_([0, N])f$是有限的
+]<proposition:integral-test>
+
+#corollary[
+    $p in RR$，那么$sum_(n=1)^oo 1/(n^p)$在$p > 1$时绝对收敛，当$p <= 1$时发散
+]<corollary:p-series-convergent>
+
+#problem[证明@corollary:bound-interval-bound-monotone-func-riemann-integralbe][见前]
+
+#problem[给出一个分段单调函数的定义，证明所有有界的分段单调函数是黎曼可积的]
+#proof[
+    + 定义分段单调函数，$I$是有界区间，称$f:I->RR$是分段单调函数，当且仅当存在$I$的一个分割$parti$，使得任意$J in parti$，函数$f|_J$都是单调函数
+    + 由于$f$是分段单调函数，那么存在$I$的分割$parti$使得，对于任意$J in parti$，$f|_J$都是单调的，对于任意$J in parti$定义函数
+        $
+            h_J := cases(f|_J &\, x in J, 0 &\, x in I without J)
+        $由于$f$是有界的，那么任意$h_J$也是有界的，那么由@corollary:bound-interval-bound-monotone-func-riemann-integralbe 可知，$h_J$都是黎曼可积的，由于
+        $
+            f = sum_(J in parti) h_J
+        $于是$f$也是黎曼可积的，且有
+        $
+            integral_I f = sum_(J in parti) integral_J f|_J
+        $
+]
+
+#problem[证明@proposition:integral-test]
+#proof[
+    + $=>$\
+        对于任意$n in NN$，在闭区间$[n, n+1]$上，由于$f$是非负的单调递减函数，那么有
+        $
+            f(n+1) <= f(x) <= f(n)
+        $于是
+        $
+            f(n+1) <= integral_([n,n+1]) f <= f(n)
+        $任取$N > 0$，令$M = floor(N)$
+        $
+            sum_(n=0)^(M-1) integral_([n, n+1]) f = integral_([0, M]) f <= sum_(n=0)^(M-1) f(n)
+        $由于$sum_(n=0)^N f(n)$收敛，那么
+        $
+            integral_([0, N])f <= integral_([0, M]) f <= sum_(n=0)^(M-1) f(n) <= sum_(n=0)^oo f(n) < oo
+        $由于$N$是任取的，那么
+        $
+            sup_(N > 0) integral_([0, N]) f <= oo
+        $
+    + $arrow.double.l$\
+        由于$sup_(N>0)integral_([0, N])f < oo$，对任意$M in NN$，都有
+        $
+            sum_(n=0)^M f(n) <= integral_([0, M]) f <= sup_(N>0)integral_([0, N])f < oo
+        $所以$sum_(n=0)^M f(n)$是有上界的，由于$f$非负，那么$sum_(n=0)^M f(x)$单调递增，那么$sum_(n=0)^oo f(n)$收敛
+]
+
+#problem[
+    @proposition:integral-test 中，如果$f$不是单调递减，那么该判别法的两个方向都会失败，试举例说明
+]
+#solution[
+    取函数
+    $
+        h(x) = cases(0 &\,x in NN, 1 &\, x in (n, n+1)), n in NN
+    $该函数不是单调递减的，但是级数收敛
+    $
+        sum_(n=0)^oo h(n) = 0
+    $但是积分发散，对任意$N > 0$都有
+    $
+        integral_([0, N]) f = N => sup_(N>0)integral_([0, N]) f = oo
+    $
+
+    互换$0$和$1$
+    $
+        h(x) = cases(1 &\,x in NN, 0 &\, x in (n, n+1)), n in NN
+    $该函数非单调递减，积分有上确界，但是级数发散
+]
+
+#problem[证明@corollary:p-series-convergent]
+#proof[
+    当$p > 1$时，$f(n) = 1/(n^p)$是非负的单调递减函数，@proposition:integral-test 可知只需证明
+    $
+        sup_(N > 1) integral_([1, N]) 1/(n^p)
+    $是有限的即可，任取$N > 1$，有
+    $
+        integral_([1, N]) 1/(n^p) = 1/(1-p) n^(1-p) |^N_1 = N^(1-p) / (1-p) - 1/(1-p)
+    $易知$N^(1-p) / (1-p) - 1/(1-p)$在$p > 1$时单调递减，所以
+    $
+        forall N > 1, integral_([1, N]) 1/(n^p) < 1/(p-1) => sup_(N > 1) integral_([1, N]) 1/(n^p) < oo
+    $于是级数$sum_(n=0)^oo 1/(n^p)$收敛
+
+    在$p < 1$时，$sup_(N>1) integral_([1, N])1/(n^p)$不再有限，故级数不收敛
+]
+
+== 非黎曼可积函数
+
+#proposition[
+    $f:[0, 1]->RR$是一个不连续函数
+    $
+        f(x) := cases(0 &\, x in QQ, 1 &\, x in.not QQ)
+    $该函数有界但不是黎曼可积的
+]
+#proof[
+    任取$[0, 1]$的分割$parti$，任取$J in parti$，那么有
+    $
+        sup_(x in J)f(x) = 1 => sup_(x in J)f(x) abs(J)= abs(J)
+    $于是
+    $
+        U(f, parti) = sum_(J in parti) sup_(x in J)f(x) abs(J)= abs([0, 1]) = 1
+    $类似的有
+    $
+        inf_(x in J)f(x) = 0 => inf_(x in J)f(x) abs(J) = 0
+    $于是
+    $
+        L(f, parti) = sum_(J in parti) inf_(x in J)f(x) abs(J) = 0
+    $最后有
+    $
+        overline(integral)_([0, 1]) f = 1 != underline(integral)_([0, 1])f = 0
+    $所以$f$不是黎曼可积的
+]
+
+== 黎曼－斯蒂尔杰斯积分(Riemann–Stieltjes Integral)
+
+
+
+
+
+
+
+
+
 
 
 
