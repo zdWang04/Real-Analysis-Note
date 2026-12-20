@@ -1195,6 +1195,293 @@
 
 == 黎曼－斯蒂尔杰斯积分(Riemann–Stieltjes Integral)
 
+#definition[$alpha$-长度][
+    $I$是有界区间，闭区间$X supset.eq I$，函数$alpha:X->RR$是单调递增函数，定义区间$I$的$alpha$-长度为$alpha[I]$，满足
+    + $I = emptyset => alpha[I] = 0$
+    + 如果$I = {a}$，那么
+        $
+            alpha[I] := lim_(x->a^+;x in X) alpha(x) - lim_(x->a^-; x in X)alpha(x)
+        $如果$a$是$X$的右端点，那么约定
+        $
+            lim_(x -> a^+; x in X)alpha(x) = alpha(a)
+        $如果$a$是$X$的左端点，那么约定
+        $
+            lim_(x -> a^-; x in X)alpha(x) = alpha(a)
+        $
+    + 如果$I = (a, b)$，那么
+        $
+            alpha[I] = lim_(x->b^-; x in X) alpha(x) - lim_(x->a^+; x in X)alpha(x)
+        $
+    + 如果$I = [a, b], [a, b), (a, b]$之一的形式，那么
+        $
+            alpha[[a, b]] & = alpha[{a}] + alpha[(a, b)] + alpha[{b}] \
+            alpha[[a, b)] & = alpha[{a}] + alpha[(a, b)] \
+            alpha[(a, b]] & = alpha[(a, b)] + alpha[{b}] \
+        $
+
+    另外，如果$alpha$是连续函数，那么$alpha$-长度就可以简化为
+    $
+        alpha[I] = alpha(b) - alpha(a)
+    $此时$alpha$不是单调递增的也可以
+
+    最后，$alpha[[a, b]]$有时也记作
+    $
+        alpha|_a^b "或" alpha|_(x=a)^(x=b)
+    $
+]
+
+#tip-block[
+    $alpha(x) = x$时，$alpha$-长度就是黎曼积分中区间的长度
+]
+
+#lemma[
+    $I$是有界区间，$X supset.eq I$是闭区间，$alpha:X->RR$是单调递增或连续函数，$parti$是$I$的分割，那么
+    $
+        alpha[I] = sum_(J in parti) alpha[J]
+    $
+]<lemma:alpha-length-additive>
+#proof[
+    如果$I$为单点集或空集，结论显然
+
+    对$parti$的基数进行归纳证明，当$\#(parti) = 0$时，$I$为空集，结论显然，当$\#(parti) = 1$时，$parti = {I}$，结论显然，现在归纳性的证明$\#(parti) = n$时成立
+
+    证明$\#(parti) = n+1$时的情况， 取$K in parti$，令$parti' = parti without {K}$，那么$\#(parti') = n$，由于$parti$是$I$的一个分割，那么$parti'$是$I without K$的一个分割，由归纳假设有
+    $
+        alpha[I without K] = sum_(J in parti without {K}) alpha[J]
+    $
+
+    另外需要证明$alpha[I without K] = alpha[I] - alpha[K]$，由于$I$是有界区间，那么$I$是$[a, b], (a, b], [a, b), (a, b)$的形式之一，取$c in [a, b]$，$K$的形式为$(a, c), [a, c], (a, c], [a, c), (c, b], (c, b), [c, b], [c, b)$在所有形式的组合下都有
+    $
+        alpha[I without K] = alpha[I] - alpha[K]
+    $那么有
+    $
+        alpha[I] - alpha[K] = sum_(J in parti without {K}) alpha[J] => alpha[I] = sum_(J in parti) alpha[J]
+    $
+]
+
+#definition[分段常数黎曼－斯蒂尔杰斯积分][
+    $I$是有界区间，$X supset.eq I$是闭区间，$parti$是$I$的一个分割，$alpha:X->RR$是单调递增或连续函数，函数$f:I->RR$是相对于$parti$的分段常数函数，定义
+    $
+        p.c. integral_([parti]) f da := sum_(J in parti)c_J alpha[J]
+    $其中$c_J$是$f$在$J$上的常数值
+
+    当$alpha(x) = x$时，即为分段常数黎曼积分
+
+    类似的，有界区间上的分段黎曼－斯蒂尔杰斯积分定义为
+    $
+        p.c. integral_I f da := p.c. integral_([parti]) f da
+    $其中$parti$为$I$的任意分割
+]
+
+#definition[上/下黎曼－斯蒂尔杰斯积分][
+    $I$是有界区间，$X supset.eq I$是闭区间，$alpha:X->RR$是单调递增或连续函数，函数$f:I->RR$是有界函数，定义上/下黎曼－斯蒂尔杰斯积分为
+    $
+        overline(integral)_I f da := inf{p.c. integral_I g da: g "majorizes" f}\
+        underline(integral)_I f da := inf{p.c. integral_I g da: g "minorizes" f}\
+    $其中$g$是$I$上的分段常数函数
+
+    称$f$在$I$上是黎曼－斯蒂尔杰斯可积的，当且仅当
+    $
+        overline(integral)_I f da = underline(integral)_I f da
+    $此时，$f$在$I$上的黎曼－斯蒂尔杰斯积分为
+    $
+        integral_I f da = overline(integral)_I f da = underline(integral)_I f da
+    $
+]
+
+#tip-block[
+    当$alpha(x) = x$时，$f$在$I$上的黎曼－斯蒂尔杰斯积分即为
+    $
+        integral_I f d x
+    $这正是我们熟悉的积分记号，实际上黎曼积分是黎曼－斯蒂尔杰斯积分的特例
+]
+
+#problem[证明@lemma:alpha-length-additive][见前]
+
+#problem[证明分段常数黎曼－斯蒂尔杰斯积分独立于分割的选取]
+#proof[
+    $I$是有界区间，$f:I->RR$是$I$上的分段常数函数，$f$相对于$parti, parti'$都是分段常数函数，取公共加细$parti_c = parti common parti'$，那么$f$在$parti_c$上也是分段常数函数，且$parti_c$比$parti$更细，那么
+    $
+        forall J in parti, H = union.big_(J_c in parti_c and J_c subset.eq J) J_c
+    $由@lemma:alpha-length-additive 就有
+    $
+        alpha[J] = sum_(J_c in parti_c and J_c subset.eq J) alpha[J]
+    $由于$J_c subset.eq J$，那么$f(J_c) = f(J) = c_J = c_J_c$，$c_J, c_J_c$分别为$f$在$J$和$J_c$上的常数值，所以就有
+    $
+        p.c. integral_([parti]) f da & = sum_(J in parti)c_J alpha[J] \
+        & = sum_(J in parti)c_J sum_(J_c in parti and J_c subset.eq J) alpha[J_c]\
+        &= sum_(J_c in parti_c) c_J_c alpha[J_c] = p.c. integral_([parti_c]) f da
+    $类似的有
+    $
+        p.c. integral_([parti']) f da = p.c. integral_([parti_c]) f da
+    $于是
+    $
+        p.c. integral_([parti']) f da = p.c. integral_([parti]) f da
+    $
+]
+
+#problem[证明黎曼-斯蒂尔杰斯积分版本的积分法则]
+#proof[
+    $I$为有界区间，$f:I->RR, g:I->RR$为分段常数函数，那么存在分割使得$f, g$均为分段常数函数，令该分割为$parti$，$f, g$在$J in parti$上的常数值分别为$u_J, v_J$，$X supset.eq I$是一个闭区间，$alpha:X->RR$是单调递增函数
+
+    + 对于函数$f+g$有
+        $
+            integral_(I) (f+g) da &= p.c. integral_([parti]) (f+g) da \
+            &= sum_(J in parti) (u_J + v_J) alpha[J] = sum_(J in parti)u_J alpha[J] + sum_(J in parti)v_j alpha[J]\
+            &= p.c. integral_([parti]) f da + p.c. integral_([parti]) g da\
+            &= integral_I f da + integral_I g da
+        $
+    + $c in RR$，对于函数$c f$有
+        $
+            integral_I c f da & = p.c. integral_([parti]) c f da \
+            & = sum_(J in parti) c u_J alpha[J] = c sum_(J in parti)u_J alpha[J] \
+            & = c (p.c. integral_([parti]) f da) = c integral_I f da
+        $
+    + 函数$f - g$即为$f + (-1)g$，易有
+        $
+            integral_I (f - g) da = integral_I f da - integral_I g da
+        $
+    + 如果$forall x in I, f(x) >= 0$，那么$forall J in parti, u_J >= 0$，由于$alpha$是单调递增函数，那么$alpha[J] >= 0$，于是
+        $
+            integral_I f da = p.c. integral_([parti]) f da = sum_(J in parti)u_J alpha[J] >= 0
+        $
+    + 如果$forall x in I, f(x) >= g(x)$，那么$forall x in I, f(x) - g(x) >= 0$于是
+        $
+            integral_I f - g da &= p.c. integral_([parti]) (f-g) da = p.c. integral_([parti])f da - p.c. integral_([parti]) g da >= 0\
+            &=> p.c. integral_([parti])f da >= p.c. integral_([parti]) g da => integral_I f da >= integral_I g da
+        $
+    + $f$是常数函数，$forall x in I, f(x) = c in RR$，那么
+        $
+            integral_I c da &= p.c. integral_([parti]) c da = c p.c. integral_([parti]) 1 da \
+            & = c sum_(J in parti) alpha[J] = c alpha[I]
+        $
+    + $J$是有界区间，且包含$I$，函数$F:J->RR$定义为
+        $
+            F(x) := cases(f(x) &\, x in I, 0 &\, x in J without I)
+        $那么取$J$的分割为$parti' = parti union {J without I}$于是，$F$在$J in parti'$上的常数值为$U_J$
+        $
+            integral_J F da &= p.c. integral_([parti'])F da = sum_(J in (parti union {J without I})) U_J alpha[J] \
+            &= sum_(J in parti) U_J alpha[J] + 0= sum_(J in parti) u_j alpha[J] \
+            &= p.c. integral_([parti]) f da = integral_I f da
+        $
+    + ${J, K}$是$I$的分割，那么$f|_J:J->RR$和$f|_K:K->RR$分别是$J, K$上的分段常数函数，定义
+        $
+            F_J (x) := cases(f|_J (x) &\, x in J, 0 &\, x in I without J)\
+            F_K (x) := cases(f|_K (x) &\, x in K, 0 &\, x in I without K)\
+        $那么$f = F_J + F_K$于是
+        $
+            integral_I f da = integral_I F_J + F_K da = integral_J f|_J da + integral_K f|_K da
+        $
+]
+
+#problem[$I$是有界区间，$f$是$I$上的一致连续函数，那么$f$是黎曼-斯蒂尔杰斯可积的]
+#proof[
+    $I$为单点集或空集时显然成立，考虑$I$为$[a, b], (a, b], [a, b), (a, b)$之一的形式，其中$a < b$
+
+    由于$f$是一致连续的，那么取$epsilon in RR^+$，存在$delta in RR^+$使得
+    $
+        forall x, y in I, abs(x - y) <= delta => abs(f(x) - f(y)) <= epsilon
+    $由阿基米德原理，存在$N in ZZ^+$使得
+    $
+        (b-a)/N < delta
+    $将$I$分拆为$N$个区间，由于$alpha$是单调递增函数，那么对每个区间$J_i, 1<=i<=N$，都有
+    $
+        alpha[J_i] = alpha(a + (b-a)/N (i-1)) - alpha(a + (b-a)/N i) >= 0
+    $严格来说需要讨论端点值的归属，但是由于$alpha$对单点集总为$0$，所以不会影响积分过程
+
+    接着
+    $
+        overline(integral)_I f da <= sum_(i=1)^N sup_(x in J_i)f(x) alpha[J_i]\
+        underline(integral)_I f da <= sum_(i=1)^N inf_(x in J_i)f(x) alpha[J_i]\
+    $那么
+    $
+        overline(integral)_I f da - underline(integral)_I f da<= sum_(i=1)^N (sup_(x in J_i)f(x) - inf_(x in J_i)f(x)) alpha[J_i]\
+    $由于有$abs(f(x) - f(y)) < epsilon$，那么
+    $
+        f(x) < f(y) + epsilon => sup_(x in J_i)f(x) <= f(y) + epsilon, forall y in J_i
+    $接着对右边取下确界就有
+    $
+        sup_(x in J_i)f(x) <= inf_(x in J_i)f(x) + epsilon
+    $于是
+    $
+        overline(integral)_I f da - underline(integral)_I f da<= sum_(i=1)^N epsilon alpha[J_i] = epsilon alpha[I]
+    $由于$alpha$是有界函数，$epsilon$是任取的，那么
+    $
+        overline(integral)_I f da = underline(integral)_I f da
+    $所以$f$是黎曼-斯蒂尔杰斯可积的
+]
+
+#problem[
+    定义符号函数$sgn: RR->RR$为
+    $
+        sgn(x) := cases(1 &\, x > 0, 0 &\, x = 0, -1 &\, x < 0)
+    $$I = [-1, 1]$，$f: I ->RR$是连续函数，证明$f$相对于$sgn$是黎曼可积的，且有
+    $
+        integral_I f d sgn = 2 f(0)
+    $
+]
+#proof[
+
+    任取$epsilon in RR^+$，由于$f$在$[-1, 1]$上连续，那么存在$delta in RR^+$使得
+    $
+        abs(x - 0) <= delta => abs(f(x) - f(0)) <= epsilon
+    $取$I$的分割$parti = {[-1, -epsilon), [-epsilon, epsilon], (epsilon, 1]}$，由于$f$是闭区间上的连续函数，那么一定有界，对任意$J in parti$有
+    $
+        sup_(x in J)f(x) = M_J, inf_(x in J)f(x) = m_J
+    $接着定义函数
+    $
+        g = sum_(J in parti)g_J\
+        h = sum_(J in parti)h_J\
+    $其中
+    $
+        g_J (x) = cases(M_J &\, x in J, 0 &\, x in [-1, 1] without J)\
+        h_J (x) = cases(m_J &\, x in J, 0 &\, x in [-1, 1] without J)\
+    $易知$g,h$分别为$f$的主控函数和次控函数
+
+    接着计算$alpha$-长度
+    $
+             alpha[[-1, -epsilon)] & = -1 - (-1) = 0 \
+              alpha[(epsilon, -1]] & = 1 - 1= 0 \
+        alpha[[-epsilon, epsilon]] & = 2
+    $于是
+    $
+        overline(integral)_I f d sgn<= integral_([-epsilon, epsilon]) g d sgn = 2 M_([-epsilon, epsilon])\
+        underline(integral)_I f d sgn >= integral_([-epsilon, epsilon]) h d sgn = 2 m_([-epsilon, epsilon])\
+    $所以有
+    $
+        overline(integral)_I f d sgn - underline(integral)_I f d sgn <= 2(M_([-epsilon, epsilon]) - m_([-epsilon, epsilon]))
+    $由于$abs(f(x) - f(0)) <= epsilon$，那么
+    $
+        -epsilon + f(0) <= f(x) <= epsilon + f(0)
+    $于是
+    $
+        m_([-epsilon, epsilon]) & >= -epsilon + f(0) \
+        M_([-epsilon, epsilon]) & <= epsilon + f(0) \
+    $所以
+    $
+        overline(integral)_I f d sgn - underline(integral)_I f d sgn <= 4 epsilon
+    $由于$epsilon$是任选的，那么
+    $
+        overline(integral)_I f d sgn = underline(integral)_I f d sgn
+    $所以$f$相对$sgn$在$[-1, 1]$上黎曼-斯蒂尔杰斯可积
+
+    接着
+    $
+        -2epsilon + 2f(0) <= underline(integral)_I f d sgn= integral_I f d sgn = overline(integral)_I f d sgn <= 2epsilon + 2f(0)
+    $所以对任意$epsilon$都有
+    $
+        abs(integral_I f d sgn - 2f(0)) <= 2epsilon
+    $所以
+    $
+        integral_I f d sgn = 2f(0)
+    $
+
+]
+
+
+
+
+
 
 
 
