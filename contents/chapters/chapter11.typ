@@ -1478,8 +1478,210 @@
 
 ]
 
+== 微积分基本定理
 
+#theorem[微积分第一基本定理][
+    $a, b in RR, a < b, f:[a, b]->RR$是黎曼可积函数，令$F:[a, b]->RR$是函数
+    $
+        F(x) := integral_([a, x]) f
+    $那么$F$是连续的，进一步的，如果$f$在$x_0 in [a, b]$上连续，那么$F$在$x_0$处可微，且有$F'(x_0) = f(x_0)$
+]<theorem:first-calculus-thm>
+#proof[
+    由于$f$是黎曼可积函数，$F$定义在闭区间$[a, b]$上，那么$F$有界，令界为$M$，任取$x, y in [a, b], x < y$，就有
+    $
+        F(y) - F(x) & = integral_([a, y]) f - integral_([a, x]) f \
+                    & = integral_([x, y]) f
+    $由于$F$是有界的，那么
+    $
+        &integral_([x, y]) f <= integral_([x, y]) M = p.c. integral_([x, y]) M = M(y-x)\
+        &integral_([x, y]) f >= integral_([x, y]) -M = p.c. integral_([x, y]) -M = -M(y-x)\
+    $所以
+    $
+        abs(F(y) - F(x)) <= M (y - x)
+    $类似的，对于$y < x$有
+    $
+        abs(F(y) - F(x)) <= M (x - y)
+    $当$y = x$时，有$F(y) - F(x) = 0$，总之
+    $
+        abs(F(y) - F(x)) <= M (x - y)
+    $说明$F$是一致连续的
 
+    如果$f$在$x_0$处连续，那么任取$epsilon in RR^+$，存在$delta in RR^+$，使得任意$x in I = {x in [a, b]: abs(x - x_0) <= delta}$都有$abs(f(x) - f(x_0)) <= epsilon$，进一步的，有
+    $
+        -epsilon + f(x_0) <= f(x) <= epsilon + f(x_0), forall x in I
+    $为了证明$F$在$x_0$处可微且微分为$f(x_0)$，需要证明
+    $
+        abs(F(y) - F(x_0) - f(x_0)(y - x_0)) <= epsilon abs(y - x_0), y in I
+    $
+    - 当$y = x_0$时，显然成立
+    - 当$y > x_0$时有
+        $
+            F(y) - F(x_0) = integral_([x_0, y])f
+        $由于$x_0, y in I$，那么$[x_0, y] subset.eq I$，于是
+        $
+            f(x_0) - epsilon <= f(x) <= f(x_0) + epsilon, x in [x_0, y]
+        $所以
+        $
+            (f(x_0) - epsilon)(y - x_0) <= integral_([x_0, y]) <= (f(x_0) + epsilon)(y - x_0)
+        $进而有
+        $
+            -epsilon (y - x_0) &<= F(y) - F(x_0) - f(x_0)(y - x_0) <= epsilon(y - x_0) \
+            & => abs(F(y) - F(x_0) - f(x_0)(y - x_0)) <= epsilon abs(y - x_0)
+        $
+    - 当$y < x_0$时有
+        $
+            F(x_0) - F(y) = integral_([y, x_0]) f
+        $由于$y, x_0 in I$，那么$[y, x_0] subset.eq I$，于是
+        $
+            f(x_0) - epsilon <= f(x) <= f(x_0) + epsilon, x in [y, x_0]
+        $于是有
+        $
+            (f(x_0) - epsilon)(x_0 - y) <= integral_([y, x_0]) f <= (f(x_0) + epsilon)(x_0 - y)
+        $进而有
+        $
+            -epsilon (x_0 - y) &<= F(x_0) - F(y) - f(x_0)(x_0 - y) <= epsilon(x_0 - y) \
+            & => abs(F(y) - F(x_0) - f(x_0)(y - x_0)) <= epsilon abs(y - x_0)
+        $
+    在左右情况下牛顿近似总成立，所以$F'(x_0) = f(x_0)$
+]
+
+#definition[原函数][
+    $I$是有界区间，$f:I->RR$是函数，称$F:I->RR$是$f$的原函数，当且仅当$F$在$I$上可微，且对$I$的任意极限点
+    $
+        F'(x) = f(x)
+    $
+]
+
+#theorem[微积分第二基本定理][
+    $a, b in RR, a <= b, f:[a, b]->RR$是黎曼可积函数，如果$F:[a, b]->RR$是$f$的原函数，那么
+    $
+        integral_([a, b]) f = F(b) - F(a)
+    $
+]
+#proof[
+    当$a = b$时，显然成立，现在考虑$a < b$的情况，只需要证明对$[a, b]$的任意分割$parti$都有
+    $
+        L(f, parti) <= F(b) - F(a) <= U(f, parti)
+    $任取$[a, b]$的分割$parti$，由于$F$是连续函数，那么可以将$F$视作$alpha$-长度中的函数$alpha$，于是就有
+    $
+        F(b) - F(a) = sum_(J in parti)F[J] = sum_(J in parti; J != emptyset)F[J]
+    $对任意$J in parti$，如果$J$为单点集，那么$F[J] = 0$，对$F(b) - F(a)$的贡献为零
+
+    考虑$J$是$[c, d], (c, d), [c, d), (c, d]$之一的形式，其中$c < d$，于是就有
+    $
+        F[J] = F(d) - F(c)
+    $由于$F$是$f$的原函数，那么$F$在$J subset.eq [a, b]$上是可微的，由中值定理，存在$e in J$，使得
+    $
+        F'(e) = (F(d) - F(c))/(d - c)
+    $由于$F$是$f$的原函数，那么$F'(e) = f(e)$，于是就有
+    $
+        F[J] = f(e)(d - c) <= sup_(x in J)f(x) abs(J)
+    $所以就有
+    $
+        F(b) - F(a) = sum_(J in parti; J != emptyset)F[J] <= sum_(x in J; J != emptyset) sup_(x in J)f(x) abs(J) = U(f, parti)
+    $类似的，可以得到
+    $
+        F(b) - F(a) = sum_(J in parti; J != emptyset)F[J] >= sum_(x in J; J != emptyset) inf_(x in J)f(x) abs(J) = L(f, parti)
+    $所以对于任意分割$parti$，都有
+    $
+        L(f, parti) <= F(b) - F(a) <= U(f, parti)
+    $进而就有
+    $
+        underline(integral)_([a, b])f <= F(b) - F(a) <= overline(integral)_([a, b])f
+    $由于条件中$f$在$[a, b]$上是黎曼可积的，那么
+    $
+        integral_([a, b]) f = F(b) - F(a)
+    $
+]
+
+#lemma[$+C$问题][
+    $I$是有界区间，$f:I->RR$是函数，$F:I->RR$和$G:I->RR$是$f$的两个原函数，那么存在实数$C$使得$F(x) = G(x) + C, forall x in I$
+]<lemma:plus-C-problem>
+#proof[
+    定义函数$T:I->RR$为$T(x) = F(x) - G(x)$，由于$F, G$都是$f$的原函数，那么它们在$I$上是可微的，进而$T$在$I$上也可微，任取$a, b in I, a < b$，由均值定理，存在$e in [a, b] subset.eq I$，使得
+    $
+        T'(e) = (T(b) - T(a))/(b-a)
+    $由于
+    $
+        T'(e) = F'(e) - G'(e) = f(e) - f(e) = 0
+    $那么
+    $
+        T(b) = T(a)
+    $这说明$T$是常数函数，所以存在$C in RR$使得$forall x in I, T(x) = C$，进而就有
+    $
+        forall x in I, F(x) = G(x) + C
+    $
+]
+
+#problem[
+    $QQ$是可数的，令$QQ = {q(0), q(1), dots}$，令$g:QQ->RR$为
+    $
+        g(r) = g(q(n)) = 2^(-n)
+    $定义$f:[0, 1]->RR$为
+    $
+        f(x) = sum_(r in QQ;r < x)g(r)
+    $定义$F:[0, 1]->RR$为
+    $
+        F(x) = integral_([0,x])f(y)d y
+    $
+
+    证明任意$q in QQ inter (0, 1)$，$F$在$q$处不可微
+]
+#proof[
+    前已证$f$在有理点上不连续，任取$q in QQ inter (0, 1)$，对于$F$就有
+    $
+        F'(q+) &= lim_(x->q+; x in [0, 1], x!=q) (integral_([0,x])f(y) d y - integral_([0, q])f(y) d y) / (x - q) \
+        &= lim_(x->q+; x in [0, 1], x!=q) (integral_([q, x]) f(y) d y)/(x - q)\
+        &= f(q+)
+    $类似的有
+    $
+        F'(q-) = f(q-)
+    $所以
+    $
+        F'(q+) != F'(q-)
+    $$F$在有理点不可微
+]
+
+#problem[证明@lemma:plus-C-problem][见前]
+
+#problem[$a, b in RR, a < b, f:[a, b]->RR$是单调递增函数，$F:[a, b]->RR$定义为
+    $
+        F(x) := integral_([a, x])f
+    $令$x_0 in (a, b)$，证明$F$在$x_0$处可微，当且仅当$f$在$x_0$处连续
+]
+#proof[
+
+    + $=>$\
+        由于$f$是闭区间上的单调函数，那么是有界的，令$f$在$x_0$处的右极限为$L := f(x_0+)$，任取$epsilon in RR^+$，存在$delta in RR^+$使得
+        $
+            0 < x-x_0 <= delta => (f(x) - L) <= epsilon
+        $所以
+        $
+            -epsilon + L <= f(x) <= epsilon + L
+        $任取$h in (0, delta)$，那么在$(x_0, x_0 + h)$的区间上有
+        $
+            (-epsilon + L) h <= integral_([x_0, x_0 + h]) f <= (epsilon + L) h
+        $于是有
+        $
+            abs((integral_([x_0, x_0 + h])f)/h - L) <= epsilon
+        $由于$epsilon$是任取的，所以就有
+        $
+            F'(x_0+) = f(x_0+)
+        $类似的，对左极限有
+        $
+            F'(x_0-) = f(x_0-)
+        $所以，如果$F$在$x_0$处可微，那么
+        $
+            F'(x_0+) = F'(x_0-) = F'(x_0) = f(x_0)
+        $于是
+        $
+            f(x_0+) = f(x_0-) = f(x_0)
+        $所以$f$在$x_0$处连续
+    + $arrow.double.l$\
+        由于$f$是闭区间上的单调函数，那么$f$是黎曼可积的，而且$f$在$x_0$处连续，那么@theorem:first-calculus-thm 由可知，$F$在$x_0$处可微
+]
+
+== 微积分基本定理的影响
 
 
 
