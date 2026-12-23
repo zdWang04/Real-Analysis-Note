@@ -1557,7 +1557,7 @@
     $
         integral_([a, b]) f = F(b) - F(a)
     $
-]
+]<theorem:second-calculus-thm>
 #proof[
     当$a = b$时，显然成立，现在考虑$a < b$的情况，只需要证明对$[a, b]$的任意分割$parti$都有
     $
@@ -1683,11 +1683,222 @@
 
 == 微积分基本定理的影响
 
+#proposition[分部积分公式][
+    $I = [a, b], F:[a, b]->RR, G:[a, b]->RR$是$[a, b]$上的可微函数，且$F', G'$是黎曼可积的，那么
+    $
+        integral_([a, b])F G' = F(b)G(b) - F(a)G(a) - integral_([a, b])F'G
+    $
+]<proposition:part-integrtal>
+#proof[
+    由于$F, G$可微，那么连续，由于在闭区间$[a, b]$上，那么黎曼可积，由于$F',G'$都是黎曼可积的，那么$F G', F'G$也都是黎曼可积的
 
+    定义函数$T = F G$，易知$T$可微且黎曼可积，所以有
+    $
+        T' = F'G + F G'
+    $由@theorem:second-calculus-thm 可知
+    $
+        integral_([a, b])T' = T(b) - T(a)
+    $于是有
+    $
+        integral_([a, b])F'G + F G' = F(b)G(b) - F(a)G(a)
+    $所以
+    $
+        integral_([a, b])F'G = F(b)G(b) - F(a)G(a) - integral_([a, b])F G'
+    $
+]
 
+#theorem[
+    $alpha:[a, b]->RR$是单调递增函数，且$alpha$在$[a, b]$上可微，$alpha'$在$[a, b]$上黎曼可积，令$f:[a, b]->RR$是分段常数函数，那么$f alpha'$也是黎曼可积的，且有
+    $
+        integral_([a, b])f da = integral_([a, b]) f alpha'
+    $
+]<theorem:pc-fda-integrable>
+#proof[
+    由于$f$是分段常数函数，那么是黎曼可积的，由于$alpha'$是黎曼可积的，那么$f alpha'$也是黎曼可积的
 
+    取$I$的分割$parti$，对于左边有
+    $
+        integral_([a, b]) f da = p.c. integral_([parti]) f da = sum_(J in parti)c_J alpha[J]
+    $对于右边有
+    $
+        integral_([a, b])f alpha' = sum_(J in parti) integral_J c_J alpha' = sum_(J in parti) c_J integral_J alpha' = sum_(J in parti)c_J alpha[J]
+    $于是
+    $
+        integral_([a, b])f da = integral_([a, b]) f alpha'
+    $
+]
 
+#corollary[
+    $alpha:[a, b]->RR$是单调递增函数，$alpha$在$[a, b]$上可微，$alpha'$在$[a, b]$上黎曼可积，$f:[a, b]->RR$在$[a, b]$上相对于$alpha$黎曼-斯蒂尔杰斯可积，那么$f alpha'$在$[a, b]$上也是黎曼可积的，且有
+    $
+        integral_([a, b])f da = integral_([a, b]) f alpha'
+    $
+]<corollary:f-dalpha-eq-f-alpha_d>
+#proof[
+    $f$和$alpha'$都是有界的，那么$f alpha'$也是有界的；$alpha$是单调递增的，那么$alpha'$非负
 
+    任取$epsilon in RR^+$，那么存在$f$的分段常数主控函数和次控函数为$overline(f), underline(f)$，使得
+    $
+        integral_([a, b]) f da - epsilon <= integral_([a, b]) underline(f) da <= integral_([a, b]) overline(f) da <= integral_([a, b])f da + epsilon
+    $由@theorem:pc-fda-integrable 就有
+    $
+        integral_([a, b])f da - epsilon <= integral_([a, b]) underline(f) alpha' <= integral_([a, b]) overline(f) alpha' <= integral_([a, b])f da + epsilon
+    $由于$alpha'$非负，$underline(f)$是$f$的次控，那么$underline(f)alpha'$是$f alpha'$的次控，黎曼下积分被定义为分段常数次控函数积分的上确界，那么有
+    $
+        underline(integral)_([a, b]) f alpha' >= underline(integral)_([a, b])underline(f)alpha' = integral_([a, b]) underline(f) alpha'
+    $所以有
+    $
+        underline(integral)_([a, b])f alpha' >= integral_([a, b])f da - epsilon
+    $类似的有
+    $
+        overline(integral)_([a, b])f alpha' <= integral_([a, b])f da + epsilon
+    $由于$epsilon$是任取的，那么就有
+    $
+        underline(integral)_([a, b])f alpha' = overline(integral)_([a, b])f alpha' = integral_([a, b])f da
+    $所以$f alpha'$是黎曼可积的，积分值如上
+]
+
+#lemma[变量代换公式I][
+    $[a, b]$是闭区间，$phi[a, b]->[phi(a), phi(b)]$是连续单调递增函数，令$f:[phi(a), phi(b)]->RR$是$[phi(a), phi(b)]$分段常数函数，那么$f compose phi:[a, b]->RR$也是$[a, b]$上的分段常数函数，且有
+    $
+        integral_([a, b]) f compose phi d phi = integral_([phi(a), phi(b)])f
+    $
+]<lemma:change-variable-I>
+#proof[
+    取$[phi(a), phi(b)]$的分割$parti$，使得$f$为分段常数，于是有
+    $
+        integral_([phi(a), phi(b)]) f = sum_(J in parti)c_J abs(J)
+    $对任意$J in parti$，定义集合
+    $
+        phi^(-1)(J) = {x in [a, b]: phi(x) in J}
+    $现在需要证明$phi^(-1)(J)$是联通的，任选$d, e in phi^(-1)(J), d < e$，由于$phi$是连续的单调递增函数，那么$phi(d) <= phi(e)$且$phi(d), phi(e) in J$，且$forall i in [d, e]$都有$phi(d) <= phi(i) <= phi(e)$，所以$phi(i) in J=> i in phi^(-1)(J)$，所以$[d, e] subset.eq phi^(-1)(J)$，所以$phi^(-1)(J)$是联通的
+
+    定义集合
+    $
+        K := {phi^(-1)(J):J in parti}
+    $现在证明$K$是$[a, b]$的一个分割，前已证任意$phi^(-1)(J) in K$都是一个区间，任选$t in [a, b]$，由于$parti$是$[phi(a), phi(b)]$的分割，那么唯一存在$J_0$使得$phi(t) in J_0$，于是$phi^(-1)(J_0)$也被唯一确定，且$t in phi^(-1)(J_0)$，所以$K$是$[a, b]$的一个分割
+
+    接下来证明$f compose phi$是相对于$K$的分段常数函数，任选$T in K$，考查集合$(f compose phi)(T) = f(phi(T))$，由$K$的定义，存在一个$J in parti$，使得$T = phi^(-1)(J)$，于是$phi(T) = J$，由于$J in parti$，而$f$是相对于$parti$的分段常数函数，那么$f compose phi$是相对于$K$的分段常数函数
+
+    所以有
+    $
+        integral_([a, b]) f compose phi d phi = integral_([K]) f compose phi d phi = sum_(J in parti)c_J phi[phi^(-1)(J)]
+    $考虑$J$为$[phi(c), phi(d)], (phi(c), phi(d)], [phi(c), phi(d)), (phi(c), phi(a))$之一的形式，由于$phi$单调递增且连续，所以$phi^(-1)(J)$是$[c, d], (c,d], [c, d), (c, d)$之一的形式，所以
+    $
+        phi[phi^(-1)(J)] = phi(d) - phi(c) = abs(J)
+    $所以
+    $
+        integral_([a, b]) f compose phi d phi = sum_(J in parti)c_J phi[phi^(-1)(J)] = sum_(J in parti)c_J abs(J)
+    $综上就有
+    $
+        integral_([a, b])f compose phi d phi = integral_([phi(a), phi(b)]) f
+    $
+]
+
+#proposition[变量代换公式II][
+    $[a, b]$是有界闭区间，$phi:[a, b]->[phi(a), phi(b)]$是连续单调递增函数，$f:[phi(a), phi(b)]->RR$是黎曼可积函数；那么$f compose phi:[a, b]->RR$是$[a, b]$上相对于$phi$黎曼-斯蒂尔杰斯可积，且有
+    $
+        integral_([a, b]) f compose phi d phi = integral_([phi(a), phi(b)])f
+    $
+]<proposition:change-variable-II>
+#proof[
+    由于$f$是黎曼可积的，那么$f compose phi$也是黎曼可积的
+
+    任取$epsilon in RR^+$，那么存在$f$的分段常数主控函数和次控函数$overline(f), underline(f)$，满足
+    $
+        integral_([phi(a), phi(b)])f - epsilon <= integral_([phi(a), phi(b)]) underline(f) <= integral_([phi(a), phi(b)]) overline(f) <= integral_([phi(a), phi(b)]) f + epsilon
+    $由@lemma:change-variable-I 就有
+    $
+        integral_([phi(a), phi(b)])f - epsilon <= integral_([a, b]) underline(f) compose phi d phi <= integral_([a, b]) overline(f) compose phi d phi <= integral_([phi(a), phi(b)]) f + epsilon
+    $由于$underline(f) compose phi$是$f compose phi$的分段常数次控函数，那么有
+    $
+        integral_([a, b]) underline(f) compose phi d phi <= underline(integral)_([a, b]) f compose phi d phi
+    $于是就有
+    $
+        integral_([phi(a), phi(b)]) f - epsilon <= underline(integral)_([a, b]) f compose phi d phi
+    $类似的有
+    $
+        integral_([phi(a), phi(b)]) f + epsilon >= overline(integral)_([a, b]) f compose phi d phi
+    $于是有
+    $
+        integral_([phi(a), phi(b)]) f - epsilon <= underline(integral)_([a, b]) f compose phi d phi <= overline(integral)_([a, b]) f compose phi d phi <= integral_([phi(a), phi(b)]) f + epsilon
+    $由于$epsilon$是任取的，那么
+    $
+        integral_([phi(a), phi(b)]) f = integral_([a, b]) f compose phi d phi
+    $
+]
+
+#proposition[变量代换公式III][
+    $[a, b]$是闭区间，$phi:[a, b]->[phi(a), phi(b)]$是单调递增可微函数，且$phi'$黎曼可积，$f:[phi(a), phi(b)]->RR$是黎曼可积函数，那么$(f compose phi)phi':[a, b]->RR$是$[a, b]$黎曼可积函数，于是有
+    $
+        integral_([a, b]) (f compose phi)phi' = integral_([phi(a), phi(b)]) f
+    $
+]
+#proof[
+    由@corollary:f-dalpha-eq-f-alpha_d，@proposition:change-variable-II 和 @lemma:change-variable-I 可知$(f compose phi)phi'$ 是黎曼可积的
+
+    那么有
+    $
+        integral_([a, b]) (f compose phi)phi' = integral_([a, b])f compose phi d phi = integral_([phi(a), phi(b)]) f
+    $
+]
+
+#problem[证明@proposition:part-integrtal][见前]
+
+#problem[证明@lemma:change-variable-I][见前]
+
+#problem[
+    $a, b in RR, a < b, f:[a, b]->RR$是黎曼可积函数，$g:[-b, -a]->RR$定义为$g(x) = f(-x)$，证明$g$也是黎曼可积的，且有
+    $
+        integral_([a, b]) f = integral_([-b, -a])g
+    $
+]
+#proof[
+    定义函数$h:[a, b]->[-b, -a]$为$h(x) = -x$，于是$g = f compose h$，取$[a, b]$的分割$parti$，对任意$J in parti$定义集合
+    $
+        K_J = {-x: x in J}
+    $易知所以$K_J$是$[-b, -a]$的分割，记作$T$，任意$J in parti$，都有
+    $
+        abs(J) = abs(K_J)
+    $且
+    $
+        sup_(x in J)f(x) = sup_(x in K_J)g\
+        inf_(x in J)f(x) = inf_(x in K_J)g\
+    $于是
+    $
+        U(f, parti) = U(g, T)\
+        L(f, parti) = L(g, T)\
+    $所以$g = f compose h$是黎曼可积的，且有
+    $
+        integral_([a, b])f = integral_([-b, -a])g
+    $
+]
+
+#problem[
+    $[a, b]$是闭区间，$phi:[a, b]->[phi(b), phi(a)]$是单调递减可微函数，且$phi'$黎曼可积，$f:[phi(b), phi(a)]->RR$是黎曼可积函数，那么$(f compose phi)phi':[a, b]->RR$是$[a, b]$黎曼可积函数，于是有
+    $
+        integral_([a, b]) (f compose phi)phi' = integral_([phi(a), phi(b)]) f
+    $
+]
+#proof[
+    令$tau:[-b, -a]->[phi(b), phi(a)]$为$tau(x) = phi(-x)$，那么$tau$是单调递增函数，易知$(f compose tau)tau'$是黎曼可积函数
+    $
+        integral_([-b, -a]) (f compose tau)tau' = integral_([tau(-b), tau(-a)])f
+    $对于左边，根据上一问就有
+    $
+        integral_([-b, -a]) (f compose tau) tau' &= integral_([-b, -a])f(phi(-x)) phi'(-x) d x\
+        &= - integral_([-b, -a])f(phi(-x))phi'(-x)d x\
+        &= - integral_([a, b])f(phi(x))phi(x) d x\
+        & = - integral_([a, b]) (f compose phi) phi'
+    $对于右边有
+    $
+        integral_([tau(-b), tau(-a)])f = integral_([phi(b), phi(a)])f
+    $于是有
+    $
+        integral_([a, b]) (f compose phi) phi' = integral_([phi(a), phi(b)])f
+    $
+
+]
 
 
 
