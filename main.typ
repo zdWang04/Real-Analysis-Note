@@ -39,6 +39,7 @@
 #include "contents/chapters/chapter09.typ"
 #include "contents/chapters/chapter10.typ"
 #include "contents/chapters/chapter11.typ"
+#include "contents/chapters/chapter12.typ"
 
 #include "contents/appendix/appendixA.typ"
 #include "contents/appendix/appendixB.typ"
