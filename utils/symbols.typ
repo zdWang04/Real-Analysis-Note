@@ -3,3 +3,5 @@
 #let da = math.op($d alpha$)
 #let sgn = math.op([sgn])
 #let disc = math.op([disc])
+#let int = math.op([int])
+#let ext = math.op([ext])

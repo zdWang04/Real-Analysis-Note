@@ -549,11 +549,277 @@
 
 == 度量空间上的点集拓扑
 
+#definition[度量空间上的球][
+    $(X, d)$是度量空间，$x_0 in X, r in RR^+$，定义在度量函数$d$下的、以$x_0$为中心、以$r$为半径的球为集合
+    $
+        B_((X, d))(x_0, r) := {x in X: d(x_0, x) < r}
+    $当度量空间明确时，简记为$B(x_0, r)$
+]
+
+#definition[内部(Interior)、外部(Exterior)和边界(Boundary)][
+    $(X, d)$是度量空间，$E subset.eq X$，$x_0 in X$，称
+    + $x_0$是$E$的内部点$<=> exists r in RR^+, B(x_0, r) subset.eq E$\
+        $E$的所有内部点组成的集合称为$E$的内部，记作$int(E)$
+    + $x_0$是$E$的外部点$<=> exists r in RR^+, E inter B(x_0, r) = emptyset$\
+        $E$的所有外部点组成的集合称为$E$的外部，记作$ext(E)$
+    + $x_0$是$E$的边界点$<=> x_0$既不是外部点，也不是内部点\
+        $E$的所有边界点组成的集合称为$E$的边界，记作$partial E$
+]
+
+#lemma[内外边的三歧性][
+    $(X, d)$是度量空间，$E subset.eq X$，任意$x_0 in X$，那么
+    + $x_0 in int(E)$
+    + $x_0 in ext(E)$
+    + $x_0 in partial E$
+
+    三个命题同时只有一个成立
+]
+#proof[
+    + 存在性\
+        任取$x_0 in X$，考虑$x_0 in int(E)$和$x_0 in.not int(E)$两种情况；前者说明$x_0$是内部点；后者的情况下，如果$x_0 in ext(E)$，那么$x_0$是外部点，如果$x_0 in.not ext(E)$，那么由定义$x_0$是边界点
+    + 互斥性\
+        假设$x_0$同时是内部点和外部点，那么
+        $
+            exists B(x_0, r) subset.eq E and exists B(x_0, m) inter E = emptyset
+        $取$t = min(r, m)$，就有
+        $
+            B(x_0, t) & subset.eq B(x_0, r) and B(x_0, t) subset.eq B(x_0, m) \
+                      & => B(x_0, t) subset.eq B(x_0, r) inter B(x_0, m)
+        $所以
+        $
+            B(x_0, t) subset.eq E and B(x_0, t) inter E = emptyset
+        $这说明$B(x_0, t) = emptyset$，但是总有$x_0 in B(x_0, t)$，矛盾，所以不可能同时是内外点
+
+        由边界点的定义，不可能同时内部点和边界点，不可能同时是外部点和边界点
+
+    综上，三歧性得证
+]
 
 
+#definition[闭包][
+    $(X, d)$是度量空间，$E subset.eq X$，令$x_0 in X$是一个点，称$x_0$是$E$的黏附点，当且仅当
+    $
+        forall r in RR^+, B(x_0, r) inter E != emptyset
+    $所有黏附点组成的集合称作$E$的闭包，记作$overline(E)$
+]
 
+#proposition[闭包、内外部和边界的关系][
+    $(X, d)$是度量空间，$E subset.eq X$，$x_0 in X$是一个点，下列命题等价
+    + $x_0 in overline(E)$
+    + $exists (x_n)_(n=1)^oo subset.eq E, lim_(n->oo)d(x_n, x_0) = 0$
+    + $x_0 in int(E) or x_0 in partial E$
+]<proposition:closure-ext-int-bond-relation>
+#proof[
+    + $(1)=>(2)$\
+        由于$x_0 in overline(E)$，那么
+        $
+            forall r in RR^+, B(x_0, r) inter E != emptyset
+        $对任意正整数，定义集合
+        $
+            X_n := B(x_0, 1/n) inter E = {x in E: d(x, x_0) < 1/n}
+        $由于任意$X_n$非空，由选择公理可得序列$(x_n)_(n=1)^oo subset.eq E$，其中每一项$x_n in X_n$，那么有
+        $
+            forall n in ZZ^+, 0 <= d(x_n, x_0) < 1/n
+        $由夹逼有
+        $
+            lim_(n->oo) d(x_n, x_0) = 0
+        $所以确实存在序列$(x_n)_(n=1)^oo subset.eq E$收敛到$x_0$
+    + $(2) => (3)$
+        由于存在序列$(x_n)_(n=1)^oo subset.eq E$收敛到$x_0$，那么
+        $
+            forall epsilon in RR^+, exists N >= 1, forall n > N, d(x_n, x_0) < epsilon
+        $取序列$(x_n)_(n=N+1)^oo$，该序列的元素都在$E$中，且都满足$d(x_n, x_0) < epsilon$，所以
+        $
+            (x_n)_(n=N+1)^oo subset.eq (B(x_0, epsilon) inter E)
+        $这说明存在正实数$epsilon$，使得
+        $
+            B(x_0, epsilon) inter E != emptyset
+        $所以$x_0$一定不是外部点，由三歧性，$x_0 in int(E) or x_0 in partial E$
 
+    + $(3)=>(1)$\
+        $x_0 in int(E) or x_0 in partial E$，有三歧性可知$x_0 in.not ext(E)$，那么任意$r in RR^+$，$B(x_0, r) inter E != emptyset$，说明$x_0 in overline(E)$
+]
 
+#corollary[
+    $(X, d)$是度量空间，$E subset.eq X$，那么
+    $
+        overline(E) = int(E) union partial E = X without ext(E)
+    $
+]
+#proof[
+    由于$x in overline(E) <=> x in int(E) or x in partial E$，那么
+    $
+        overline(E) = int(E) union partial E
+    $由三歧性
+    $
+        int(E) union partial E = X without ext(E)
+    $所以
+    $
+        overline(E) = int(E) union partial E = X without ext(E)
+    $
+]
+
+#definition[开集和闭集][
+    $(X, d)$是度量空间，$E subset.eq X$，称
+    + $E$为闭集，当且仅当$partial E subset.eq E$
+    + $E$为开集，当且仅当$partial E inter E = emptyset$
+    + $E$既不是开集也不是闭集，当且仅当$partial E inter E != emptyset and exists x_0 in partial E, x_0 in.not E$
+
+]
+
+#remark[开闭不是对立概念][
+    开闭并不是相对的概念，一个集合也可以同时是开集和闭集，比如度量空间$(X, d)$中，整个空间$X$即是开集也是闭集
+
+    由于任意$x_0 in X$和任意$r in RR^+$，都有$B(x_0, r) subset.eq X$，所以$x_0 in int(X)$，易有$forall x in int(X), x in X$，那么$X = int(X)$，由三歧性，$ext(X) = partial X = emptyset$，所以$partial X = emptyset subset.eq X$，这说明$X$是闭集，综上$X$既是开集也是闭集
+
+    $emptyset$既是开集也是闭集，由于命题$forall x in emptyset, x in int(emptyset)$空真，所以自动成立，这说明$emptyset$是开集，所以$partial emptyset subset.eq emptyset$，这说明$partial emptyset = emptyset$，所以$partial emptyset subset.eq emptyset$，这说明$emptyset$是开集
+]
+
+#proposition[开闭集的基本性质][
+    $(X, d)$是度量空间，有下列命题成立
+    + $E subset.eq X$，$E$是开的$<=> E = int(E)$
+    + $E subset.eq X$，$E$是闭的$<=> E = overline(E)$
+    + $forall x_0 in X, forall r in RR^+, B(x_0, r)$是开的，集合${x in X: d(x_0, x) <= r}$是闭的
+    + $x_0 in X, {x_0}$是闭集
+    + $E subset.eq X$，$E$是开的$<=> X without E$是闭的
+    + (开/闭集对有限交/并封闭) $E_1, dots, E_n$都是$X$的子集，且都是开集，那么$inter.big_(i=1)^n E_i$也是开集；$F_1, dots, F_n$都是$X$的子集，且都是闭集，那么$union.big_(i=1)^n E_i$也是闭集
+    + (开/闭集对任意并/交封闭) $I$为任意指标集，${E_alpha}_(alpha in I)$中每个集合都是$X$的子集，且都是开集，那么$union.big_(alpha in I)E_alpha$也是开集；${F_alpha}_(alpha in I)$都是$X$的子集，且都是闭集，那么$inter.big_(i=1)^n E_i$也是闭集
+    + $E subset.eq X$，那么$int(E)$是包含$E$的最大开集；$overline(E)$是包含$E$的最小闭集
+]<proposition:closed-open-property>
+
+#problem[
+    $(X, d)$是使用离散度量的度量空间，$E subset.eq X$，那么$int(E) = E, ext(E) = X without E, partial E = emptyset$
+]
+#proof[
+    易有$int(E) subset.eq E$，任意$x_0 in E$，存在$1 > 0$，使得
+    $
+        B(x_0, 1) = {x_0} subset.eq E
+    $于是$x_0 in int(E)$，这说明$E = int(E)$
+
+    易有$E subset.eq overline(E)$，任取$x_0 in overline(E)$，那么有
+    $
+        forall epsilon in RR^+, exists y = x_0 in E, d(x_0, y) = 0 < epsilon
+    $这说明$x_0 in E$，那么$E = overline(E)$
+
+    由于$overline(E) = int(E) union partial E$，那么$partial E = emptyset$，由于
+    $
+        overline(E) = X without ext(E)
+    $所以
+    $
+        ext(E) = X without overline(E) = X without E
+    $
+]
+
+#problem[证明@proposition:closure-ext-int-bond-relation][见前]
+
+#problem[证明@proposition:closed-open-property]
+#proof[
+    + $=>$\
+        由于$E$是开的，那么$partial E inter E = emptyset$，易有$int(E) subset.eq E$，任选$x_0 in E$，如果$x_0$是外部点，那么存在$r in RR^+$，使得$B(x_0, r) inter E = emptyset$，但是总有$x_0 in B(x_0, r)$，那么交集不可能为空，所以$x_0$不是外部点；如果$x_0$是边界点，那么$x_0 in E inter partial E$，矛盾，由三歧性，只能是$x_0 in int(E)$，所以$E subset.eq int(E)$，综上有$E = int(E)$
+
+        $arrow.double.l$\
+        假设$partial E inter E != emptyset$，那么取$x in partial E inter E$，由于$E = int(E)$，所以$x in int(E)$，但是$x in partial E$，与三歧性矛盾，所以$partial E inter E = emptyset$，所以$E$是开集
+    + $=>$\
+        由于$E$是闭集，那么$partial E subset.eq E$，任取$x in overline(E)$，由于$overline(E) = partial E union int(E)$，如果$x in partial E$，那么$x in E$；如果$x in int(E)$，由于$int(E) subset.eq E$，那么$x in E$，所以$overline(E) subset.eq E$，易有$E subset.eq overline(E)$，所以$E = overline(E)$
+
+        $arrow.double.l$\
+        如果$E = overline(E)$，由于$overline(E) = int(E) union partial E$，所以$E = int(E) union partial E$，所以$partial E subset.eq E$，所以$E$是闭集
+
+    + 任意$x_0 in X, r in RR^+$
+        + 开球为$B(x_0, r)$，易有$int(B(x_0, r)) subset.eq B(x_0, r)$，只需证明$B(x_0, r) subset.eq int(B(x_0, r))$，任取$y in B(x_0, r)$，就有
+            $
+                d(y, x_0) < r
+            $令$s = r - d(y, x_0)$，新的开球为$B(y, s)$，那么任取$z in B(y, s)$，就有
+            $
+                d(z, y) < s - d(y, x_0)
+            $于是
+            $
+                d(z, x_0) < s
+            $说明存在$s$使得$B(y, s) subset.eq B(x_0, r)$，所以$y in int(B(x_0,r ))$，所以$B(x_0, r) subset.eq int(B(x_0, r))$，那么$B(x_0, r) = int(B(x_0, r))$，所以开球是开集
+        + 令闭球为$T = {x in X: d(x, x_0) <= r}$，易有$T subset.eq overline(T)$，接下来只需证明$overline(T) subset.eq T$即可，任取$y in overline(T)$，由于
+            $
+                forall s in RR^+, B(y, s) inter T != emptyset
+            $对正整数$n$，令$s = 1/n$，定义$x_n in T$满足
+            $
+                d(x_n, y) < 1/n
+            $于是$n->oo, x_n->y$，而且
+            $
+                forall n in ZZ^+, d(x_n, x_0) <= r
+            $于是
+            $
+                forall n in ZZ^+, d(y, x_0) < r + 1/n
+            $由夹逼就有
+            $
+                d(y, x_0) <= lim_(n->oo) d(x_n, x_0) + d(y, x_0) = r
+            $所以$y in T$，所以$overline(T) subset.eq T$，进而$overline(T) = T$，所以$T$是闭集
+    + 对于$S = {x_0}$，易有$S subset.eq overline(S)$，任取$y in overline(S)$，那么
+        $
+            forall epsilon in RR^+, exists z in S, d(y, z) < epsilon
+        $由于$S$为单点集，那么$z = x_0$，由于$epsilon$是任取的，那么$d(y, x_0) = 0$，于是$y = x_0$，这说明$y in S$，于是$overline(S) subset.eq S$，于是$S = overline(S)$，所以${x_0}$是闭集
+    + $E subset.eq X$
+        + $=>$\
+            由于$E$是开集，那么$E inter partial E = emptyset$，此外$partial (X without E) = partial E$，所以$partial (X without E) inter E = emptyset$，所以$partial (X without E) subset.eq (X without E)$，所以$(X without E)$是闭的
+        + $arrow.double.l$\
+            由于$(X without E)$是闭集，那么$partial (X without E) subset.eq X without E$，由于$partial (X without E) = partial E$，所以$partial E subset.eq X without E$，于是$partial E inter E = emptyset$，所以$E$是开集
+    + 开闭集的有限交并保持开闭\
+        + 当$n=1$时，$inter.big_(i=1)^1 E_i = E_1$，显然是开集；归纳性的假设$n$时成立，现在证明$n+1$的情况
+            $
+                inter.big_(n=1)^(n+1) E_i = E inter E_(n+1)
+            $其中$E = inter.big_(i=1)^n E_i$，易有$int(E inter E_(n+1)) subset.eq E inter E_(n+1)$，任取$y in E inter E_(n+1)$，由于$y in E and y in E_(n+1)$，由归纳假设和条件可知$E, E_(n+1)$都是开集，那么存在$r_1, r_2 in RR^+$，使得
+            $
+                B(y, r_1) subset.eq E ,B(y, r_2) subset.eq E_(n+1)
+            $取$r = min(r_1, r_2)$，那么
+            $
+                B(y, r) subset.eq E and B(y, r) subset.eq E_(n+1) => B(y, r) subset.eq E inter E_(n+1)
+            $所以$y in int(E inter E_(n+1))$，所以$(E inter E_(n+1)) subset.eq int(E inter E_(n+1))$，于是$E inter E_(n+1) = int(E inter E_(n+1))$，所以$E inter E_(n+1)$是开的，说明开集的有限交也是开集
+        + 当$n=1$时，$union.big_(i=1)^1 F_i = F_1$，显然是闭集；归纳性的假设$n$时成立，现在证明$n+1$的情况
+            $
+                union.big_(i=1)^(n+1) F_i = F union F_(n+1)
+            $其中$F = union.big_(i=1)^n F_i$，易有$(F union F_(n+1)) subset.eq overline(F union F_(n+1))$，任选$y in overline(F union F_(n+1))$，就有
+            $
+                forall r in RR^+, B(y, r) inter (F union F_(n+1)) != emptyset
+            $所以
+            $
+                B(y, r) inter F != emptyset or B(y, r) inter F_(n+1) != emptyset
+            $所以$y in overline(F) or y in overline(F_(n+1))$，由归纳假设和条件可知$overline(F) = F, overline(F_(n+1)) = F_(n+1)$，所以$y in F or y in F_(n+1)$，那么$y in F union F_(n+1)$，所以$overline(F union F_(n+1)) subset.eq (F union F_(n+1))$，所以$overline(F union F_(n+1)) = F union F_(n+1)$，所以$F union F_(n+1)$是闭集，说明闭集的有限并也是闭集
+    + 开闭集的任意并交保持开闭
+        + 任选$y in E = union.big_(alpha in I)E_alpha$，那么存在$alpha in I$使得$y in E_alpha$，由于$E_alpha$是开集，那么存在$r in RR^+, B(y, r) subset.eq E_alpha subset.eq E$，由于$y$是任取的，说明$E$的每一点都是内点，所以$E$是开集
+        + 令$F = inter.big_(alpha in I)F_alpha$，那么
+            $
+                X without F = X without (inter.big_(alpha in I)F_alpha) = union.big_(alpha in I)X without F_alpha
+            $由于$F_alpha$是闭集，那么$X without F_alpha$是开集，前已证开集的任意并也是开集，那么$X without F$是开集，所以$F = X without (X without F)$是闭集
+    + $E subset.eq X$
+        + 要证$int(E)$是包含$E$的最大开集，即证任意开集$V subset.eq E$，都有$V subset.eq int(E)$，任选$y in V$，由于$V$是开集，那么$y in int(V)$，所以存在$r in RR^+$使得$B(y, r) subset.eq V$，由于$V subset.eq E$，那么$B(y, r) subset.eq E$，这说明$y in int(E)$，所以$V subset.eq int(E)$
+        + 要证$overline(E)$是包含$E$的最小开集，即证任意闭集$V supset.eq E$，都有$overline(E) subset.eq V$，任取$y in E$，由于$E$是闭集，那么$E = overline(E)$，那么任意$r in RR^+, B(y, r) inter E != emptyset$，由于$E subset.eq V$，那么$B(y, r) inter V != emptyset$，所以$y in overline(V)$，所以$E subset.eq overline(V)$，由于$V, E$都是闭集，那么$overline(E) subset.eq V$
+]
+
+#problem[
+    $(X, d)$是度量空间，$x_0 in X$是一个点，$r in RR^+$，令$B = B(x_0, r)$，$C := {x in X: d(x_0, x) <= r}$
+    + 证明$overline(B) subset.eq C$
+    + 举例：在什么度量空间上$overline(B) != C$？
+]
+#proof[
+    + 任取$y in overline(B)$，那么有
+        $
+            forall t in RR^+, B(y, t) inter B != emptyset
+        $任取$z in B(y, t) inter B$，就有
+        $
+            d(y, z) < t and d(x_0, z) < r
+        $所以
+        $
+            d(x_0, y) < t + r
+        $由于$t$是任取的，那么$inf_(t in RR^+)(t+r) = r$，所以
+        $
+            d(x_0, y) <= r
+        $所以$y in C$，所以$overline(B) subset.eq C$
+    + $(X, d)$是离散度量，那么
+        $
+            B & = {x in X: d(x, x_0) < 1} => B = {x_0} \
+            C & = {x in X: d(x, x_0) <= 1} => C = X \
+        $易有$overline(B) = {x_0}$，所以$overline(B) != X$
+]
+
+== 相对拓扑
 
 
 #pagebreak()
