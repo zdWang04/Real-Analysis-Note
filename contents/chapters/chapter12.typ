@@ -821,6 +821,64 @@
 
 == 相对拓扑
 
+#definition[相对拓扑(Relative topology)][
+    $(X, d)$是度量空间，$E subset.eq Y subset.eq X$，称
+    + $E$是相对于$Y$开的，当且仅当$E$在度量空间$(Y, d|_(Y times Y))$上是开的
+    + $E$是相对于$Y$闭的，当且仅当$E$在度量空间$(Y, d|_(Y times Y))$上是闭的
+]
+
+#proposition[相对拓扑的性质][
+    $(X, d)$是度量空间，$E subset.eq Y subset.eq X$，有如下成立
+    + $E$是相对于$Y$开的$<=>$存在$X$中的开集$V$，使得$E = V inter Y$
+    + $E$是相对于$Y$闭的$<=>$存在$X$中的闭集$K$，使得$E = K inter Y$
+]<proposition:relative-topo-property>
+#proof[
+    + 相对开集
+        + $=>$\
+            由于$E$是相对于$Y$开的，那么$E$是$(Y, d|_(Y times Y))$上的开集，那么
+            $
+                forall x in E, exists r_x in RR^+, B_((Y, d|_(Y times Y)))(x, r_x) subset.eq Y
+            $定义集合
+            $
+                V := union.big_(x in E) B_((X, d))(x, r_x)
+            $由于$B_((X, d))(x, r_x)$都是开集，开集的任意并也是开集，那么$V$是相对于$(X, d)$的开集
+
+            接下来证明$E = V inter Y$，任选$x in E$，由于$E subset.eq Y$，那么$x in Y$，由于$x in B_((X, d))(x, r_x)$，那么$x in V$，所以$x in V inter Y$，那么$E subset.eq V inter Y$
+
+            任选$y in V inter Y$，那么$y in V$，那么存在$x in E$使得$y in B_((X, d))(x, r_x)$，由于$y in Y$，那么$y in B_((Y, d|_(Y times Y)))(x, r_x)$，由于$B_((Y, d|_(Y times Y)))(x, r_x) subset.eq E$，那么$y in E$，于是$V inter Y subset.eq E$，综上有$E = V inter Y$
+        + $arrow.double.l$\
+            任选$x in E$，由于$E = V inter Y$，那么$x in V$，由于$V$是相对于$(X, d)$的开集，那么
+            $
+                exists r in RR^+, B_((X, d))(x, r) subset.eq V
+            $所以$(B_((X, d))(x, r) inter Y) subset.eq E$，由于$Y subset.eq X$，那么
+            $
+                B_((X, d))(x, r) inter Y &= {z in X: d(x, z) < r} inter Y \
+                &= {z in Y: d|_(Y times Y)(x, z) < r} = B_((Y, d|_(Y times Y)))(x, r)
+            $于是$B_((Y, d|_(Y times Y)))(x, r) subset.eq E$，这说明$E$是相对于$(Y, d|_(Y times Y))$的开集
+    + 相对闭集
+        + $=>$\
+            由于$E$相对于$Y$闭，那么$Y without E$相对于$Y$开，由(1)可知，存在开集$V subset.eq X$，使得$Y without E = V inter Y$，取$K := X without V$，那么$K$是$X$上的闭集，于是有
+            $
+                K inter Y = X without V inter Y = Y without V
+            $此外有
+            $
+                Y without E & = V inter Y \
+                       => E & = (Y without V) union (Y without Y) = Y without V
+            $所以
+            $
+                K inter Y = E
+            $
+        + $arrow.double.l$\
+            如果存在闭集$K subset.eq X$使得$E = K inter Y$，由于$E$相对于$Y$闭，那么$Y without E$相对于$Y$开，另外
+            $
+                Y without E = Y without (K inter Y) = Y without K = Y inter (X without K)
+            $其中$X without K$是$X$上的开集，这说明$Y without E$是相对于$Y$的开集，所以$E = Y without (Y without E)$是相对于$Y$的闭集
+
+]
+
+#problem[证明@proposition:relative-topo-property][见前]
+
+== 柯西序列和完备度量空间
 
 #pagebreak()
 
