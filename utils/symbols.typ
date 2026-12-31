@@ -5,3 +5,4 @@
 #let disc = math.op([disc])
 #let int = math.op([int])
 #let ext = math.op([ext])
+#let LIM = math.op([LIM], limits: true)

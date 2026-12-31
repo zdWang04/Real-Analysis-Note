@@ -880,6 +880,256 @@
 
 == 柯西序列和完备度量空间
 
+#definition[度量空间上的子序列][
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X$，有整数序列
+    $
+        m < n_1 < n_2 < dots
+    $那么$(x_(n_j))_(j=1)^oo$称为原序列的子序列
+]
+
+#lemma[序列收敛则所有子序列均收敛][
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X$收敛到$x_0$，那么任意子序列$(x_(n_j))_(j=1)^oo$也收敛到$x_0$
+]<lemma:seq-convergent-subseq-convergent>
+#proof[
+    由于$(x_n)_(n=m)^oo$收敛到$x_0$，那么
+    $
+        forall epsilon in RR^+, exists N_0 >= m, forall n >= N_0, d(x_n, x_0) <= epsilon
+    $任取原序列的子序列$(x_(n_j))_(j=1)^oo$，由子序列的定义可知，$n_j$是单调递增的整数序列，那么对于给定的$N_0$，存在$j_0 >= 1$，使得$n_j_0 >= N$，于是
+    $
+        exists j_0 >= 1, forall n >= n_j_0 >= N, d(x_n, x_0) <= epsilon
+    $由于$epsilon$是任选的，这说明子序列$(x_n_j)_(j=1)^oo$收敛到$x_0$
+]
+
+#definition[度量空间上的极限点][
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X, L in X$，称$L$是序列$(x_n)_(n=m)^oo$的极限点，当且仅当
+    $
+        forall epsilon in RR^+, forall N >= m, exists n >= N, d(x_n, L) <= epsilon
+    $
+]
+
+#proposition[极限点与子序列的关系][
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X, L in X$，下列命题等价
+    + $L$是$(x_n)_(n=m)^oo$的极限点
+    + 存在原序列的子序列$(x_n_j)_(j=0)^oo$收敛到$L$
+]<proposition:lim-point-relation-subseq>
+#proof[
+    + $=>$\
+        对任意$j in ZZ^+$，递归的定义
+        $
+            n_0 & = m \
+            n_j & = min{n >= m : n > n_(j-1) and d(x_n_j, L) <= 1/j} = min(E)
+        $由于$L$是原序列的极限点，那么
+        $
+            forall epsilon in RR^+, forall N >= m, exists n >= N, d(x_n, L) <= epsilon
+        $这说明$E$总是非空的，由良序原理总可以取到最小值，所以$n_j$是良定义的；对于子序列$(x_n_j)_(j=0)^oo$，任意的$j in ZZ^+$，总有
+        $
+            d(x_n_j, L) <= 1/j
+        $这说明子序列收敛到$L$
+
+        此外，极限点的另外一个含义是，有无穷多个$n$可以达成$d(x_n, L) <= epsilon$，那么可以把这无穷多个$x_n$打包到子序列中
+
+    + $arrow.double.l$\
+        由于子序列收敛到$L$，那么
+        $
+            forall epsilon in RR^+, exists J >= 0, forall j >= J, d(x_n_j, L) <= epsilon
+        $由于$n_j$是单调递增的且${j in NN: j>=J}$是一个无穷集合，那么
+        $
+            forall N >= m, exists n_j >= N, d(x_n_j, L) <= epsilon
+        $这说明无论$N >= m$取到多大，总能找到$n_j >= N$，使得$d(x_n_j, L)<=epsilon$
+]
+
+#definition[度量空间上的柯西序列][
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X$，称其为柯西序列，当且仅当
+    $
+        forall epsilon in RR^+, exists N >= m, forall j, k >= N, d(x_j, x_k) <= epsilon
+    $
+]
+
+#lemma[收敛序列是柯西序列][
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X$是收敛到$x_0$的收敛序列，那么$(x_n)_(n=m)^oo$也是柯西序列
+]<lemma:convergent-seq-is-cauchy>
+#proof[
+    $(x_n)_(n=m)^oo$是收敛到$x_0$的序列，那么任取$epsilon in RR^+$，存在$N >= m$使得
+    $
+        forall n >= N, d(x_n, x_0) < epsilon/2
+    $任取$j, k >= N$，就有
+    $
+        & d(x_j, x_0) < epsilon/2 and d(x_k, x_0) <= epsilon/2 \
+        & => d(x_j, x_k) <= epsilon
+    $所以该序列也是柯西序列
+]
+
+#example[柯西序列是否收敛取决于度量空间][
+    考虑度量空间$(QQ, abs(dot))$上的序列
+    $
+        3, 3.1, 3.14,dots
+    $该序列在$(RR, abs(dot))$上收敛到$pi$，但在$QQ$上不行，因为$pi in.not QQ$
+]
+
+#lemma[
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X$是柯西序列，如果存在子序列$(x_n_j)_(j=1)^oo$收敛到$x_0 in X$，那么原序列也收敛到$x_0$
+]<lemma:cauchy-subseq-convergent-ori-seq-convergent>
+#proof[
+    任选$epsilon in RR^+$，由于该序列是柯西序列，那么
+    $
+        exists N_0 >= m, forall j, k >= N_0, d(x_j, x_k) <= epsilon/2
+    $
+    由于该序列存在子序列收敛到$x_0$，说明$x_0$是一个极限点，就有
+    $
+        forall N >= m, exists n >= N, d(x_n, x_0) <= epsilon/2
+    $特别的，当$N = N_0$时就有
+    $
+        exists n >= N_0, d(x_n, x_0) <= epsilon/2
+    $于是任取$j >= N_0$就有
+    $
+        d(x_n, x_0) <= epsilon/2 and d(x_n, x_j) <= epsilon/2\
+        => d(x_j, x_0) <= epsilon
+    $由于$epsilon$是任取的，那么原序列收敛到$x_0$
+]
+
+#definition[完备度量空间(Complete metric spaces)][
+    $(X, d)$是度量空间，称其为完备的，当前仅当$(X, d)$上的任意柯西序列都是$(X, d)$上的收敛序列
+]
+
+#proposition[完备与相对拓扑][
+    $(X, d)$是度量空间，$(Y, d|_(Y times Y))$是$(X, d)$的子空间
+    + 如果$(Y, d|_(Y times Y))$是完备的，那么$Y$是相对于$X$的闭集
+    + 如果$(X, d)$是完备的，且$Y$是相对于$X$的闭集，那么$Y$是完备的
+]<proposition:complete-rela-topo>
+#proof[
+    + 任取$y in overline(Y)$，那么任意$n in ZZ^+, B(y, 1/n) inter Y != emptyset$，取序列$(y_n)_(n=1)^oo subset.eq Y$，满足$y_n in B(y, 1/n) inter Y$，那么
+        $
+            forall n in ZZ^+ , 0<= d(y_n, y) < 1/n
+        $这说明$y_n->y$，此外，对任意$j, k in ZZ^+$都有
+        $
+            d(x_j, d_k) < 1/j + 1/k
+        $易知$(y_n)_(n=1)^oo$是柯西序列，由于$(Y, d|_(Y times Y))$是完备的，这说明$y_n->y' in Y$，同时$y_n -> y$，由极限的唯一性，就有$y = y'$，所以$y in Y$，那么$overline(Y) subset.eq Y$，易有$Y subset.eq overline(Y)$，那么$Y = overline(Y)$，所以$Y$是闭集
+    + 任取$(Y, d|_(Y times Y))$中的柯西序列$(y_n)_(n=1)^oo$，由于$(X, d)$是完备的，那么$y_n -> x in X$，由于$Y$是闭集，这说明$x in overline(Y) = Y$，所以$Y$是完备的
+]
+
+#problem[证明@lemma:seq-convergent-subseq-convergent][见前]
+
+#problem[证明@proposition:lim-point-relation-subseq][见前]
+
+#problem[证明@lemma:convergent-seq-is-cauchy][见前]
+
+#problem[证明@lemma:cauchy-subseq-convergent-ori-seq-convergent][见前]
+
+#problem[
+    $(X, d)$是度量空间，$(x_n)_(n=m)^oo subset.eq X, L in X$，证明如果$L$是该序列的极限点，那么$L in overline(P), P = {x_n:n>=m}$，反之成立吗？
+]
+#proof[
+    + 如果$L$是该序列的极限点，任选$epsilon in RR^+$，就有
+        $
+            forall N >= m, exists n >= N, d(x_n, L) < epsilon
+        $这说明$B(L, epsilon) inter P != emptyset$，由于$epsilon$是任取的，那么$L in overline(P)$
+    + 取反例，$(RR, abs(dot))$是度量空间，定义序列$x_0 = L = 0, n>=1$时$x_n = 1$，那么$P = {0, 1}$，所以$overline(P) = {0, 1}$，$L = 0 in overline(P)$，但是$0$不是序列的极限点
+]
+
+#problem[证明柯西序列至多有一个极限点]
+#proof[
+    $(X, d)$是度量空间，$(x_n)_(n=1)^oo subset.eq X$是任意柯西序列，$L, L'$是该序列的两个极限点
+
+    任取$epsilon in RR^+$，首先因为是柯西序列，那么
+    $
+        exists N_0 >= 1, forall j, k >= N_0, d(x_j, x_k) <= epsilon/3
+    $由于有两个极限点，那么
+    $
+        forall N >= 1, exists n_1 >= N, d(x_n_1, L) <= epsilon/3\
+        forall N >= 1, exists n_2 >= N, d(x_n_2, L') <= epsilon/3\
+    $特别的，$N = N_0$时也成立，那么$n_1,n_2 >= N_0$，于是就有
+    $
+        d(x_n_1, x_n_2) & <= epsilon/3 \
+            d(x_n_1, L) & <= epsilon/3 \
+           d(x_n_2, L') & <= epsilon/3
+    $于是就有
+    $
+        d(L, L') <= epsilon
+    $由于$epsilon$是任取的，那么$L = L'$，综上柯西序列至多有一个极限点
+]
+
+#problem[证明@proposition:complete-rela-topo][见前]
+
+#problem[
+    $(X, d)$是度量空间，柯西序列$(x_n)_(n=m)^oo$的形式极限是$LIM_(n->oo) x_n$
+    + 称$(x_n)_(n=m)^oo, (y_n)_(n=m)^oo$是柯西序列，定义$LIM_(n->oo)x_n = LIM_(n->oo)y_n$当且仅当$lim_(n->oo)d(x_n, y_n) = 0$，证明这个相等的定义是一个等价关系
+    + 令$overline(X)$是$X$上所有柯西序列的形式极限组成的集合，定义度量$d_(overline(X)): overline(X) times overline(X) -> [0, oo)$为
+        $
+            d_(overline(X))(LIM_(n->oo)x_n, LIM_(n->oo)y_n) := lim_(n->oo)d(x_n, y_n)
+        $证明这个度量是良定义的，进一步的，证明$(overline(X), d_(overline(X)))$是一个度量空间
+    + 证明度量空间$(overline(X), d_(overline(X)))$是完备的
+    + 对任意$x in X$，定义其在$overline(X)$的对应值$LIM_(n->oo) x in overline(X)$，定义任意$x, y in X$都有$x = y <=> LIM_(n->oo)x = LIM_(n->oo)y$，在以上的定义下，证明$d(x, y) = d_(overline(X))(x, y)$，因此$(X, d)$可以视作$(overline(X), d_(overline(X)))$的子空间
+    + 证明$X$在$X$中的闭包是$overline(X)$
+    + 证明上述的形式极限就是极限，也即对任意柯西序列$(x_n)_(n=1)^oo subset.eq overline(X)$都有$lim_(n->oo)x_n = LIM_(n->oo)x_n$
+]
+#proof[
+    + 形式极限相等是一个等价关系
+        - 自反性：任取柯西序列$(x_n)_(n=m)^oo subset.eq X$，对任意$n>=m$，总有$d(x_n, x_n) = 0$，于是$lim_(n->oo) d(x_n, x_n) = 0$，所以$LIM_(n->oo)x_n = LIM_(n->oo)x_n$
+        - 对称性：任取柯西序列$(x_n)_(n=m)^oo subset.eq X, (y_n)_(n=m)^oo subset.eq X$，如果$LIM_(n->oo)x_n = LIM_(n->oo)y_n$，就有$lim_(n->oo)d(x_n, y_n) = 0$，于是$lim_(n->oo) d(y_n, x_n) = 0$，所以$LIM_(n->oo)y_n = LIM_(n->oo)x_n$，同理$LIM_(n->oo)y_n = LIM_(n->oo)x_n$也可得到$LIM_(n->oo)x_n = LIM_(n->oo)y_n$
+        - 传递性：任取柯西序列$(x_n)_(n=m)^oo subset.eq X, (y_n)_(n=m)^oo subset.eq X, (z_n)_(n=m)^oo subset.eq X$，如果$LIM_(n->oo)x_n = LIM_(n->oo)y_n$且$LIM_(n->oo)y_n = LIM_(n->oo)z_n$，那么就有
+            $
+                lim_(n->oo)d(x_n, y_n) = 0\
+                lim_(n->oo)d(y_n, z_n) = 0\
+            $这意味
+            $
+                0 <= lim_(n->oo)d(x_n, z_n) <= 0 => lim_(n->oo)d(x_n, z_n) = 0
+            $所以$LIM_(n->oo)x_n = LIM_(n->oo)z_n$
+    + 为了证明是良定义的，先考查是否是一个合法的函数，任选柯西序列$(x_n)_(n=m) subset.eq X, (y_n)_(n=m)^oo subset.eq X$，那么任选$epsilon in RR^+$，就有
+        $
+            exists N_1 >= m, forall j, k >= N_1, d(x_j, x_k) <= epsilon/2\
+            exists N_2 >= m, forall j, k >= N_2, d(y_j, y_k) <= epsilon/2\
+        $取$N = max(N_1, N_2)$，那么任意$j,k>= N$都有
+        $
+            & d(x_j, y_j) <= d(x_j, x_k) + d(x_k, y_k) + d(y_j, y_k) \
+            & => d(x_j, y_j) - d(x_k, y_k) <= d(x_j, x_k) + d(y_j, y_k) <= epsilon
+        $类似的有
+        $
+            d(x_k, y_k) - d(x_j, y_j) >=-epsilon
+        $所以
+        $
+            abs(d(x_k, y_k) - d(x_j, y_j)) <= epsilon
+        $这说明$(d(x_n, y_n))_(n=m)^oo$是实数上的柯西序列，必然收敛到某个实数，所以$d_(overline(X))$的值是有定义的
+
+        接下来证明替换公理，令$LIM_(n->oo)x'_n = LIM_(n->oo)x_n, LIM_(n->oo)y'_n = LIM_(n->oo)y_n$，那么
+        $
+            d_(overline(X))(LIM_(n->oo)x'_n , LIM_(n->oo)y'_n) = lim_(n->oo)d(x'_n, y'_n)
+        $对任意$n >= m$都有
+        $
+            & d(x'_n, y'_n) <= d(x'_n, x_n) + d(x_n, y_n) + d(y'_n, y_n) \
+            & => d(x'_n, y'_n) - d(x_n, y_n) <= d(x'_n, x_n) + d(y'_n, y_n)
+        $同理有
+        $
+            d(x_n, y_n) - d(x'_n, y'_n) >= -(d(x'_n, x_n) + d(y'_n, y_n))
+        $所以
+        $
+            0 <= abs(d(x_n, y_n) - d(x'_n, y'_n)) <= d(x'_n, x_n) + d(y'_n, y_n)
+        $由夹逼就有
+        $
+            lim_(n->oo) abs(d(x_n, y_n) - d(x'_n, y'_n)) = 0 => lim_(n->oo)d(x_n, y_n) = lim_(n->oo) d(x'_n, y'_n)
+        $所以符合替换公理
+
+        接下来证明$(overline(X), d_(overline(X)))$是度量空间，令$A = LIM_(n->oo)a_n, B = LIM_(n->oo)b_n, C = LIM_(n->oo)c_n$
+        - $d_(overline(X))(A, B)= 0 <=> lim_(n->oo)d(x_n, y_n) = 0 <=> A = B$
+        - $d_(overline(X))(A, B) = lim_(n->oo)d(x_n, y_n) = lim_(n->oo)d(y_n, x_n) = d_(overline(X))(B, A)$
+        - 任意$n >= m$有
+            $
+                d(a_n, c_n) <= d(a_n, b_n) + d(b_n, c_n)
+            $于是
+            $
+                lim_(n->oo)d(a_n, c_n) <= lim_(n->oo)d(a_n, b_n) + lim_(n->oo)d(b_n, c_n)
+            $于是
+            $
+                d_(overline(X))(A, C) <= d_(overline(X))(A, B) + d_(overline(X))(B, C)
+            $
+        所以$(overline(X), d_(overline(X)))$是一个度量空间
+
+    #note-block[
+        (3)\~(6)暂时跳过
+    ]
+]
+
+== 紧致度量空间
+
 #pagebreak()
 
 
